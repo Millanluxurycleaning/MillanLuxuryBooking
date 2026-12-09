@@ -34,7 +34,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
     {
       icon: Sparkles,
       title: `Deep Cleaning in ${c.city}`,
-      text: c.serviceText?.deep ?? "A detailed, top-to-bottom clean for apartments and houses. Every new client starts here.",
+      text: c.serviceText?.deep ?? "A detailed, top-to-bottom deep clean for houses, apartments and condos. Every new client starts here.",
       href: "/book?choose=deep-cleaning",
       cta: "Book Deep Cleaning",
     },
@@ -77,6 +77,10 @@ export default function CityPage({ params }: { params: { city: string } }) {
     {
       q: `Do you clean apartments and condos in ${c.city}?`,
       a: "Yes. We clean apartments, condos, townhomes, and houses, including move-in and move-out cleanings for renters and landlords.",
+    },
+    {
+      q: "Are you bonded and insured?",
+      a: "Yes. Millan Luxury Cleaning is bonded and insured, we use eco-friendly, pet-safe products, and every cleaning is backed by our 100% satisfaction guarantee.",
     },
   ];
 
@@ -136,8 +140,11 @@ export default function CityPage({ params }: { params: { city: string } }) {
             <p className="text-xs uppercase tracking-[0.3em] text-white/60 flex items-center justify-center gap-2">
               <MapPin className="w-4 h-4 text-primary" /> {c.city}, Arizona
             </p>
-            <h1 className="font-serif text-4xl md:text-5xl font-semibold">Luxury House Cleaning in {c.city}, AZ</h1>
+            <h1 className="font-serif text-4xl md:text-5xl font-semibold">Luxury House Cleaning &amp; Maid Service in {c.city}, AZ</h1>
             <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto">{c.tagline}</p>
+            <p className="text-sm text-white/70 tracking-wide">
+              Bonded &amp; Insured · Eco-Friendly, Pet-Safe Products · 100% Satisfaction Guarantee · Free Estimates
+            </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
               <Button asChild size="lg" className="tracking-wide">
                 <a href="/book">Book Your Cleaning</a>
