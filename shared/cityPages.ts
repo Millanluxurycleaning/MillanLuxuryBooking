@@ -183,6 +183,102 @@ cityPages.push({
   ],
 });
 
+// More Valley cities from the Google Business Profile service area
+cityPages.push(
+  {
+    slug: "paradise-valley",
+    city: "Paradise Valley",
+    seoTitle: "Luxury House Cleaning in Paradise Valley, AZ | High-End Maid Service",
+    seoDescription:
+      "High-end, white-glove house cleaning in Paradise Valley, AZ: estate cleaning, deep cleaning, recurring maid service and seasonal home care. Bonded & insured. Call (623) 432-1660.",
+    tagline: "White-glove estate cleaning for Paradise Valley's finest homes.",
+    intro:
+      "Paradise Valley homes are some of the most beautiful in Arizona, with natural stone, custom millwork, large windows and resort-style outdoor living. Millan Luxury Cleaning offers high-end house cleaning in Paradise Valley built for that level of finish: stone-safe products, polished fixtures, and a discreet, bonded and insured team that respects your privacy.",
+    localNote:
+      "Larger estates need a plan, not a rushed visit. We start with a Luxury Deep Reset, then keep your home guest-ready with our VIP Signature or recurring service, including inside the refrigerator and cabinets, interior windows and a final walkthrough every time.",
+    neighborhoods: ["Mummy Mountain", "Camelback Country Club Estates", "Clearwater Hills", "Cheney Estates", "Hidden Valley", "Finisterre"],
+    nearby: ["scottsdale", "phoenix", "fountain-hills"],
+  },
+  {
+    slug: "fountain-hills",
+    city: "Fountain Hills",
+    seoTitle: "House Cleaning in Fountain Hills, AZ | Luxury Maid Service & Deep Cleaning",
+    tagline: "Luxury home cleaning for Fountain Hills, from FireRock to Eagle Mountain.",
+    intro:
+      "Fountain Hills homes sit high above the Valley with big windows, mountain views and plenty of natural light, which means every streak and speck of dust shows. Millan Luxury Cleaning brings luxury house cleaning to Fountain Hills with deep cleaning, recurring maid service and seasonal home care for full-time and part-time residents.",
+    localNote:
+      "Many Fountain Hills homeowners spend summers away. We prepare your home before you return, do a close-out clean when you leave, and can keep it fresh with monthly visits while you're gone.",
+    neighborhoods: ["FireRock Country Club", "Eagle Mountain", "CopperWynd", "SunRidge Canyon", "Crestview", "Avenue of the Fountains"],
+    nearby: ["scottsdale", "paradise-valley", "mesa"],
+  },
+  {
+    slug: "avondale",
+    city: "Avondale",
+    tagline: "Dependable house cleaning and move-out cleaning across Avondale.",
+    intro:
+      "Avondale has grown into a busy West Valley city with lakeside homes in Garden Lakes, newer communities along the Gila River and plenty of rentals. Millan Luxury Cleaning offers house cleaning in Avondale for homeowners, renters and landlords: deep cleaning, recurring weekly or bi-weekly maid service, apartment cleaning and move-in/move-out cleaning.",
+    localNote:
+      "Avondale's open desert around the city brings in fine dust, especially during monsoon season. Our deep cleaning reaches ceiling fans, vents, window tracks and baseboards, and our eco-friendly, pet-safe products keep your home fresh without harsh smells.",
+    neighborhoods: ["Garden Lakes", "Coldwater Springs", "Rancho Santa Fe", "Crystal Gardens", "Historic Avondale"],
+    nearby: ["goodyear", "tolleson", "litchfield-park"],
+  },
+  {
+    slug: "buckeye",
+    city: "Buckeye",
+    tagline: "Move-in, deep and recurring house cleaning for Buckeye's newest communities.",
+    intro:
+      "Buckeye is one of the fastest-growing cities in the country, with new homes going up in Verrado, Sundance, Tartesso and Festival Ranch. Millan Luxury Cleaning helps Buckeye families settle in with move-in cleaning for new construction, deep cleaning, and recurring weekly or bi-weekly house cleaning.",
+    localNote:
+      "New builds leave drywall dust in cabinets, drawers, vents and window tracks. Our move-in cleaning clears it all out so your new Buckeye home is ready the day your furniture arrives.",
+    neighborhoods: ["Verrado", "Sundance", "Tartesso", "Festival Ranch", "Westpark", "Sun City Festival"],
+    nearby: ["goodyear", "avondale", "litchfield-park"],
+  },
+  {
+    slug: "litchfield-park",
+    city: "Litchfield Park",
+    tagline: "Premium house cleaning for Litchfield Park's classic and newer homes.",
+    intro:
+      "Litchfield Park mixes tree-lined historic streets near The Wigwam with newer, family-friendly neighborhoods. Millan Luxury Cleaning offers premium house cleaning in Litchfield Park, from a first-time Luxury Deep Reset to recurring maid service that keeps your home consistently clean.",
+    localNote:
+      "Older homes have more trim, doors and built-ins, and newer homes have lots of tile and glass. Either way, we detail baseboards, door frames, switch plates and fixtures, and finish with our signature scent and a final walkthrough.",
+    neighborhoods: ["Historic Litchfield Park", "Litchfield Greens", "Wigwam Creek", "Dreaming Summit", "Corte Sierra"],
+    nearby: ["goodyear", "avondale", "glendale"],
+  },
+  {
+    slug: "tolleson",
+    city: "Tolleson",
+    tagline: "Affordable luxury house cleaning and move-out cleaning in Tolleson.",
+    intro:
+      "Tolleson is a close-knit West Valley city where many families work long hours. Millan Luxury Cleaning offers house cleaning in Tolleson so you can spend weekends with family instead of scrubbing: deep cleaning for first visits, recurring bi-weekly or monthly service, and move-in/move-out cleaning for renters and landlords.",
+    localNote:
+      "With busy roads and open lots nearby, dust builds up fast. Regular recurring visits keep floors, kitchens and bathrooms under control, and every new client starts with a deep clean so the home begins at the right standard.",
+    neighborhoods: ["Downtown Tolleson", "Tolleson Union area", "Westview area", "99th Avenue corridor"],
+    nearby: ["avondale", "phoenix", "glendale"],
+  },
+  {
+    slug: "el-mirage",
+    city: "El Mirage",
+    tagline: "Reliable house cleaning and deep cleaning in El Mirage, AZ.",
+    intro:
+      "El Mirage is a growing West Valley city between Surprise and Sun City, with family homes, retirement communities and rentals. Millan Luxury Cleaning offers house cleaning in El Mirage, including deep cleaning, recurring maid service, and move-in/move-out cleaning for tenants, landlords and sellers.",
+    localNote:
+      "We work with busy families and retirees alike. Choose a weekly, bi-weekly or monthly plan, and we'll keep kitchens, bathrooms and floors clean on your schedule, with eco-friendly, pet-safe products.",
+    neighborhoods: ["Rancho El Mirage", "Pueblo El Mirage", "Original Townsite", "El Mirage Road corridor"],
+    nearby: ["surprise", "sun-city", "glendale"],
+  },
+  {
+    slug: "sun-city",
+    city: "Sun City",
+    tagline: "Gentle, detailed home cleaning for Sun City residents and snowbirds.",
+    intro:
+      "Sun City was one of the first active-adult communities in the country, and many residents want a cleaning team they can trust in their home. Millan Luxury Cleaning offers house cleaning in Sun City with a bonded and insured team: recurring maid service, deep cleaning, and seasonal arrival and close-out cleans for snowbirds.",
+    localNote:
+      "We work quietly and respectfully around your routine, move carefully around keepsakes, and can handle the tasks that are harder to reach, like ceiling fans, high shelves, blinds and inside the refrigerator.",
+    neighborhoods: ["Lakeview", "Sun Bowl area", "Bell Recreation Center area", "Lakes Club area", "Union Hills area"],
+    nearby: ["surprise", "el-mirage", "peoria"],
+  },
+);
+
 export const cityPageBySlug = Object.fromEntries(cityPages.map((c) => [c.slug, c])) as Record<string, CityPage>;
 
 export const cityPagePath = (slug: string) => `/cleaning/${slug}`;
@@ -190,10 +286,10 @@ export const cityPagePath = (slug: string) => `/cleaning/${slug}`;
 export const cityPageTitle = (c: CityPage) =>
   c.seoTitle ?? cityPageTitleFor(c.city);
 
-const cityPageTitleFor = (city: string) => `House Cleaning in ${city}, AZ — Deep Cleaning, Maid Service & Move-Out`;
+const cityPageTitleFor = (city: string) => `House Cleaning & Maid Service in ${city}, AZ | Deep Cleaning & Move-Out`;
 
 export const cityPageDescription = (c: CityPage) =>
   c.seoDescription ??
-  `Luxury house cleaning in ${c.city}, AZ: deep cleaning, recurring weekly and bi-weekly maid service, move-in/move-out and Airbnb cleaning. Serving ${c.neighborhoods
+  `Luxury house cleaning in ${c.city}, AZ: deep cleaning, recurring maid service, apartment, move-in/move-out and Airbnb cleaning. Bonded & insured, free estimates. Serving ${c.neighborhoods
     .slice(0, 3)
     .join(", ")} and more. Call (623) 432-1660.`;

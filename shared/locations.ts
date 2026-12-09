@@ -49,11 +49,21 @@ export const serviceAreas = [
     city: "Queen Creek",
     state: "AZ",
     keywords: "house cleaning Queen Creek AZ, deep cleaning Queen Creek, move out cleaning Queen Creek"
+  },
+  {
+    city: "Surprise",
+    state: "AZ",
+    keywords: "house cleaning Surprise AZ, deep cleaning Surprise, move out cleaning Surprise"
+  },
+  {
+    city: "Paradise Valley",
+    state: "AZ",
+    keywords: "luxury house cleaning Paradise Valley AZ, high-end maid service Paradise Valley"
   }
 ];
 
 // Additional cities from the Google Business Profile service area
-export const additionalServiceAreas = ["Surprise", "Sun City", "El Mirage", "Avondale", "Tolleson", "Litchfield Park", "Buckeye", "Paradise Valley", "Fountain Hills"];
+export const additionalServiceAreas = ["Sun City", "El Mirage", "Avondale", "Tolleson", "Litchfield Park", "Buckeye", "Fountain Hills"];
 
 export const googleMyBusinessInfo = {
   businessName: "Millan Luxury Cleaning",

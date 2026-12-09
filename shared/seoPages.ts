@@ -23,17 +23,17 @@ export interface SeoPage {
 export const seoPages = {
   home: {
     path: "/",
-    title: "Luxury House Cleaning Services in Phoenix, AZ",
+    title: "Luxury House Cleaning & Maid Service in Phoenix, Scottsdale & the Valley",
     description:
-      "Premium house cleaning in Phoenix, Scottsdale, Chandler, Mesa, Gilbert and across the Valley. Deep cleaning, recurring, move-out and Airbnb cleaning. Call (623) 432-1660.",
+      "Bonded & insured luxury house cleaning in Phoenix, Scottsdale, Paradise Valley, Glendale, Peoria, Surprise, Chandler, Gilbert & Mesa. Deep, recurring, move-out & Airbnb cleaning. Free estimates: (623) 432-1660.",
     changefreq: "weekly",
     priority: 1.0,
   },
   services: {
     path: "/services",
-    title: "Cleaning Services — Deep Clean, Move-In/Out, Recurring & More",
+    title: "House Cleaning Services — Deep Cleaning, Move-Out, Recurring Maid Service & Airbnb",
     description:
-      "Browse all Millan Luxury Cleaning services: deep cleaning, move-in/move-out, recurring weekly and biweekly cleaning, and Airbnb turnovers. Serving Phoenix and the surrounding Valley.",
+      "Deep cleaning, move-in/move-out, apartment cleaning, recurring weekly & biweekly maid service and Airbnb turnovers across Phoenix, Scottsdale, the East Valley and West Valley. Bonded & insured.",
     changefreq: "weekly",
     priority: 0.9,
   },
