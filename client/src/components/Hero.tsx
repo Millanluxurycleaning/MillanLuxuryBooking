@@ -48,7 +48,7 @@ export function Hero() {
         </div>
         
         {/* SEO H1 — visually hidden, keyword-rich for Google */}
-        <h1 className="sr-only">Luxury House Cleaning Services in Phoenix, AZ</h1>
+        <h1 className="sr-only">Luxury House Cleaning &amp; Maid Service in Phoenix, Scottsdale, Paradise Valley &amp; the Valley</h1>
 
         {/* Brand Name — decorative display */}
         <div className="text-white font-serif font-semibold text-[2rem] leading-tight md:text-6xl lg:text-7xl mb-3 md:mb-4 tracking-wide animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-100" aria-hidden="true">
@@ -75,8 +75,8 @@ export function Hero() {
         {/* Description */}
         <p className="text-white/80 text-[0.95rem] md:text-lg max-w-3xl mx-auto mb-8 md:mb-12 leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-500">
           An immaculate home should feel like a retreat—restful, rejuvenating, and refined. 
-          Millan Luxury Cleaning delivers high-end home cleaning services in Phoenix, AZ, 
-          with a dedication to precision and care that sets us apart.
+          Millan Luxury Cleaning delivers high-end house cleaning and maid service in Phoenix, Scottsdale,
+          Paradise Valley and across the Valley, with a dedication to precision and care that sets us apart.
         </p>
         
         {/* CTA Buttons */}
@@ -104,7 +104,10 @@ export function Hero() {
         
         {/* Location */}
         <p className="text-white/70 text-sm md:text-base mt-8 animate-in fade-in duration-1000 delay-1000">
-          Serving Phoenix, AZ And Surrounding Areas
+          Serving Phoenix, Scottsdale, Paradise Valley, Glendale, Peoria, Surprise, Goodyear, Chandler, Gilbert, Mesa, Tempe &amp; the Valley
+        </p>
+        <p className="text-white/80 text-xs md:text-sm mt-3 tracking-wide animate-in fade-in duration-1000 delay-1000">
+          Bonded &amp; Insured · Eco-Friendly, Pet-Safe Products · 100% Satisfaction Guarantee · Free Estimates
         </p>
       </div>
     </section>
