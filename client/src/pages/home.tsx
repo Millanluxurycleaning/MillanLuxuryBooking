@@ -1,7 +1,7 @@
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
-import { Services } from "@/components/Services";
+import { HomePackages, HowItWorks } from "@/components/HomePackages";
 import { Gallery } from "@/components/Gallery";
 import { ServiceAreas } from "@/components/ServiceAreas";
 import { Testimonials } from "@/components/Testimonials";
@@ -18,11 +18,12 @@ export default function Home() {
       <Navigation />
       <main>
         <Hero />
-        <About />
-        <Services limit={4} showAllLink variant="luxe" />
-        <Gallery />
-        <ServiceAreas />
+        <HowItWorks />
+        <HomePackages />
         <Testimonials />
+        <Gallery />
+        <About />
+        <ServiceAreas />
         <FAQ />
         <Contact />
       </main>
