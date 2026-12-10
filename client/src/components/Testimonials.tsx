@@ -197,7 +197,7 @@ export function Testimonials() {
                       <div className="flex gap-0.5 mb-3">
                         {typeof testimonial.rating === "number" && testimonial.rating > 0
                           ? [...Array(Math.min(testimonial.rating, 5))].map((_, i) => (
-                              <Star key={i} className="w-4 h-4 fill-[#B08A4F] text-[#B08A4F]" />
+                              <Star key={i} className="w-4 h-4 fill-[#D6AB29] text-[#D6AB29]" />
                             ))
                           : (
                             <div className="text-sm text-white/70">Rating unavailable</div>
@@ -218,7 +218,7 @@ export function Testimonials() {
                               href={testimonial.sourceUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-sm font-medium text-[#d9bd8c] hover:underline"
+                              className="inline-flex items-center gap-2 text-sm font-medium text-[#E8C866] hover:underline"
                             >
                               {sourceLabels[testimonial.source]}
                               <ExternalLink className="w-4 h-4" />
@@ -283,7 +283,6 @@ export function Testimonials() {
           <div className="text-center mt-8">
             <Button 
               asChild
-              variant="outline"
               data-testid="button-read-more-reviews"
             >
               <a 

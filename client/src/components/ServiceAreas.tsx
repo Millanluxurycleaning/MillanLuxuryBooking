@@ -24,7 +24,7 @@ export function ServiceAreas() {
             <Card key={area.city} className="hover-elevate h-full" data-testid={`card-location-${area.city.toLowerCase()}`}>
               <CardContent className="pt-6">
                 <div className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-amber-600 dark:text-amber-500 flex-shrink-0 mt-0.5" />
+                  <MapPin className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-serif font-semibold text-black dark:text-white">
                       {area.city}

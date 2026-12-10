@@ -46,7 +46,7 @@ export function HomePackages() {
               >
                 <span
                   className={`self-start text-[11px] font-semibold uppercase tracking-wider rounded-full px-3 py-1 mb-4 ${
-                    vip ? "bg-primary text-white" : "bg-primary/15 text-foreground"
+                    vip ? "bg-primary text-[#102F27]" : "bg-primary/15 text-foreground"
                   }`}
                 >
                   {tags[p.key]}
@@ -61,7 +61,7 @@ export function HomePackages() {
                       </li>
                     ))}
                 </ul>
-                <Button asChild variant={vip ? "default" : "outline"} className="w-full font-semibold">
+                <Button asChild className="w-full font-semibold">
                   <a href="/book">Book Now</a>
                 </Button>
                 <a
