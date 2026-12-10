@@ -9,7 +9,7 @@ const tiles = [
   { src: `${B}images/7EA82D2F-E177-413E-8D5D-CE33DCBAC003_1_102_o.jpeg`, label: "Bathroom" },
   { src: `${B}after/1777444804584.JPG`, label: "Kitchen" },
   { src: `${B}after/1777443821440.JPG`, label: "Living room" },
-  { src: `${B}after/1777443436628.JPG`, label: "VIP Signature" },
+  { src: `${B}after/1777443436628.JPG`, label: "Bedroom" },
 ];
 
 const trust = [
@@ -83,8 +83,8 @@ export function Hero() {
                   height={400}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-0 right-0 text-center text-[10px] md:text-xs font-medium tracking-[0.45em] uppercase text-white/90">
-                  Millan · {t.label}
+                <span className="absolute bottom-3 left-0 right-0 text-center text-[10px] md:text-xs font-medium tracking-[0.4em] uppercase text-white/90 whitespace-nowrap">
+                  {t.label}
                 </span>
               </div>
             ))}
