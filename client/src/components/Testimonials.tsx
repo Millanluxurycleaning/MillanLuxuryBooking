@@ -150,7 +150,7 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="py-14 md:py-20 text-white bg-[#184238] bg-[radial-gradient(1200px_circle_at_top,#245a4d_0%,#184238_45%,#102c27_100%)]"
+      className="py-14 md:py-20 text-white bg-[#292F08] bg-[radial-gradient(1200px_circle_at_top,#3a4210_0%,#292F08_50%,#0E0E10_100%)]"
     >
       <div className="container mx-auto px-6 md:px-8">
         {/* Section Header */}
@@ -158,7 +158,7 @@ export function Testimonials() {
           <h2 className="font-serif text-3xl md:text-5xl font-semibold mb-3">
             What Clients Say
           </h2>
-          <p className="text-base md:text-lg text-emerald-100/75">
+          <p className="text-base md:text-lg text-white/70">
             Trusted by homeowners across Phoenix, AZ
           </p>
         </div>
@@ -189,7 +189,7 @@ export function Testimonials() {
                 return (
                   <Card
                     key={testimonial.id}
-                    className="hover-elevate transition-all duration-300 bg-[rgba(5,40,35,0.35)] text-white backdrop-blur-xl border border-emerald-100/20 shadow-[0_12px_40px_rgba(0,0,0,0.3)]"
+                    className="hover-elevate transition-all duration-300 bg-[rgba(14,14,16,0.35)] text-white backdrop-blur-xl border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.3)]"
                     data-testid={`card-testimonial-${testimonial.id}`}
                   >
                     <CardContent className="pt-5 pb-5 px-5">
@@ -197,7 +197,7 @@ export function Testimonials() {
                       <div className="flex gap-0.5 mb-3">
                         {typeof testimonial.rating === "number" && testimonial.rating > 0
                           ? [...Array(Math.min(testimonial.rating, 5))].map((_, i) => (
-                              <Star key={i} className="w-4 h-4 fill-amber-300 text-amber-300" />
+                              <Star key={i} className="w-4 h-4 fill-[#CD8117] text-[#CD8117]" />
                             ))
                           : (
                             <div className="text-sm text-white/70">Rating unavailable</div>
@@ -218,7 +218,7 @@ export function Testimonials() {
                               href={testimonial.sourceUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-sm font-medium text-emerald-100 hover:underline"
+                              className="inline-flex items-center gap-2 text-sm font-medium text-[#E9B46A] hover:underline"
                             >
                               {sourceLabels[testimonial.source]}
                               <ExternalLink className="w-4 h-4" />

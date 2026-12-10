@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ShieldCheck, Leaf, BadgeCheck, Star, Phone } from "lucide-react";
-import { useAssets } from "@/hooks/useAssets";
 import { QuoteModal } from "@/components/QuoteModal";
 
-// A real, bright home photo from the gallery (admins can override it with the "homeHeroPhoto" site asset)
-const fallbackPhoto =
-  "https://gwzcdrue1bdrchlh.public.blob.vercel-storage.com/images/7EA82D2F-E177-413E-8D5D-CE33DCBAC003_1_102_o.jpeg";
+// Real "after" photos from the gallery, shown as a tiled grid
+const B = "https://gwzcdrue1bdrchlh.public.blob.vercel-storage.com/";
+const tiles = [
+  { src: `${B}images/7EA82D2F-E177-413E-8D5D-CE33DCBAC003_1_102_o.jpeg`, label: "Bathroom" },
+  { src: `${B}after/1777444804584.JPG`, label: "Kitchen" },
+  { src: `${B}after/1777443821440.JPG`, label: "Living room" },
+  { src: `${B}after/1777443436628.JPG`, label: "VIP Signature" },
+];
 
 const trust = [
   { icon: ShieldCheck, label: "Bonded & insured" },
@@ -15,8 +19,6 @@ const trust = [
 ];
 
 export function Hero() {
-  const { data: assets = {} } = useAssets();
-  const photo = assets?.homeHeroPhoto?.url ?? fallbackPhoto;
   const [quoteOpen, setQuoteOpen] = useState(false);
 
   return (
@@ -66,23 +68,34 @@ export function Hero() {
           </ul>
         </div>
 
-        {/* Photo */}
+        {/* Photo grid */}
         <div className="relative max-w-xl w-full mx-auto">
-          <img
-            src={photo}
-            alt="A living room after a Millan Luxury Cleaning deep clean"
-            className="w-full aspect-[4/3] object-cover rounded-3xl shadow-xl"
-            fetchPriority="high"
-            width={800}
-            height={600}
-          />
-          <div className="absolute -bottom-5 left-5 right-5 sm:left-auto sm:right-6 sm:w-auto bg-card rounded-2xl shadow-lg px-5 py-3 flex items-center gap-3 border border-border">
+          <div className="grid grid-cols-2 gap-1.5 rounded-3xl overflow-hidden shadow-xl bg-[#0E0E10]">
+            {tiles.map((t, i) => (
+              <div key={t.label} className="relative aspect-square overflow-hidden">
+                <img
+                  src={t.src}
+                  alt={`${t.label} after a Millan Luxury Cleaning clean`}
+                  className="w-full h-full object-cover"
+                  fetchPriority={i === 0 ? "high" : "auto"}
+                  loading={i < 2 ? "eager" : "lazy"}
+                  width={400}
+                  height={400}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-0 right-0 text-center text-[10px] md:text-xs font-medium tracking-[0.45em] uppercase text-white/90">
+                  Millan · {t.label}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-card rounded-full shadow-md px-4 py-1.5 flex items-center gap-2 border border-border whitespace-nowrap">
             <div className="flex text-primary">
               {[0, 1, 2, 3, 4].map((i) => (
-                <Star key={i} className="w-4 h-4 fill-current" />
+                <Star key={i} className="w-3.5 h-3.5 fill-current" />
               ))}
             </div>
-            <span className="text-sm font-medium text-foreground">5-star rated in the Valley</span>
+            <span className="text-xs font-medium text-foreground">5-star rated</span>
           </div>
         </div>
       </div>

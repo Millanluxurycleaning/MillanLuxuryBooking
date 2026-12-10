@@ -39,7 +39,7 @@ export function HomePackages() {
                 key={p.key}
                 className={`relative flex flex-col rounded-2xl border p-6 ${
                   vip
-                    ? "bg-[#1f3d2b] text-white border-primary shadow-xl lg:-translate-y-2"
+                    ? "bg-[#292F08] text-white border-primary shadow-xl lg:-translate-y-2"
                     : "bg-card border-border"
                 }`}
                 data-testid={`home-package-${p.key}`}
