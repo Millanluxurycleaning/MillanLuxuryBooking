@@ -12,21 +12,14 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative py-20 md:py-32 overflow-hidden"
-      style={{
-        backgroundImage: `url(${background})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      }}
+      className="relative py-16 md:py-24 overflow-hidden bg-card"
     >
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
       
       <div className="relative z-10 container mx-auto px-6 md:px-8">
         <div className="max-w-4xl mx-auto">
           {/* Section Title */}
           <h2 className="font-serif text-3xl md:text-5xl font-semibold text-center mb-4">
-            About Millan Luxury Cleaning
+            Meet the Owner
           </h2>
           <p className="text-lg md:text-xl text-center text-muted-foreground mb-12 italic">
             A clean space should feel intentional, elevated, and cared for.

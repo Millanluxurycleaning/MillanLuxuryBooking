@@ -17,7 +17,6 @@ export function Navigation() {
   // Only pages with a dark photo/background at the top get the see-through bar with white text.
   // Light pages (Services, Book, Blog, Cart...) always get the solid bar so the menu stays readable.
   const hasDarkTop =
-    location === "/" ||
     location === "/partners" ||
     location === "/memberships" ||
     location === "/service-checklist" ||
@@ -39,14 +38,10 @@ export function Navigation() {
   }, []);
 
   const navLinks = [
-    { href: "/#about", label: "About" },
     { href: "/services", label: "Services" },
-    { href: "/memberships", label: "Memberships" },
-    { href: "/#gallery", label: "Gallery" },
+    { href: "/service-checklist", label: "Pricing & Packages" },
     { href: "/#testimonials", label: "Reviews" },
-    { href: "/blog", label: "Blog" },
-    { href: "/partners", label: "Partners" },
-    { href: "/#faq", label: "FAQ" },
+    { href: "/#about", label: "About" },
     { href: "/#contact", label: "Contact" },
   ];
 
@@ -66,7 +61,7 @@ export function Navigation() {
           {/* Logo */}
           <a
             href="/"
-            className="transition-opacity hover:opacity-80"
+            className="shrink-0 transition-opacity hover:opacity-80"
             data-testid="link-logo"
           >
             <img
@@ -77,7 +72,7 @@ export function Navigation() {
           </a>
           
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6">
             {navLinks.map((link) => (
               <a
                 key={link.href}

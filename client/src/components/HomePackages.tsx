@@ -1,0 +1,114 @@
+import { Button } from "@/components/ui/button";
+import { Check, KeyRound } from "lucide-react";
+import { servicePackages } from "@/data/servicePackages";
+
+// Simple, light package cards for the homepage (the full details live on /service-checklist)
+const order = ["essential", "deep", "vip", "move"] as const;
+const highlights: Record<string, string[]> = {
+  essential: ["Dust, vacuum and mop", "Kitchen and bathroom cleaning", "Mirrors and fixtures shined", "Luxury scent finish"],
+  deep: ["Everything in Essential", "Baseboards, doors and frames", "Hard-scrubbed bathrooms and tubs", "Blinds, fans, vents and light fixtures"],
+  vip: ["Everything in Deep Reset", "Inside fridge and up to 6 cabinets", "Up to 4 interior windows", "1 free add-on every month"],
+  move: ["Inside cabinets, drawers and closets", "Inside fridge and oven", "High vents, light fixtures and switches", "Baseboards, doors and blinds"],
+};
+const tags: Record<string, string> = {
+  essential: "Weekly & bi-weekly",
+  deep: "Start here",
+  vip: "Our signature",
+  move: "Empty homes",
+};
+
+export function HomePackages() {
+  const packages = order.map((k) => servicePackages.find((p) => p.key === k)!).filter(Boolean);
+
+  return (
+    <section id="services" className="bg-background py-16 md:py-24">
+      <div className="container mx-auto px-5 md:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
+          <p className="text-xs uppercase tracking-[0.2em] text-primary font-semibold mb-3">Our packages</p>
+          <h2 className="font-serif text-3xl md:text-5xl font-semibold mb-3">Choose your clean</h2>
+          <p className="text-muted-foreground text-base md:text-lg">
+            Four simple options. Every new client starts with a Luxury Deep Reset.
+          </p>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {packages.map((p) => {
+            const vip = p.key === "vip";
+            return (
+              <div
+                key={p.key}
+                className={`relative flex flex-col rounded-2xl border p-6 ${
+                  vip
+                    ? "bg-[#1f3d2b] text-white border-primary shadow-xl lg:-translate-y-2"
+                    : "bg-card border-border"
+                }`}
+                data-testid={`home-package-${p.key}`}
+              >
+                <span
+                  className={`self-start text-[11px] font-semibold uppercase tracking-wider rounded-full px-3 py-1 mb-4 ${
+                    vip ? "bg-primary text-black" : "bg-primary/15 text-foreground"
+                  }`}
+                >
+                  {tags[p.key]}
+                </span>
+                <h3 className="font-serif text-2xl font-semibold mb-2">{p.shortName}</h3>
+                <p className={`text-sm mb-5 ${vip ? "text-white/75" : "text-muted-foreground"}`}>{p.bestFor}</p>
+                <ul className="space-y-2 text-sm mb-6 flex-1">
+                  {highlights[p.key].map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                </ul>
+                <Button asChild variant={vip ? "default" : "outline"} className="w-full font-semibold">
+                  <a href="/book">Book Now</a>
+                </Button>
+                <a
+                  href={`/service-checklist#${p.key}`}
+                  className={`mt-3 text-center text-sm underline underline-offset-4 ${vip ? "text-white/80" : "text-muted-foreground"}`}
+                >
+                  See everything included
+                </a>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 text-sm text-muted-foreground">
+          <KeyRound className="w-4 h-4 text-primary" />
+          <span>Own an Airbnb or vacation rental?</span>
+          <a href="/services" className="font-semibold text-foreground underline underline-offset-4">
+            See Airbnb turnover cleaning
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HowItWorks() {
+  const steps = [
+    { n: 1, title: "Book online", text: "Pick your package, home size and time. It takes about a minute." },
+    { n: 2, title: "We clean", text: "Our team arrives on time and follows your package checklist." },
+    { n: 3, title: "You relax", text: "Come home to a spotless space and our signature scent." },
+  ];
+  return (
+    <section className="bg-card border-y border-border py-14 md:py-20">
+      <div className="container mx-auto px-5 md:px-8">
+        <h2 className="font-serif text-3xl md:text-4xl font-semibold text-center mb-10">How it works</h2>
+        <div className="grid gap-8 md:grid-cols-3 text-center max-w-5xl mx-auto">
+          {steps.map((s) => (
+            <div key={s.n}>
+              <div className="w-12 h-12 rounded-full border-2 border-primary text-primary font-serif text-xl font-semibold flex items-center justify-center mx-auto mb-4">
+                {s.n}
+              </div>
+              <h3 className="font-serif text-xl font-semibold mb-1">{s.title}</h3>
+              <p className="text-muted-foreground text-sm md:text-base">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
