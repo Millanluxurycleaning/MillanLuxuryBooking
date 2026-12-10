@@ -39,14 +39,14 @@ export function HomePackages() {
                 key={p.key}
                 className={`relative flex flex-col rounded-2xl border p-6 ${
                   vip
-                    ? "bg-[#292F08] text-white border-primary shadow-xl lg:-translate-y-2"
+                    ? "bg-[#185844] text-white border-primary shadow-xl lg:-translate-y-2"
                     : "bg-card border-border"
                 }`}
                 data-testid={`home-package-${p.key}`}
               >
                 <span
                   className={`self-start text-[11px] font-semibold uppercase tracking-wider rounded-full px-3 py-1 mb-4 ${
-                    vip ? "bg-primary text-black" : "bg-primary/15 text-foreground"
+                    vip ? "bg-primary text-white" : "bg-primary/15 text-foreground"
                   }`}
                 >
                   {tags[p.key]}

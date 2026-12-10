@@ -70,7 +70,7 @@ export function Hero() {
 
         {/* Photo grid */}
         <div className="relative max-w-xl w-full mx-auto">
-          <div className="grid grid-cols-2 gap-1.5 rounded-3xl overflow-hidden shadow-xl bg-[#0E0E10]">
+          <div className="grid grid-cols-2 gap-1.5 rounded-3xl overflow-hidden shadow-xl bg-[#102F27]">
             {tiles.map((t, i) => (
               <div key={t.label} className="relative aspect-square overflow-hidden">
                 <img
