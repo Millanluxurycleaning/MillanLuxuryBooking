@@ -74,7 +74,7 @@ export function Hero() {
             size="lg"
             variant="outline"
             onClick={() => setQuoteOpen(true)}
-            className="px-10 text-base font-semibold border-2 border-primary text-[#F2EBDD] bg-transparent hover:bg-primary/15 hover:text-[#F2EBDD]"
+            className="px-10 text-base font-semibold border-2 !border-primary text-[#F2EBDD] !bg-transparent hover:bg-primary/15 hover:text-[#F2EBDD]"
             data-testid="button-quote-hero"
           >
             Get a Free Quote
