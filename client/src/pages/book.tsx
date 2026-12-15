@@ -1163,7 +1163,7 @@ export default function BookingPage() {
                                     </p>
                                   )}
                                   {showAllAddOns && (
-                                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 mt-3">
+                                  <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5 mt-3">
                                     {extraTiers.map((tier) => {
                                       const qty = extraQuantities[tier.name] || 0;
                                       const label = tier.name.replace(/^\s*\+\s*/, "");
@@ -1171,12 +1171,12 @@ export default function BookingPage() {
                                       return (
                                         <div
                                           key={tier.name}
-                                          className={`relative rounded-2xl border-2 px-3 pt-4 pb-3 text-center transition-all ${
+                                          className={`relative rounded-xl border-2 px-1.5 pt-2.5 pb-2 text-center transition-all ${
                                             qty > 0 ? "border-primary bg-primary/10 shadow-sm" : "border-border bg-card hover:border-primary/60"
                                           }`}
                                         >
                                           {qty > 0 && (
-                                            <span className="absolute top-2 right-2 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+                                            <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-primary-foreground">
                                               ✓
                                             </span>
                                           )}
@@ -1187,30 +1187,30 @@ export default function BookingPage() {
                                             data-testid={`button-extra-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                                           >
                                             <span
-                                              className={`mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full text-3xl ${icon.bg}`}
+                                              className={`mx-auto mb-1.5 flex h-9 w-9 items-center justify-center rounded-full text-lg ${icon.bg}`}
                                               aria-hidden="true"
                                             >
                                               {icon.emoji}
                                             </span>
-                                            <p className="text-sm font-semibold leading-snug">{label}</p>
-                                            <p className="text-sm font-bold mt-0.5 text-[#8a6d1a]">+${tier.price.toFixed(2)}</p>
+                                            <p className="text-[11px] sm:text-xs font-semibold leading-tight">{label}</p>
+                                            <p className="text-[11px] sm:text-xs font-bold mt-0.5 text-[#8a6d1a]">+${tier.price.toFixed(2)}</p>
                                           </button>
                                           {qty > 0 && (
-                                            <div className="mt-2 flex items-center justify-center gap-3">
+                                            <div className="mt-1.5 flex items-center justify-center gap-2">
                                               <button
                                                 type="button"
                                                 aria-label={`One less ${label}`}
                                                 onClick={() => updateExtraQuantity(tier.name, qty - 1)}
-                                                className="h-7 w-7 rounded-full border border-primary text-foreground font-bold leading-none"
+                                                className="h-6 w-6 rounded-full border border-primary text-foreground text-xs font-bold leading-none"
                                               >
                                                 −
                                               </button>
-                                              <span className="text-sm font-semibold w-4 text-center">{qty}</span>
+                                              <span className="text-xs font-semibold w-3 text-center">{qty}</span>
                                               <button
                                                 type="button"
                                                 aria-label={`One more ${label}`}
                                                 onClick={() => updateExtraQuantity(tier.name, qty + 1)}
-                                                className="h-7 w-7 rounded-full border border-primary text-foreground font-bold leading-none"
+                                                className="h-6 w-6 rounded-full border border-primary text-foreground text-xs font-bold leading-none"
                                               >
                                                 +
                                               </button>
