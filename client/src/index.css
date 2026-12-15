@@ -420,3 +420,104 @@
     inset: -1px;
   }
 }
+
+/* ---------- Homepage intro effects (crown + business name) ---------- */
+.intro-crown {
+  position: relative;
+  display: inline-block;
+  animation: intro-crown-drop 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.intro-crown-float {
+  animation: intro-float 6s ease-in-out 1.2s infinite;
+}
+/* Light sweep that only shows on the crown itself (masked to the crown image) */
+.intro-crown-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 248, 220, 0.85) 50%, transparent 65%);
+  background-size: 300% 100%;
+  -webkit-mask: var(--crown-url) center / contain no-repeat;
+  mask: var(--crown-url) center / contain no-repeat;
+  mix-blend-mode: screen;
+  animation: intro-shine 4.5s ease-in-out 1.4s infinite;
+}
+.intro-glow {
+  animation: intro-glow 5s ease-in-out infinite;
+}
+/* MILLAN: ivory letters with a slow gold shine passing through */
+.intro-name {
+  background: linear-gradient(100deg, #F2EBDD 0%, #F2EBDD 40%, #E8C866 50%, #F2EBDD 60%, #F2EBDD 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: intro-shine 7s ease-in-out 2s infinite;
+}
+.intro-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: intro-letter-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.intro-tracking {
+  animation: intro-tracking-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s both;
+}
+.intro-line {
+  transform-origin: right center;
+  animation: intro-line-in 0.9s ease-out 1.3s both;
+}
+.intro-line-left {
+  transform-origin: left center;
+}
+.intro-diamond {
+  animation: intro-diamond-in 0.6s ease-out 1.6s both;
+}
+.intro-fade-up {
+  animation: intro-fade-up 0.8s ease-out both;
+}
+
+@keyframes intro-crown-drop {
+  0% { opacity: 0; transform: translateY(-24px) scale(0.85) rotate(-6deg); }
+  70% { opacity: 1; transform: translateY(4px) scale(1.03) rotate(1deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
+@keyframes intro-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes intro-shine {
+  0% { background-position: 100% 0; }
+  45%, 100% { background-position: 0% 0; }
+}
+@keyframes intro-glow {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes intro-letter-in {
+  0% { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes intro-tracking-in {
+  0% { opacity: 0; letter-spacing: 1.1em; }
+  100% { opacity: 1; letter-spacing: 0.5em; }
+}
+@keyframes intro-line-in {
+  0% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+@keyframes intro-diamond-in {
+  0% { opacity: 0; transform: rotate(45deg) scale(0); }
+  100% { opacity: 1; transform: rotate(45deg) scale(1); }
+}
+@keyframes intro-fade-up {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-crown, .intro-crown-float, .intro-crown-shine, .intro-glow, .intro-name,
+  .intro-letter, .intro-tracking, .intro-line, .intro-diamond, .intro-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
