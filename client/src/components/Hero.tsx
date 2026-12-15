@@ -17,9 +17,9 @@ const trust = [
 function GoldDivider() {
   return (
     <div className="flex items-center justify-center gap-3 my-5" aria-hidden="true">
-      <span className="h-px w-14 md:w-20 bg-gradient-to-r from-transparent to-primary" />
-      <span className="w-2 h-2 rotate-45 bg-primary" />
-      <span className="h-px w-14 md:w-20 bg-gradient-to-l from-transparent to-primary" />
+      <span className="intro-line h-px w-14 md:w-20 bg-gradient-to-r from-transparent to-primary" />
+      <span className="intro-diamond w-2 h-2 rotate-45 bg-primary" />
+      <span className="intro-line intro-line-left h-px w-14 md:w-20 bg-gradient-to-l from-transparent to-primary" />
     </div>
   );
 }
@@ -33,40 +33,54 @@ export function Hero() {
     <section className="relative overflow-hidden bg-[#102F27] text-[#F2EBDD] pt-28 pb-16 md:pt-36 md:pb-24">
       {/* Soft emerald glow behind the crown */}
       <div
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(700px_circle_at_50%_25%,rgba(24,88,68,0.9),transparent_70%)]"
+        className="intro-glow absolute inset-0 pointer-events-none bg-[radial-gradient(700px_circle_at_50%_25%,rgba(24,88,68,0.9),transparent_70%)]"
         aria-hidden="true"
       />
 
       <div className="relative container mx-auto px-5 md:px-8 text-center max-w-3xl">
         {/* Crown */}
-        <img
-          src={crown}
-          alt="Millan Luxury Cleaning gold crown logo"
-          className="w-28 md:w-36 mx-auto mb-4 drop-shadow-lg object-contain"
-          fetchPriority="high"
-          width={144}
-          height={144}
-        />
+        <div className="intro-crown mb-4">
+          <div
+            className="intro-crown-float relative"
+            style={{ ["--crown-url" as string]: `url("${crown}")` }}
+          >
+            <img
+              src={crown}
+              alt="Millan Luxury Cleaning gold crown logo"
+              className="w-28 md:w-36 mx-auto drop-shadow-[0_8px_24px_rgba(214,171,41,0.35)] object-contain"
+              fetchPriority="high"
+              width={144}
+              height={144}
+            />
+            <span className="intro-crown-shine" aria-hidden="true" />
+          </div>
+        </div>
 
         {/* Business name */}
         <div aria-hidden="true">
-          <div className="font-serif font-semibold text-5xl md:text-7xl tracking-[0.12em] leading-none">MILLAN</div>
-          <div className="mt-3 text-sm md:text-lg tracking-[0.5em] text-primary font-medium pl-[0.5em]">
+          <div className="font-serif font-semibold text-5xl md:text-7xl tracking-[0.12em] leading-none">
+            {"MILLAN".split("").map((ch, i) => (
+              <span key={i} className="intro-letter" style={{ animationDelay: `${0.35 + i * 0.08}s` }}>
+                <span className="intro-name" style={{ animationDelay: `${2 + i * 0.12}s` }}>{ch}</span>
+              </span>
+            ))}
+          </div>
+          <div className="intro-tracking mt-3 text-sm md:text-lg tracking-[0.5em] text-primary font-medium pl-[0.5em] whitespace-nowrap">
             LUXURY CLEANING
           </div>
         </div>
 
         <GoldDivider />
 
-        <h1 className="font-serif text-2xl md:text-4xl font-medium leading-snug mb-4">
+        <h1 className="intro-fade-up font-serif text-2xl md:text-4xl font-medium leading-snug mb-4" style={{ animationDelay: "1.5s" }}>
           Luxury house cleaning in Phoenix, Scottsdale &amp; the Valley
         </h1>
-        <p className="text-base md:text-lg text-[#F2EBDD]/75 max-w-xl mx-auto mb-8 leading-relaxed">
+        <p className="intro-fade-up text-base md:text-lg text-[#F2EBDD]/75 max-w-xl mx-auto mb-8 leading-relaxed" style={{ animationDelay: "1.7s" }}>
           Deep cleaning, recurring maid service, and move-in/move-out cleaning. Pick a package, choose a time,
           and come home to a spotless house.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-3 justify-center mb-5">
+        <div className="intro-fade-up flex flex-col sm:flex-row gap-3 justify-center mb-5" style={{ animationDelay: "1.9s" }}>
           <Button asChild size="lg" className="px-10 text-base font-semibold" data-testid="button-book-hero">
             <a href="/book">Book Now</a>
           </Button>
