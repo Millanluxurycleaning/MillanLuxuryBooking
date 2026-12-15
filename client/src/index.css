@@ -521,3 +521,10 @@
     opacity: 1 !important;
   }
 }
+
+/* Brand background for dark sections and inner pages (replaces the jungle photo) */
+.forest-luxe {
+  background-color: #102F27;
+  background-image: radial-gradient(1100px circle at 50% 0%, rgba(24, 88, 68, 0.95) 0%, rgba(16, 47, 39, 0) 65%);
+  background-repeat: no-repeat;
+}
