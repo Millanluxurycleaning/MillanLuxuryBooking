@@ -85,6 +85,46 @@ export const seoPages = {
     changefreq: "monthly",
     priority: 0.5,
   },
+  about: {
+    path: "/about",
+    title: "About Us — Meet the Owner of Millan Luxury Cleaning",
+    description:
+      "Meet Ivan Millan, founder of Millan Luxury Cleaning: a bonded and insured luxury house cleaning company serving Phoenix, Scottsdale, Paradise Valley and the whole Valley.",
+    changefreq: "monthly",
+    priority: 0.6,
+  },
+  reviews: {
+    path: "/reviews",
+    title: "Reviews — What Phoenix Clients Say About Our House Cleaning",
+    description:
+      "Read 5-star reviews from Millan Luxury Cleaning clients across Phoenix, Scottsdale, Glendale, Peoria and the Valley.",
+    changefreq: "weekly",
+    priority: 0.7,
+  },
+  gallery: {
+    path: "/gallery",
+    title: "Before & After Gallery — Deep Cleaning, Kitchens & Bathrooms",
+    description:
+      "See before and after photos of our deep cleaning, move-out cleaning, kitchens and bathrooms across the Phoenix Valley.",
+    changefreq: "monthly",
+    priority: 0.6,
+  },
+  faq: {
+    path: "/faq",
+    title: "House Cleaning FAQ — Pricing, Booking & What's Included",
+    description:
+      "Answers to common questions about Millan Luxury Cleaning: pricing, booking, packages, add-ons, pets, and service areas in Phoenix and the Valley.",
+    changefreq: "monthly",
+    priority: 0.6,
+  },
+  contact: {
+    path: "/contact",
+    title: "Contact Us — Free Cleaning Quote in Phoenix, AZ",
+    description:
+      "Contact Millan Luxury Cleaning for a free house cleaning quote in Phoenix, Scottsdale and the Valley. Call or text (623) 432-1660.",
+    changefreq: "monthly",
+    priority: 0.7,
+  },
 } satisfies Record<string, SeoPage>;
 
 // One page per city (/cleaning/<city>) for local search
