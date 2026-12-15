@@ -4,7 +4,8 @@ import { PageSEO } from "@/components/PageSEO";
 import { HomePackages } from "@/components/HomePackages";
 import { seoPages } from "@shared/seoPages";
 import { Button } from "@/components/ui/button";
-import { KeyRound, Plus, Crown, Check } from "lucide-react";
+import { KeyRound, Plus, Crown } from "lucide-react";
+import { addOnIcon } from "@/data/servicePackages";
 
 const airbnb = [
   { name: "Weekly & Bi-Weekly Turnovers", text: "Regular guest-ready resets between stays, with laundry available." },
@@ -96,7 +97,7 @@ export default function ServicesPage() {
                   key={a}
                   className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm"
                 >
-                  <Check className="w-4 h-4 text-primary" />
+                  <span aria-hidden="true">{addOnIcon(a).emoji}</span>
                   {a}
                 </li>
               ))}

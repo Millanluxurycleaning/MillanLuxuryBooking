@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar, Clock, Sparkles, Home, ShieldCheck, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Star, Copy, Check } from "lucide-react";
 import { BookingUpsellCarousel } from "@/components/BookingUpsellCarousel";
-import { packageForService, packageByKey, displayServiceName } from "@/data/servicePackages";
+import { packageForService, packageByKey, displayServiceName , addOnIcon } from "@/data/servicePackages";
 import type { ServiceItem, ServicePricingTier } from "@shared/types";
 
 // Square footage pricing tiers
@@ -1140,8 +1140,8 @@ export default function BookingPage() {
                                         aria-expanded={showAllAddOns}
                                         className={`w-full flex items-center justify-between rounded-xl border-2 px-4 py-3 text-left transition-all ${
                                           showAllAddOns || pickedCount > 0
-                                            ? "border-purple-500 bg-gradient-to-br from-purple-50 to-pink-50"
-                                            : "border-purple-200 hover:border-purple-400"
+                                            ? "border-primary bg-primary/10"
+                                            : "border-primary/40 hover:border-primary"
                                         }`}
                                         data-testid="button-toggle-addons"
                                       >
@@ -1153,7 +1153,7 @@ export default function BookingPage() {
                                             Inside fridge, oven, cabinets, windows & more
                                           </span>
                                         </span>
-                                        <ChevronDown className={`w-5 h-5 text-purple-600 transition-transform ${showAllAddOns ? "rotate-180" : ""}`} />
+                                        <ChevronDown className={`w-5 h-5 text-primary transition-transform ${showAllAddOns ? "rotate-180" : ""}`} />
                                       </button>
                                     );
                                   })()}
@@ -1163,33 +1163,45 @@ export default function BookingPage() {
                                     </p>
                                   )}
                                   {showAllAddOns && (
-                                  <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3 mt-3">
+                                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 mt-3">
                                     {extraTiers.map((tier) => {
                                       const qty = extraQuantities[tier.name] || 0;
                                       const label = tier.name.replace(/^\s*\+\s*/, "");
+                                      const icon = addOnIcon(label);
                                       return (
                                         <div
                                           key={tier.name}
-                                          className={`rounded-xl border-2 px-3 py-2.5 transition-all ${
-                                            qty > 0 ? "border-purple-500 bg-gradient-to-br from-purple-50 to-pink-50" : "border-border"
+                                          className={`relative rounded-2xl border-2 px-3 pt-4 pb-3 text-center transition-all ${
+                                            qty > 0 ? "border-primary bg-primary/10 shadow-sm" : "border-border bg-card hover:border-primary/60"
                                           }`}
                                         >
+                                          {qty > 0 && (
+                                            <span className="absolute top-2 right-2 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+                                              ✓
+                                            </span>
+                                          )}
                                           <button
                                             type="button"
                                             onClick={() => updateExtraQuantity(tier.name, qty > 0 ? 0 : 1)}
-                                            className="w-full text-left"
+                                            className="w-full"
                                             data-testid={`button-extra-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                                           >
+                                            <span
+                                              className={`mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full text-3xl ${icon.bg}`}
+                                              aria-hidden="true"
+                                            >
+                                              {icon.emoji}
+                                            </span>
                                             <p className="text-sm font-semibold leading-snug">{label}</p>
-                                            <p className="text-sm text-purple-600 font-bold mt-0.5">+${tier.price.toFixed(2)}</p>
+                                            <p className="text-sm font-bold mt-0.5 text-[#8a6d1a]">+${tier.price.toFixed(2)}</p>
                                           </button>
                                           {qty > 0 && (
-                                            <div className="mt-2 flex items-center gap-3">
+                                            <div className="mt-2 flex items-center justify-center gap-3">
                                               <button
                                                 type="button"
                                                 aria-label={`One less ${label}`}
                                                 onClick={() => updateExtraQuantity(tier.name, qty - 1)}
-                                                className="h-7 w-7 rounded-full border border-purple-300 text-purple-700 font-bold leading-none"
+                                                className="h-7 w-7 rounded-full border border-primary text-foreground font-bold leading-none"
                                               >
                                                 −
                                               </button>
@@ -1198,7 +1210,7 @@ export default function BookingPage() {
                                                 type="button"
                                                 aria-label={`One more ${label}`}
                                                 onClick={() => updateExtraQuantity(tier.name, qty + 1)}
-                                                className="h-7 w-7 rounded-full border border-purple-300 text-purple-700 font-bold leading-none"
+                                                className="h-7 w-7 rounded-full border border-primary text-foreground font-bold leading-none"
                                               >
                                                 +
                                               </button>
