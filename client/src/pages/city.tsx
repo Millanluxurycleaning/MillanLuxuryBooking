@@ -130,10 +130,8 @@ export default function CityPage({ params }: { params: { city: string } }) {
       />
       <Navigation />
       <main
-        className="relative text-white"
-        style={{ backgroundImage: `url(${background})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}
+        className="relative text-white forest-luxe"
       >
-        <div className="absolute inset-0 bg-black/70 pointer-events-none" />
         <div className="relative z-10 container mx-auto max-w-5xl px-6 md:px-8 pt-32 pb-20 space-y-14">
           {/* Heading */}
           <header className="text-center space-y-4">

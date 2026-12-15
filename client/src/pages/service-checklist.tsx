@@ -115,10 +115,8 @@ export default function ServiceChecklistPage() {
       />
       <Navigation />
       <main
-        className="relative text-white"
-        style={{ backgroundImage: `url(${background})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}
+        className="relative text-white forest-luxe"
       >
-        <div className="absolute inset-0 bg-black/70 pointer-events-none" />
         <div className="relative z-10 container mx-auto max-w-5xl px-4 md:px-8 pt-28 md:pt-32 pb-20 space-y-10">
           <header className="text-center space-y-4">
             <h1 className="font-serif text-3xl md:text-5xl font-semibold">Our Cleaning Packages</h1>
