@@ -40,9 +40,9 @@ export function Navigation() {
   const navLinks = [
     { href: "/services", label: "Services" },
     { href: "/service-checklist", label: "Pricing & Packages" },
-    { href: "/#testimonials", label: "Reviews" },
-    { href: "/#about", label: "About" },
-    { href: "/#contact", label: "Contact" },
+    { href: "/reviews", label: "Reviews" },
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
   ];
 
   return (

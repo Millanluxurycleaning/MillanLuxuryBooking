@@ -24,7 +24,7 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <a 
-                  href="/#about" 
+                  href="/about" 
                   className="text-muted-foreground hover:text-primary transition-colors text-sm"
                   data-testid="link-footer-about"
                 >
@@ -60,7 +60,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="/#gallery"
+                  href="/gallery"
                   className="text-muted-foreground hover:text-primary transition-colors text-sm"
                   data-testid="link-footer-gallery"
                 >
@@ -69,7 +69,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="/#testimonials"
+                  href="/reviews"
                   className="text-muted-foreground hover:text-primary transition-colors text-sm"
                   data-testid="link-footer-testimonials"
                 >
@@ -91,13 +91,13 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="/#faq" className="text-muted-foreground hover:text-primary transition-colors text-sm">
+                <a href="/faq" className="text-muted-foreground hover:text-primary transition-colors text-sm">
                   FAQ
                 </a>
               </li>
               <li>
                 <a
-                  href="/#contact"
+                  href="/contact"
                   className="text-muted-foreground hover:text-primary transition-colors text-sm"
                   data-testid="link-footer-contact"
                 >

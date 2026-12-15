@@ -78,7 +78,7 @@ export function HomePackages() {
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 text-sm text-muted-foreground">
           <KeyRound className="w-4 h-4 text-primary" />
           <span>Own an Airbnb or vacation rental?</span>
-          <a href="/services" className="font-semibold text-foreground underline underline-offset-4">
+          <a href="/services#airbnb" className="font-semibold text-foreground underline underline-offset-4">
             See Airbnb turnover cleaning
           </a>
         </div>
