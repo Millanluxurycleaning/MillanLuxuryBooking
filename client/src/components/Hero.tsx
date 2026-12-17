@@ -7,6 +7,10 @@ import { QuoteModal } from "@/components/QuoteModal";
 const fallbackCrown =
   "https://gwzcdrue1bdrchlh.public.blob.vercel-storage.com/static/millan-logo%20-%20Edited.png";
 
+// Bright "after" photo from the gallery (admins can swap it with the "homeHeroPhoto" site asset)
+const fallbackHeroPhoto =
+  "https://gwzcdrue1bdrchlh.public.blob.vercel-storage.com/images/7EA82D2F-E177-413E-8D5D-CE33DCBAC003_1_102_o.jpeg";
+
 const trust = [
   { icon: ShieldCheck, label: "Bonded & insured" },
   { icon: Leaf, label: "Eco-friendly, pet-safe products" },
@@ -27,17 +31,19 @@ function GoldDivider() {
 export function Hero() {
   const { data: assets = {} } = useAssets();
   const crown = assets?.heroCrown?.url ?? fallbackCrown;
+  const heroPhoto = assets?.homeHeroPhoto?.url ?? fallbackHeroPhoto;
   const [quoteOpen, setQuoteOpen] = useState(false);
 
   return (
     <section className="relative overflow-hidden bg-[#102F27] text-[#F2EBDD] pt-28 pb-16 md:pt-36 md:pb-24">
       {/* Soft emerald glow behind the crown */}
       <div
-        className="intro-glow absolute inset-0 pointer-events-none bg-[radial-gradient(700px_circle_at_50%_25%,rgba(24,88,68,0.9),transparent_70%)]"
+        className="intro-glow absolute inset-0 pointer-events-none bg-[radial-gradient(800px_circle_at_30%_25%,rgba(24,88,68,0.9),transparent_70%)]"
         aria-hidden="true"
       />
 
-      <div className="relative container mx-auto px-5 md:px-8 text-center max-w-3xl">
+      <div className="relative container mx-auto px-5 md:px-8 max-w-7xl grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
+      <div className="text-center">
         {/* Crown */}
         <div className="intro-crown mb-4">
           <div
@@ -117,6 +123,30 @@ export function Hero() {
             </li>
           ))}
         </ul>
+      </div>
+
+        {/* Photo in an arched gold frame */}
+        <div className="intro-fade-up relative mx-auto w-full max-w-sm lg:max-w-md" style={{ animationDelay: "1.2s" }}>
+          <div className="rounded-t-full rounded-b-2xl border border-primary/50 p-2">
+            <div className="rounded-t-full rounded-b-xl overflow-hidden aspect-[3/4]">
+              <img
+                src={heroPhoto}
+                alt="A bathroom after a Millan Luxury Cleaning deep clean"
+                className="h-full w-full object-cover"
+                width={600}
+                height={800}
+              />
+            </div>
+          </div>
+          <div className="absolute -bottom-5 -left-3 md:-left-8 bg-[#F2EBDD] text-[#102F27] px-5 py-3 shadow-2xl">
+            <div className="flex text-primary mb-0.5">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Star key={i} className="w-4 h-4 fill-current" />
+              ))}
+            </div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8a6d1a]">5-star rated</p>
+          </div>
+        </div>
       </div>
       <QuoteModal open={quoteOpen} onClose={() => setQuoteOpen(false)} />
     </section>
