@@ -60,7 +60,7 @@ export default function LuxuryConcept() {
       {/* Top bar */}
       <header className="fixed inset-x-0 top-0 z-50 bg-[#102F27]/95 backdrop-blur text-[#F2EBDD]">
         <div className="mx-auto max-w-7xl px-5 md:px-10 h-16 md:h-20 flex justify-between lg:grid lg:grid-cols-3 items-center">
-          <nav className="hidden lg:flex gap-7 caps whitespace-nowrap text-[#F2EBDD]/80">
+          <nav className="hidden xl:flex gap-7 caps whitespace-nowrap text-[#F2EBDD]/80">
             <a href="#collection" className="hover:text-[#E3C77A]">Services &amp; Prices</a>
             <a href="#how" className="hover:text-[#E3C77A]">How It Works</a>
             <a href="#atelier" className="hover:text-[#E3C77A]">Our Work</a>
