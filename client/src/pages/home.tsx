@@ -1,5 +1,6 @@
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
+import { CitiesMarquee } from "@/components/CitiesMarquee";
 import { About } from "@/components/About";
 import { HomePackages, HowItWorks } from "@/components/HomePackages";
 import { Gallery } from "@/components/Gallery";
@@ -18,6 +19,7 @@ export default function Home() {
       <Navigation />
       <main>
         <Hero />
+        <CitiesMarquee />
         <HowItWorks />
         <HomePackages />
         <Testimonials />
