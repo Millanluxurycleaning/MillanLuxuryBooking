@@ -22,8 +22,8 @@ export function HomePackages() {
 
   return (
     <section id="services" className="bg-background py-20 md:py-24">
-      <div className="container mx-auto px-6 md:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-14">
+      <div className="container mx-auto px-4 md:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-8 md:mb-14">
           <p className="text-xs uppercase tracking-[0.2em] text-primary font-semibold mb-3">Our packages</p>
           <h2 className="font-serif text-3xl md:text-5xl font-semibold mb-3">Choose your clean</h2>
           <p className="text-muted-foreground text-base md:text-lg">
@@ -31,13 +31,13 @@ export function HomePackages() {
           </p>
         </div>
 
-        <div className="grid gap-7 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {packages.map((p) => {
             const vip = p.key === "vip";
             return (
               <div
                 key={p.key}
-                className={`relative flex flex-col rounded-2xl border p-7 sm:p-6 ${
+                className={`relative flex flex-col rounded-2xl border p-3.5 sm:p-6 ${
                   vip
                     ? "bg-[#185844] text-white border-primary shadow-xl lg:-translate-y-2"
                     : "bg-card border-border"
@@ -45,30 +45,31 @@ export function HomePackages() {
                 data-testid={`home-package-${p.key}`}
               >
                 <span
-                  className={`self-start text-[11px] font-semibold uppercase tracking-wider rounded-full px-3 py-1 mb-4 ${
+                  className={`self-start text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider rounded-full px-2 sm:px-3 py-0.5 sm:py-1 mb-2.5 sm:mb-4 ${
                     vip ? "bg-primary text-[#102F27]" : "bg-primary/15 text-foreground"
                   }`}
                 >
                   {tags[p.key]}
                 </span>
-                <h3 className="font-serif text-2xl font-semibold mb-2">{p.shortName}</h3>
-                <p className={`text-sm mb-5 ${vip ? "text-white/75" : "text-muted-foreground"}`}>{p.bestFor}</p>
-                <ul className="space-y-3 sm:space-y-2 text-[0.95rem] sm:text-sm mb-7 sm:mb-6 flex-1">
+                <h3 className="font-serif text-lg leading-tight sm:text-2xl font-semibold mb-1.5 sm:mb-2">{p.shortName}</h3>
+                <p className={`hidden sm:block text-sm mb-5 ${vip ? "text-white/75" : "text-muted-foreground"}`}>{p.bestFor}</p>
+                <ul className="space-y-1.5 sm:space-y-2 text-xs sm:text-sm mb-4 sm:mb-6 flex-1">
                   {highlights[p.key].map((item) => (
-                      <li key={item} className="flex gap-2">
-                        <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                      <li key={item} className="flex gap-1.5 sm:gap-2 leading-snug">
+                        <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
                 </ul>
-                <Button asChild className="w-full font-semibold">
+                <Button asChild className="w-full font-semibold h-9 text-sm sm:h-10">
                   <a href="/book">Book Now</a>
                 </Button>
                 <a
                   href={`/service-checklist#${p.key}`}
-                  className={`mt-3 text-center text-sm underline underline-offset-4 ${vip ? "text-white/80" : "text-muted-foreground"}`}
+                  className={`mt-2 sm:mt-3 text-center text-[11px] sm:text-sm underline underline-offset-4 ${vip ? "text-white/80" : "text-muted-foreground"}`}
                 >
-                  See everything included
+                  <span className="sm:hidden">What's included</span>
+                  <span className="hidden sm:inline">See everything included</span>
                 </a>
               </div>
             );
