@@ -8,8 +8,7 @@ const fallbackCrown =
   "https://gwzcdrue1bdrchlh.public.blob.vercel-storage.com/static/millan-logo%20-%20Edited.png";
 
 // Bright "after" photo from the gallery (admins can swap it with the "homeHeroPhoto" site asset)
-const fallbackHeroPhoto =
-  "https://gwzcdrue1bdrchlh.public.blob.vercel-storage.com/images/7EA82D2F-E177-413E-8D5D-CE33DCBAC003_1_102_o.jpeg";
+const fallbackHeroPhoto = "/hero-bedroom.jpg";
 
 const trust = [
   { icon: ShieldCheck, label: "Bonded & insured" },
@@ -131,7 +130,7 @@ export function Hero() {
             <div className="rounded-t-full rounded-b-xl overflow-hidden aspect-[3/4]">
               <img
                 src={heroPhoto}
-                alt="A bathroom after a Millan Luxury Cleaning deep clean"
+                alt="A bright, spotless bedroom cleaned by Millan Luxury Cleaning"
                 className="h-full w-full object-cover"
                 width={600}
                 height={800}
