@@ -59,20 +59,20 @@ export default function LuxuryConcept() {
 
       {/* Top bar */}
       <header className="fixed inset-x-0 top-0 z-50 bg-[#102F27]/95 backdrop-blur text-[#F2EBDD]">
-        <div className="mx-auto max-w-7xl px-5 md:px-10 h-16 md:h-20 grid grid-cols-3 items-center">
+        <div className="mx-auto max-w-7xl px-5 md:px-10 h-16 md:h-20 flex justify-between lg:grid lg:grid-cols-3 items-center">
           <nav className="hidden lg:flex gap-7 caps whitespace-nowrap text-[#F2EBDD]/80">
-            <a href="#collection" className="hover:text-[#E3C77A]">Services</a>
-            <a href="#standard" className="hover:text-[#E3C77A]">The Standard</a>
+            <a href="#collection" className="hover:text-[#E3C77A]">Services &amp; Prices</a>
+            <a href="#how" className="hover:text-[#E3C77A]">How It Works</a>
             <a href="#atelier" className="hover:text-[#E3C77A]">Our Work</a>
           </nav>
-          <a href="/luxury" className="col-start-2 justify-self-center flex items-center gap-2">
+          <a href="/luxury" className="lg:col-start-2 lg:justify-self-center flex items-center gap-2">
             <img src={LOGO} alt="" className="h-8 w-8 object-contain" />
-            <span className="serif text-xl md:text-2xl tracking-[0.25em]">MILLAN</span>
+            <span className="serif text-lg md:text-2xl tracking-[0.2em] md:tracking-[0.25em]">MILLAN</span>
           </a>
           <div className="justify-self-end flex items-center gap-5">
-            <a href="tel:+16234321660" className="hidden md:inline caps text-[#F2EBDD]/80 hover:text-[#E3C77A]">(623) 432-1660</a>
-            <a href="/book" className="caps border border-[#C9A24A] text-[#E3C77A] px-4 py-2 hover:bg-[#C9A24A] hover:text-[#102F27] transition">
-              Reserve
+            <a href="tel:+16234321660" className="hidden lg:inline caps text-[#F2EBDD]/80 hover:text-[#E3C77A]">(623) 432-1660</a>
+            <a href="/book" className="caps whitespace-nowrap border border-[#C9A24A] text-[#E3C77A] px-3 md:px-4 py-2 hover:bg-[#C9A24A] hover:text-[#102F27] transition">
+              Book Now
             </a>
           </div>
         </div>
@@ -83,19 +83,24 @@ export default function LuxuryConcept() {
         <div className="absolute inset-0 bg-[radial-gradient(900px_circle_at_80%_20%,rgba(24,88,68,.8),transparent_60%)]" />
         <div className="relative mx-auto max-w-7xl px-5 md:px-10 grid gap-12 lg:grid-cols-[1.1fr_.9fr] items-center">
           <div className="reveal">
-            <p className="caps text-[#E3C77A] mb-6">Luxury home care · Phoenix &amp; the Valley</p>
-            <h1 className="serif text-5xl md:text-7xl leading-[1.02] font-medium">
-              The art of a <em className="text-[#E3C77A] not-italic md:italic">perfectly</em> kept home.
+            <p className="caps text-[#E3C77A] mb-6">Millan Luxury Cleaning · Phoenix &amp; the Valley</p>
+            <h1 className="serif text-4xl md:text-6xl leading-[1.05] font-medium">
+              Luxury house cleaning, <em className="text-[#E3C77A]">done right.</em>
             </h1>
             <div className="hair w-40 my-8" />
             <p className="text-[#F2EBDD]/75 text-base md:text-lg max-w-md leading-relaxed">
-              Discreet, detail-obsessed house cleaning for homes that deserve more than a quick wipe. Bonded, insured,
-              and finished with our signature scent.
+              We clean houses, apartments and condos: deep cleans, weekly or bi-weekly cleaning, and move-in/move-out
+              cleaning. Pick a service, choose a time online, and come home to a spotless house.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row gap-4">
-              <a href="/book" className="btn-gold">Reserve a Cleaning →</a>
-              <a href="#collection" className="btn-line text-[#F2EBDD]">View Services</a>
+              <a href="/book" className="btn-gold">Book a Cleaning →</a>
+              <a href="#collection" className="btn-line text-[#F2EBDD]">See Services &amp; Prices</a>
             </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#F2EBDD]/80">
+              <li>✓ Bonded &amp; insured</li>
+              <li>✓ Eco-friendly, pet-safe products</li>
+              <li>✓ 100% satisfaction guarantee</li>
+            </ul>
           </div>
           <div className="reveal relative mx-auto w-full max-w-md" style={{ animationDelay: ".25s" }}>
             <div className="arch border border-[#C9A24A]/50 p-2">
@@ -114,6 +119,7 @@ export default function LuxuryConcept() {
       {/* Cities marquee */}
       <div className="bg-[#0b221c] text-[#F2EBDD]/70 py-4 overflow-hidden border-y border-[#C9A24A]/20">
         <div className="marquee caps">
+          <span className="whitespace-nowrap text-[#E3C77A]">Areas we serve:</span>
           {[...CITIES, ...CITIES].map((c, i) => (
             <span key={i} className="flex items-center gap-12 whitespace-nowrap">
               {c} <span className="text-[#C9A24A]">◆</span>
@@ -126,8 +132,9 @@ export default function LuxuryConcept() {
       <section id="collection" className="py-20 md:py-28">
         <div className="mx-auto max-w-5xl px-5 md:px-10">
           <div className="text-center mb-14">
-            <p className="caps text-[#8a6d1a] mb-4">The Collection</p>
-            <h2 className="serif text-4xl md:text-5xl">Four ways to care for your home</h2>
+            <p className="caps text-[#8a6d1a] mb-4">Services &amp; Prices</p>
+            <h2 className="serif text-4xl md:text-5xl">Choose your cleaning</h2>
+            <p className="mt-4 text-[#0f1a16]/65">Not sure which one? New clients start with a <strong>Luxury Deep Reset</strong>.</p>
           </div>
           <div className="border-t border-[#102F27]/15">
             {packages.map((p, i) => (
@@ -149,15 +156,43 @@ export default function LuxuryConcept() {
                 </span>
                 <span className="flex items-center gap-3">
                   {PRICES[p.key] && <span className="hidden sm:inline caps">{PRICES[p.key]}</span>}
-                  <span className="row-arrow text-2xl transition-transform">→</span>
+                  <span className={`caps px-4 py-2 border transition ${p.key === "vip" ? "border-[#E3C77A] text-[#E3C77A]" : "border-[#102F27]/40"} group-hover:bg-[#C9A24A] group-hover:text-[#102F27] group-hover:border-[#C9A24A]`}>Book</span>
                 </span>
               </a>
             ))}
           </div>
           <p className="text-center mt-10 text-sm text-[#0f1a16]/60">
-            Also available: Airbnb turnovers, monthly memberships and add-ons.{" "}
-            <a href="/service-checklist" className="underline underline-offset-4 hover:text-[#8a6d1a]">Compare everything included</a>
+            Also available: <a href="/services#airbnb" className="underline underline-offset-4">Airbnb cleaning</a>,{" "}
+            <a href="/memberships" className="underline underline-offset-4">monthly memberships</a> and{" "}
+            <a href="/services#add-ons" className="underline underline-offset-4">add-ons</a> (inside fridge, oven, cabinets…).{" "}
+            <a href="/service-checklist" className="underline underline-offset-4 hover:text-[#8a6d1a]">See exactly what's included</a>
           </p>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section id="how" className="bg-[#102F27] text-[#F2EBDD] py-20 md:py-24">
+        <div className="mx-auto max-w-5xl px-5 md:px-10">
+          <div className="text-center mb-12">
+            <p className="caps text-[#E3C77A] mb-4">How it works</p>
+            <h2 className="serif text-4xl md:text-5xl">Booking takes about a minute</h2>
+          </div>
+          <div className="grid gap-10 md:grid-cols-3 text-center">
+            {[
+              ["1", "Choose your service", "Pick a cleaning and your home size. You see the price right away."],
+              ["2", "Pick a date & time", "Choose an open time that works for you and book online."],
+              ["3", "We clean, you relax", "Our team arrives on time and leaves your home spotless."],
+            ].map(([n, t, d]) => (
+              <div key={n}>
+                <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-[#C9A24A] serif text-2xl text-[#E3C77A]">{n}</div>
+                <h3 className="serif text-2xl mb-2">{t}</h3>
+                <p className="text-[#F2EBDD]/70">{d}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-12">
+            <a href="/book" className="btn-gold">Book a Cleaning →</a>
+          </div>
         </div>
       </section>
 
@@ -165,14 +200,14 @@ export default function LuxuryConcept() {
       <section id="standard" className="bg-[#F2EBDD] py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-5 md:px-10">
           <div className="text-center mb-14">
-            <p className="caps text-[#8a6d1a] mb-4">The Millan Standard</p>
-            <h2 className="serif text-4xl md:text-5xl">Quietly exceptional</h2>
+            <p className="caps text-[#8a6d1a] mb-4">Why clients choose us</p>
+            <h2 className="serif text-4xl md:text-5xl">The Millan difference</h2>
           </div>
           <div className="grid gap-12 md:grid-cols-3 text-center">
             {[
-              ["Discretion", "A bonded and insured team that respects your home, your privacy and your routine."],
-              ["Detail", "A written checklist for every package, and a final walkthrough before we leave."],
-              ["Signature finish", "Every visit ends with our luxury scent and a home reset to perfection."],
+              ["Trusted team", "Bonded and insured. We respect your home, your privacy and your routine."],
+              ["Nothing missed", "We follow a written checklist for your service and do a final walkthrough before we leave."],
+              ["Happy guarantee", "If something isn't right, just tell us and we'll come back and fix it."],
             ].map(([t, d], i) => (
               <div key={t}>
                 <p className="serif text-5xl text-[#C9A24A] mb-4">{NUMERALS[i]}</p>
@@ -201,7 +236,7 @@ export default function LuxuryConcept() {
         <div className="mx-auto max-w-6xl px-5 md:px-10">
           <div className="text-center mb-14">
             <p className="caps text-[#E3C77A] mb-4">Our Work</p>
-            <h2 className="serif text-4xl md:text-5xl">Rooms, reset</h2>
+            <h2 className="serif text-4xl md:text-5xl">Real homes we cleaned</h2>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             {GALLERY.map((g, i) => (
@@ -243,9 +278,9 @@ export default function LuxuryConcept() {
         <div className="absolute inset-0 bg-[radial-gradient(700px_circle_at_50%_0%,rgba(24,88,68,.9),transparent_70%)]" />
         <div className="relative px-5">
           <img src={LOGO} alt="" className="h-16 w-16 mx-auto mb-6 object-contain" />
-          <h2 className="serif text-4xl md:text-6xl mb-4">Your home, reserved.</h2>
+          <h2 className="serif text-4xl md:text-6xl mb-4">Ready for a spotless home?</h2>
           <p className="text-[#F2EBDD]/70 mb-10">Book online in about a minute, or call (623) 432-1660.</p>
-          <a href="/book" className="btn-gold">Reserve a Cleaning →</a>
+          <a href="/book" className="btn-gold">Book a Cleaning →</a>
         </div>
       </section>
 
