@@ -21,9 +21,9 @@ export function HomePackages() {
   const packages = order.map((k) => servicePackages.find((p) => p.key === k)!).filter(Boolean);
 
   return (
-    <section id="services" className="bg-background py-16 md:py-24">
-      <div className="container mx-auto px-5 md:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
+    <section id="services" className="bg-background py-20 md:py-24">
+      <div className="container mx-auto px-6 md:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-14">
           <p className="text-xs uppercase tracking-[0.2em] text-primary font-semibold mb-3">Our packages</p>
           <h2 className="font-serif text-3xl md:text-5xl font-semibold mb-3">Choose your clean</h2>
           <p className="text-muted-foreground text-base md:text-lg">
@@ -31,13 +31,13 @@ export function HomePackages() {
           </p>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-7 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {packages.map((p) => {
             const vip = p.key === "vip";
             return (
               <div
                 key={p.key}
-                className={`relative flex flex-col rounded-2xl border p-6 ${
+                className={`relative flex flex-col rounded-2xl border p-7 sm:p-6 ${
                   vip
                     ? "bg-[#185844] text-white border-primary shadow-xl lg:-translate-y-2"
                     : "bg-card border-border"
@@ -53,7 +53,7 @@ export function HomePackages() {
                 </span>
                 <h3 className="font-serif text-2xl font-semibold mb-2">{p.shortName}</h3>
                 <p className={`text-sm mb-5 ${vip ? "text-white/75" : "text-muted-foreground"}`}>{p.bestFor}</p>
-                <ul className="space-y-2 text-sm mb-6 flex-1">
+                <ul className="space-y-3 sm:space-y-2 text-[0.95rem] sm:text-sm mb-7 sm:mb-6 flex-1">
                   {highlights[p.key].map((item) => (
                       <li key={item} className="flex gap-2">
                         <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
@@ -94,10 +94,10 @@ export function HowItWorks() {
     { n: 3, title: "You relax", text: "Come home to a spotless space and our signature scent." },
   ];
   return (
-    <section className="bg-card border-y border-border py-14 md:py-20">
-      <div className="container mx-auto px-5 md:px-8">
-        <h2 className="font-serif text-3xl md:text-4xl font-semibold text-center mb-10">How it works</h2>
-        <div className="grid gap-8 md:grid-cols-3 text-center max-w-5xl mx-auto">
+    <section className="bg-card border-y border-border py-20 md:py-20">
+      <div className="container mx-auto px-8 md:px-8">
+        <h2 className="font-serif text-3xl md:text-4xl font-semibold text-center mb-12 md:mb-10">How it works</h2>
+        <div className="grid gap-12 md:gap-8 md:grid-cols-3 text-center max-w-5xl mx-auto">
           {steps.map((s) => (
             <div key={s.n}>
               <div className="w-12 h-12 rounded-full border-2 border-primary text-primary font-serif text-xl font-semibold flex items-center justify-center mx-auto mb-4">

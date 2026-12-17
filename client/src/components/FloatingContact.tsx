@@ -1,11 +1,20 @@
-import { useState } from "react";
-import { Phone, MessageCircle, Mail, X, ChevronUp } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Phone, MessageCircle, Mail, X } from "lucide-react";
 
 export function FloatingContact() {
   const [open, setOpen] = useState(false);
+  // Only show after scrolling a little, so it never covers the buttons at the top of the page
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 400);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  if (!visible && !open) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex flex-col items-end gap-3">
       {open && (
         <div className="flex flex-col gap-2 animate-in slide-in-from-bottom-2 fade-in duration-200">
           {/* Call */}
@@ -56,16 +65,16 @@ export function FloatingContact() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close contact menu" : "Open contact menu"}
-        className="flex items-center justify-center w-14 h-14 rounded-full shadow-2xl text-white transition-all hover:scale-105 active:scale-95"
-        style={{ background: "linear-gradient(135deg, #1a3a2a, #2d5a3d)" }}
+        className="flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full shadow-2xl text-[#D6AB29] border border-[#D6AB29]/60 transition-all hover:scale-105 active:scale-95"
+        style={{ background: "linear-gradient(135deg, #185844, #102F27)" }}
       >
-        {open ? <X className="w-6 h-6" /> : <ChevronUp className="w-6 h-6" />}
+        {open ? <X className="w-5 h-5 md:w-6 md:h-6" /> : <Phone className="w-5 h-5 md:w-6 md:h-6" />}
       </button>
 
       {/* Pulse ring when closed */}
       {!open && (
-        <span className="absolute bottom-0 right-0 w-14 h-14 rounded-full animate-ping opacity-20 pointer-events-none"
-          style={{ background: "#2d5a3d" }}
+        <span className="absolute bottom-0 right-0 w-12 h-12 md:w-14 md:h-14 rounded-full animate-ping opacity-20 pointer-events-none"
+          style={{ background: "#185844" }}
         />
       )}
     </div>

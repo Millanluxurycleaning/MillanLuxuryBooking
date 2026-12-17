@@ -19,7 +19,7 @@ const trust = [
 // Thin gold line with a small diamond in the middle (from the brand palette)
 function GoldDivider() {
   return (
-    <div className="flex items-center justify-center gap-3 my-5" aria-hidden="true">
+    <div className="flex items-center justify-center gap-3 my-7 md:my-5" aria-hidden="true">
       <span className="intro-line h-px w-14 md:w-20 bg-gradient-to-r from-transparent to-primary" />
       <span className="intro-diamond w-2 h-2 rotate-45 bg-primary" />
       <span className="intro-line intro-line-left h-px w-14 md:w-20 bg-gradient-to-l from-transparent to-primary" />
@@ -34,17 +34,17 @@ export function Hero() {
   const [quoteOpen, setQuoteOpen] = useState(false);
 
   return (
-    <section className="relative overflow-hidden bg-[#102F27] text-[#F2EBDD] pt-28 pb-16 md:pt-36 md:pb-24">
+    <section className="relative overflow-hidden bg-[#102F27] text-[#F2EBDD] pt-28 pb-20 md:pt-36 md:pb-24">
       {/* Soft emerald glow behind the crown */}
       <div
         className="intro-glow absolute inset-0 pointer-events-none bg-[radial-gradient(800px_circle_at_30%_25%,rgba(24,88,68,0.9),transparent_70%)]"
         aria-hidden="true"
       />
 
-      <div className="relative container mx-auto px-5 md:px-8 max-w-7xl grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
+      <div className="relative container mx-auto px-7 md:px-8 max-w-7xl grid gap-16 lg:gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
       <div className="text-center">
         {/* Crown */}
-        <div className="intro-crown mb-4">
+        <div className="intro-crown mb-6">
           <div
             className="intro-crown-float relative"
             style={{ ["--crown-url" as string]: `url("${crown}")` }}
@@ -77,15 +77,15 @@ export function Hero() {
 
         <GoldDivider />
 
-        <h1 className="intro-fade-up font-serif text-2xl md:text-4xl font-medium leading-snug mb-4" style={{ animationDelay: "1.5s" }}>
+        <h1 className="intro-fade-up font-serif text-[1.65rem] md:text-4xl font-medium leading-snug mb-5" style={{ animationDelay: "1.5s" }}>
           Luxury house cleaning in Phoenix, Scottsdale &amp; the Valley
         </h1>
-        <p className="intro-fade-up text-base md:text-lg text-[#F2EBDD]/75 max-w-xl mx-auto mb-8 leading-relaxed" style={{ animationDelay: "1.7s" }}>
-          Deep cleaning, recurring maid service, and move-in/move-out cleaning. Pick a package, choose a time,
-          and come home to a spotless house.
+        <p className="intro-fade-up text-base md:text-lg text-[#F2EBDD]/75 max-w-xl mx-auto mb-10 md:mb-8 leading-relaxed" style={{ animationDelay: "1.7s" }}>
+          Deep cleaning, recurring maid service, and move-in/move-out cleaning.
+          <span className="hidden md:inline"> Pick a package, choose a time, and come home to a spotless house.</span>
         </p>
 
-        <div className="intro-fade-up flex flex-col sm:flex-row gap-3 justify-center mb-5" style={{ animationDelay: "1.9s" }}>
+        <div className="intro-fade-up flex flex-col sm:flex-row gap-4 sm:gap-3 justify-center mb-7 md:mb-5" style={{ animationDelay: "1.9s" }}>
           <Button asChild size="lg" className="px-10 text-base font-semibold" data-testid="button-book-hero">
             <a href="/book">Book Now</a>
           </Button>
@@ -100,7 +100,7 @@ export function Hero() {
           </Button>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-5 text-sm text-[#F2EBDD]/80">
+        <div className="flex flex-row flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-[#F2EBDD]/80">
           <span className="inline-flex items-center gap-1.5">
             <span className="flex text-primary">
               {[0, 1, 2, 3, 4].map((i) => (
@@ -114,7 +114,7 @@ export function Hero() {
           </a>
         </div>
 
-        <ul className="mt-8 pt-6 border-t border-[#F2EBDD]/15 flex flex-col sm:flex-row flex-wrap gap-x-7 gap-y-3 justify-center text-sm text-[#F2EBDD]/85">
+        <ul className="mt-10 md:mt-8 pt-8 md:pt-6 border-t border-[#F2EBDD]/15 flex flex-col sm:flex-row flex-wrap gap-x-7 gap-y-4 justify-center text-sm text-[#F2EBDD]/85">
           {trust.map((t) => (
             <li key={t.label} className="inline-flex items-center justify-center gap-2">
               <t.icon className="w-4 h-4 text-primary shrink-0" />
@@ -125,7 +125,7 @@ export function Hero() {
       </div>
 
         {/* Photo in an arched gold frame */}
-        <div className="intro-fade-up relative mx-auto w-full max-w-sm lg:max-w-md" style={{ animationDelay: "1.2s" }}>
+        <div className="intro-fade-up relative mx-auto w-full max-w-[300px] sm:max-w-sm lg:max-w-md" style={{ animationDelay: "1.2s" }}>
           <div className="rounded-t-full rounded-b-2xl border border-primary/50 p-2">
             <div className="rounded-t-full rounded-b-xl overflow-hidden aspect-[3/4]">
               <img
