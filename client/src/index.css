@@ -528,3 +528,9 @@
   background-image: radial-gradient(1100px circle at 50% 0%, rgba(24, 88, 68, 0.95) 0%, rgba(16, 47, 39, 0) 65%);
   background-repeat: no-repeat;
 }
+
+/* Scrolling strip of service-area cities */
+.cities-marquee { animation: cities-marquee 60s linear infinite; }
+.cities-marquee:hover { animation-play-state: paused; }
+@keyframes cities-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .cities-marquee { animation: none; } }
