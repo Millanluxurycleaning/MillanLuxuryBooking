@@ -125,7 +125,7 @@ export function Hero() {
       </div>
 
         {/* Photo in an arched gold frame */}
-        <div className="intro-fade-up relative mx-auto w-full max-w-[300px] sm:max-w-sm lg:max-w-md" style={{ animationDelay: "1.2s" }}>
+        <div className="intro-fade-up relative mx-auto w-full max-w-[240px] sm:max-w-sm lg:max-w-md" style={{ animationDelay: "1.2s" }}>
           <div className="rounded-t-full rounded-b-2xl border border-primary/50 p-2">
             <div className="rounded-t-full rounded-b-xl overflow-hidden aspect-[3/4]">
               <img

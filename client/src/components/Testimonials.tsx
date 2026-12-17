@@ -150,15 +150,15 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="py-14 md:py-20 text-white bg-[#102F27] bg-[radial-gradient(1200px_circle_at_top,#185844_0%,#102F27_55%,#0b221c_100%)]"
+      className="py-12 md:py-20 text-white bg-[#102F27] bg-[radial-gradient(1200px_circle_at_top,#185844_0%,#102F27_55%,#0b221c_100%)]"
     >
       <div className="container mx-auto px-6 md:px-8">
         {/* Section Header */}
-        <div className="text-center mb-10">
-          <h2 className="font-serif text-3xl md:text-5xl font-semibold mb-3">
+        <div className="text-center mb-6 md:mb-10">
+          <h2 className="font-serif text-2xl md:text-5xl font-semibold mb-2 md:mb-3">
             What Clients Say
           </h2>
-          <p className="text-base md:text-lg text-white/70">
+          <p className="text-sm md:text-lg text-white/70">
             Trusted by homeowners across Phoenix, AZ
           </p>
         </div>
@@ -181,7 +181,7 @@ export function Testimonials() {
         {/* Testimonials Carousel */}
         {!isLoading && !hasShapeError && (
           <div className="space-y-6 max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="flex md:grid md:grid-cols-3 gap-3 md:gap-5 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-2 md:pb-0">
               {pageItems.map((testimonial) => {
                 const reviewText = testimonial.review || testimonial.content || "";
                 const reviewerName = testimonial.name || testimonial.author || "Client";
@@ -189,10 +189,10 @@ export function Testimonials() {
                 return (
                   <Card
                     key={testimonial.id}
-                    className="hover-elevate transition-all duration-300 bg-[rgba(16,47,39,0.45)] text-white backdrop-blur-xl border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.3)]"
+                    className="min-w-[80%] snap-center md:min-w-0 hover-elevate transition-all duration-300 bg-[rgba(16,47,39,0.45)] text-white backdrop-blur-xl border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.3)]"
                     data-testid={`card-testimonial-${testimonial.id}`}
                   >
-                    <CardContent className="pt-5 pb-5 px-5">
+                    <CardContent className="pt-4 pb-4 px-4 md:pt-5 md:pb-5 md:px-5">
                       {/* Star Rating */}
                       <div className="flex gap-0.5 mb-3">
                         {typeof testimonial.rating === "number" && testimonial.rating > 0
@@ -205,7 +205,7 @@ export function Testimonials() {
                       </div>
 
                       {/* Review Text */}
-                      <p className="text-base italic text-white/85 mb-3 leading-relaxed line-clamp-5">
+                      <p className="text-sm md:text-base italic text-white/85 mb-3 leading-relaxed line-clamp-4 md:line-clamp-5">
                         "{reviewText}"
                       </p>
 
@@ -280,7 +280,7 @@ export function Testimonials() {
         )}
 
         {(googleLink || yelpLink || displayTestimonials.length > 0) && (
-          <div className="text-center mt-8">
+          <div className="text-center mt-6 md:mt-8">
             <Button 
               asChild
               data-testid="button-read-more-reviews"
