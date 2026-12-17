@@ -854,22 +854,23 @@ export default function BookingPage() {
                         return (
                           <div
                             key="deep-cleaning"
-                            className={`rounded-xl border-2 px-4 py-3.5 text-left transition-all ${
+                            className={`rounded-xl border-2 px-3 py-3 md:px-4 md:py-3.5 text-left transition-all ${
+                              isSelected || showDeepChoice ? "col-span-2 md:col-span-1 " : ""}${
                               isSelected || showDeepChoice
                                 ? "border-primary bg-gradient-to-br from-primary/10 to-primary/5 shadow-lg shadow-primary/10"
                                 : "border-border hover:border-primary/60 hover:shadow-md"
                             }`}
                           >
-                            <button type="button" className="w-full text-left flex items-start gap-3" onClick={() => setShowDeepChoice((v) => !v)}>
-                              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/15 text-2xl" aria-hidden="true">🫧</span>
+                            <button type="button" className="w-full text-left flex flex-col md:flex-row items-start gap-2 md:gap-3" onClick={() => setShowDeepChoice((v) => !v)}>
+                              <span className="flex h-9 w-9 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xl md:text-2xl" aria-hidden="true">🫧</span>
                               <span className="min-w-0 flex-1">
-                                <span className="mb-1 inline-block rounded-full bg-primary/20 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wider">
+                                <span className="mb-1 inline-block rounded-full bg-primary/20 px-2 py-0.5 text-[0.55rem] md:text-[0.65rem] font-semibold uppercase tracking-wide md:tracking-wider whitespace-nowrap">
                                   Start here
                                 </span>
-                                <span className="block font-semibold leading-snug">Luxury Deep Reset Cleaning</span>
-                                <span className="block text-xs text-muted-foreground mt-0.5">For first visits, monthly and one-time cleanings</span>
+                                <span className="block text-sm md:text-base font-semibold leading-snug">Luxury Deep Reset Cleaning</span>
+                                <span className="hidden md:block text-xs text-muted-foreground mt-0.5">For first visits, monthly and one-time cleanings</span>
                                 {Number.isFinite(minPrice) && (
-                                  <span className="block text-sm font-bold mt-1 text-[#8a6d1a]">From ${minPrice.toFixed(0)}</span>
+                                  <span className="block text-xs md:text-sm font-bold mt-1 text-[#8a6d1a]">From ${minPrice.toFixed(0)}</span>
                                 )}
                               </span>
                             </button>
@@ -926,7 +927,7 @@ export default function BookingPage() {
                         <button
                           key={service.id}
                           onClick={() => chooseService(service.id)}
-                          className={`relative flex items-start gap-3 rounded-xl border-2 px-4 py-3.5 text-left transition-all ${
+                          className={`relative flex flex-col md:flex-row items-start gap-2 md:gap-3 rounded-xl border-2 px-3 py-3 md:px-4 md:py-3.5 text-left transition-all ${
                             isVip
                               ? `bg-[#185844] text-[#F2EBDD] ${selected ? "border-primary ring-2 ring-primary/60" : "border-[#185844] hover:border-primary"}`
                               : selected
@@ -936,30 +937,30 @@ export default function BookingPage() {
                           data-testid={isVip ? "button-service-vip" : undefined}
                         >
                           <span
-                            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-2xl ${isVip ? "bg-[#F2EBDD]/15" : "bg-primary/15"}`}
+                            className={`flex h-9 w-9 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-full text-xl md:text-2xl ${isVip ? "bg-[#F2EBDD]/15" : "bg-primary/15"}`}
                             aria-hidden="true"
                           >
                             {serviceIcon(title)}
                           </span>
                           <span className="min-w-0 flex-1">
                             {isVip && (
-                              <span className="mb-1 inline-block rounded-full bg-primary px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wider text-[#102F27]">
+                              <span className="mb-1 inline-block rounded-full bg-primary px-2 py-0.5 text-[0.55rem] md:text-[0.65rem] font-semibold uppercase tracking-wide md:tracking-wider whitespace-nowrap text-[#102F27]">
                                 Our Signature
                               </span>
                             )}
                             {pkgKey === "essential" && (
-                              <span className="mb-1 inline-block rounded-full bg-primary/20 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wider">
+                              <span className="mb-1 inline-block rounded-full bg-primary/20 px-2 py-0.5 text-[0.55rem] md:text-[0.65rem] font-semibold uppercase tracking-wide md:tracking-wider whitespace-nowrap">
                                 Returning clients
                               </span>
                             )}
-                            <span className="block font-semibold leading-snug">{cleanTitle(title)}</span>
+                            <span className="block text-sm md:text-base font-semibold leading-snug">{cleanTitle(title)}</span>
                             {pkg && (
-                              <span className={`block text-xs mt-0.5 ${isVip ? "text-[#F2EBDD]/70" : "text-muted-foreground"}`}>
+                              <span className={`hidden md:block text-xs mt-0.5 ${isVip ? "text-[#F2EBDD]/70" : "text-muted-foreground"}`}>
                                 {pkg.bestFor.replace(/^Best for /, "For ").replace(/\.$/, "")}
                               </span>
                             )}
                             {service.displayPrice && service.price && (
-                              <span className={`block text-sm font-bold mt-1 ${isVip ? "text-primary" : "text-[#8a6d1a]"}`}>
+                              <span className={`block text-xs md:text-sm font-bold mt-1 ${isVip ? "text-primary" : "text-[#8a6d1a]"}`}>
                                 From ${Number(service.price).toFixed(0)}
                               </span>
                             )}
@@ -975,7 +976,7 @@ export default function BookingPage() {
                                 <p className="font-serif text-lg font-semibold">Home Cleaning</p>
                                 <p className="text-xs text-muted-foreground">Houses, apartments and condos. New clients start with a Luxury Deep Reset.</p>
                               </div>
-                              <div className="grid gap-3 md:grid-cols-2">
+                              <div className="grid grid-cols-2 gap-2 md:gap-3">
                                 {residentialItems.map((item) =>
                                   item === "deep-cleaning" ? renderDeepCleaningChoice() : renderServiceButton(item),
                                 )}
@@ -988,7 +989,7 @@ export default function BookingPage() {
                                 <p className="font-serif text-lg font-semibold">Airbnb & Vacation Rentals</p>
                                 <p className="text-xs text-muted-foreground">Guest-ready turnovers for short-term rentals.</p>
                               </div>
-                              <div className="grid gap-3 md:grid-cols-2">
+                              <div className="grid grid-cols-2 gap-2 md:gap-3">
                                 {airbnbServices.map(renderServiceButton)}
                               </div>
                             </div>
@@ -998,7 +999,7 @@ export default function BookingPage() {
                               <div className="mb-3 pt-5 border-t border-border">
                                 <p className="font-serif text-lg font-semibold">Laundry & More</p>
                               </div>
-                              <div className="grid gap-3 md:grid-cols-2">
+                              <div className="grid grid-cols-2 gap-2 md:gap-3">
                                 {otherServices.map(renderServiceButton)}
                               </div>
                             </div>
