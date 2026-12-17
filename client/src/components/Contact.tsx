@@ -59,25 +59,25 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-32 bg-card">
+    <section id="contact" className="py-12 md:py-32 bg-card">
       <div className="container mx-auto px-6 md:px-8">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-serif text-3xl md:text-5xl font-semibold mb-4">
+        <div className="text-center mb-6 md:mb-16">
+          <h2 className="font-serif text-2xl md:text-5xl font-semibold mb-2 md:mb-4">
             Contact Us
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground">
+          <p className="text-sm md:text-xl text-muted-foreground">
             Ready to experience luxury cleaning? Get in touch today
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-12 max-w-6xl mx-auto">
           {/* Contact Form */}
           <div>
             <Card>
               <CardContent className="pt-6">
                 <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 md:space-y-6">
                     <FormField
                       control={form.control}
                       name="name"
@@ -183,12 +183,12 @@ export function Contact() {
           </div>
 
           {/* Contact Info & Business Hours */}
-          <div className="space-y-8">
+          <div className="space-y-5 md:space-y-8">
             {/* Contact Information */}
             <Card>
-              <CardContent className="pt-6 space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-2 rounded-lg bg-primary/10 text-primary">
+              <CardContent className="pt-5 md:pt-6 space-y-4 md:space-y-6 text-sm md:text-base">
+                <div className="flex items-start gap-3 md:gap-4">
+                  <div className="p-1.5 md:p-2 rounded-lg bg-primary/10 text-primary">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
@@ -203,8 +203,8 @@ export function Contact() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                <div className="flex items-start gap-3 md:gap-4">
+                  <div className="p-1.5 md:p-2 rounded-lg bg-primary/10 text-primary">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
@@ -219,13 +219,13 @@ export function Contact() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                <div className="flex items-start gap-3 md:gap-4">
+                  <div className="p-1.5 md:p-2 rounded-lg bg-primary/10 text-primary">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Service Area</h3>
-                    <p className="text-muted-foreground">
+                    <p className="text-muted-foreground text-xs md:text-base">
                       Phoenix, Scottsdale, Paradise Valley, Fountain Hills, Tempe, Mesa, Chandler, Gilbert, Queen
                       Creek, Glendale, Peoria, Surprise, Sun City, El Mirage, Avondale, Goodyear, Buckeye, Litchfield
                       Park &amp; Tolleson
@@ -233,8 +233,8 @@ export function Contact() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                <div className="flex items-start gap-3 md:gap-4">
+                  <div className="p-1.5 md:p-2 rounded-lg bg-primary/10 text-primary">
                     <SiInstagram className="w-5 h-5" />
                   </div>
                   <div>
@@ -248,7 +248,7 @@ export function Contact() {
                     >
                       @millanluxurycleaning
                     </a>
-                    <p className="text-sm text-muted-foreground mt-1">
+                    <p className="hidden md:block text-sm text-muted-foreground mt-1">
                       Stay connected for exclusive offers, cleaning tips, and sparkle inspiration!
                     </p>
                   </div>

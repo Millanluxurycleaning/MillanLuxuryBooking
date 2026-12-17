@@ -95,17 +95,17 @@ export function HowItWorks() {
     { n: 3, title: "You relax", text: "Come home to a spotless space and our signature scent." },
   ];
   return (
-    <section className="bg-card border-y border-border py-20 md:py-20">
-      <div className="container mx-auto px-8 md:px-8">
-        <h2 className="font-serif text-3xl md:text-4xl font-semibold text-center mb-12 md:mb-10">How it works</h2>
-        <div className="grid gap-12 md:gap-8 md:grid-cols-3 text-center max-w-5xl mx-auto">
+    <section className="bg-card border-y border-border py-12 md:py-20">
+      <div className="container mx-auto px-4 md:px-8">
+        <h2 className="font-serif text-2xl md:text-4xl font-semibold text-center mb-7 md:mb-10">How it works</h2>
+        <div className="grid grid-cols-3 gap-3 md:gap-8 text-center max-w-5xl mx-auto">
           {steps.map((s) => (
             <div key={s.n}>
-              <div className="w-12 h-12 rounded-full border-2 border-primary text-primary font-serif text-xl font-semibold flex items-center justify-center mx-auto mb-4">
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-primary text-primary font-serif text-lg md:text-xl font-semibold flex items-center justify-center mx-auto mb-2.5 md:mb-4">
                 {s.n}
               </div>
-              <h3 className="font-serif text-xl font-semibold mb-1">{s.title}</h3>
-              <p className="text-muted-foreground text-sm md:text-base">{s.text}</p>
+              <h3 className="font-serif text-base md:text-xl font-semibold mb-1 leading-tight">{s.title}</h3>
+              <p className="text-muted-foreground text-xs md:text-base leading-snug">{s.text}</p>
             </div>
           ))}
         </div>
