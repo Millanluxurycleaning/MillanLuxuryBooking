@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 
-const GA_MEASUREMENT_ID = "G-M0RRDP4JVM";
+const GA_MEASUREMENT_ID = "G-GHQRKWWWR6";
 
 declare global {
   interface Window {
