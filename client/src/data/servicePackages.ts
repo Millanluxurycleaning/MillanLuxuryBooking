@@ -222,3 +222,32 @@ export function displayServiceName(title?: string | null): string {
   for (const [pattern, replacement] of renames) name = name.replace(pattern, replacement);
   return name;
 }
+
+// Picture for each add-on (matched by its Square name), shown on the booking page and the Services page
+const addOnIcons: [RegExp, string, string][] = [
+  [/fridge|refrigerator/i, "🧊", "bg-sky-100"],
+  [/oven|stove/i, "🔥", "bg-orange-100"],
+  [/microwave/i, "📟", "bg-slate-100"],
+  [/cabinet|drawer/i, "🗄️", "bg-amber-100"],
+  [/window/i, "🪟", "bg-cyan-100"],
+  [/blind|shutter/i, "🎐", "bg-indigo-100"],
+  [/baseboard/i, "🧽", "bg-yellow-100"],
+  [/wall/i, "🧱", "bg-rose-100"],
+  [/pet|hair/i, "🐾", "bg-orange-100"],
+  [/bed ?room/i, "🛏️", "bg-pink-100"],
+  [/bath ?room/i, "🛁", "bg-blue-100"],
+  [/laundry|wash|fold|linen|sheet|comforter/i, "👕", "bg-emerald-100"],
+  [/dish/i, "🍽️", "bg-teal-100"],
+  [/organiz/i, "📦", "bg-amber-100"],
+  [/patio|balcony|outdoor/i, "🪴", "bg-lime-100"],
+  [/garage/i, "🚗", "bg-slate-100"],
+  [/closet/i, "👔", "bg-violet-100"],
+  [/floor|steam|mop/i, "🫧", "bg-sky-100"],
+  [/trash|debris/i, "🗑️", "bg-stone-100"],
+  [/extra (hour|time)|hour/i, "⏱️", "bg-purple-100"],
+];
+export function addOnIcon(name?: string | null): { emoji: string; bg: string } {
+  const n = name ?? "";
+  for (const [re, emoji, bg] of addOnIcons) if (re.test(n)) return { emoji, bg };
+  return { emoji: "✨", bg: "bg-amber-100" };
+}

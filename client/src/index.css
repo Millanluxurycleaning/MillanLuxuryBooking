@@ -10,37 +10,37 @@
   --opaque-button-border-intensity: -8;
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
-  --background: 40 15% 96%;
-  --foreground: 0 0% 8%;
-  --border: 40 10% 88%;
-  --card: 0 0% 100%;
-  --card-foreground: 0 0% 8%;
-  --card-border: 40 10% 92%;
-  --sidebar: 40 12% 94%;
-  --sidebar-foreground: 0 0% 8%;
+  --background: 40 45% 91%;
+  --foreground: 164 49% 12%;
+  --border: 40 25% 82%;
+  --card: 40 50% 97%;
+  --card-foreground: 164 49% 12%;
+  --card-border: 40 30% 86%;
+  --sidebar: 40 40% 89%;
+  --sidebar-foreground: 164 49% 12%;
   --sidebar-border: 40 10% 88%;
-  --sidebar-primary: 43 74% 66%;
-  --sidebar-primary-foreground: 42 10% 98%;
+  --sidebar-primary: 45 68% 50%;
+  --sidebar-primary-foreground: 164 49% 12%;
   --sidebar-accent: 40 12% 90%;
   --sidebar-accent-foreground: 0 0% 8%;
-  --sidebar-ring: 43 74% 66%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 8%;
+  --sidebar-ring: 45 68% 50%;
+  --popover: 40 50% 97%;
+  --popover-foreground: 164 49% 12%;
   --popover-border: 40 10% 90%;
-  --primary: 43 74% 66%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 40 10% 90%;
-  --secondary-foreground: 0 0% 8%;
-  --muted: 40 8% 92%;
-  --muted-foreground: 0 0% 45%;
-  --accent: 145 25% 85%;
-  --accent-foreground: 145 25% 15%;
+  --primary: 45 68% 50%;
+  --primary-foreground: 164 49% 12%;
+  --secondary: 40 30% 86%;
+  --secondary-foreground: 164 49% 12%;
+  --muted: 40 30% 87%;
+  --muted-foreground: 164 12% 34%;
+  --accent: 135 15% 84%;
+  --accent-foreground: 164 49% 12%;
   --destructive: 0 84% 35%;
   --destructive-foreground: 0 10% 98%;
-  --input: 40 10% 85%;
-  --ring: 43 74% 66%;
+  --input: 40 25% 80%;
+  --ring: 45 68% 50%;
   --chart-1: 145 45% 28%;
-  --chart-2: 43 74% 66%;
+  --chart-2: 45 68% 50%;
   --chart-3: 0 65% 32%;
   --chart-4: 220 45% 32%;
   --chart-5: 280 45% 32%;
@@ -103,7 +103,7 @@
   --sidebar: 0 0% 10%;
   --sidebar-foreground: 40 15% 98%;
   --sidebar-border: 0 0% 14%;
-  --sidebar-primary: 43 74% 66%;
+  --sidebar-primary: 45 70% 55%;
   --sidebar-primary-foreground: 0 0% 6%;
   --sidebar-accent: 0 0% 14%;
   --sidebar-accent-foreground: 40 15% 98%;
@@ -111,7 +111,7 @@
   --popover: 0 0% 8%;
   --popover-foreground: 40 15% 98%;
   --popover-border: 0 0% 16%;
-  --primary: 43 74% 66%;
+  --primary: 45 70% 55%;
   --primary-foreground: 0 0% 6%;
   --secondary: 0 0% 16%;
   --secondary-foreground: 40 15% 98%;
@@ -420,3 +420,117 @@
     inset: -1px;
   }
 }
+
+/* ---------- Homepage intro effects (crown + business name) ---------- */
+.intro-crown {
+  position: relative;
+  display: inline-block;
+  animation: intro-crown-drop 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.intro-crown-float {
+  animation: intro-float 6s ease-in-out 1.2s infinite;
+}
+/* Light sweep that only shows on the crown itself (masked to the crown image) */
+.intro-crown-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 248, 220, 0.85) 50%, transparent 65%);
+  background-size: 300% 100%;
+  -webkit-mask: var(--crown-url) center / contain no-repeat;
+  mask: var(--crown-url) center / contain no-repeat;
+  mix-blend-mode: screen;
+  animation: intro-shine 4.5s ease-in-out 1.4s infinite;
+}
+.intro-glow {
+  animation: intro-glow 5s ease-in-out infinite;
+}
+/* MILLAN: ivory letters with a slow gold shine passing through */
+.intro-name {
+  background: linear-gradient(100deg, #F2EBDD 0%, #F2EBDD 40%, #E8C866 50%, #F2EBDD 60%, #F2EBDD 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: intro-shine 7s ease-in-out 2s infinite;
+}
+.intro-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: intro-letter-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.intro-tracking {
+  animation: intro-tracking-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s both;
+}
+.intro-line {
+  transform-origin: right center;
+  animation: intro-line-in 0.9s ease-out 1.3s both;
+}
+.intro-line-left {
+  transform-origin: left center;
+}
+.intro-diamond {
+  animation: intro-diamond-in 0.6s ease-out 1.6s both;
+}
+.intro-fade-up {
+  animation: intro-fade-up 0.8s ease-out both;
+}
+
+@keyframes intro-crown-drop {
+  0% { opacity: 0; transform: translateY(-24px) scale(0.85) rotate(-6deg); }
+  70% { opacity: 1; transform: translateY(4px) scale(1.03) rotate(1deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
+@keyframes intro-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes intro-shine {
+  0% { background-position: 100% 0; }
+  45%, 100% { background-position: 0% 0; }
+}
+@keyframes intro-glow {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes intro-letter-in {
+  0% { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes intro-tracking-in {
+  0% { opacity: 0; letter-spacing: 1.1em; }
+  100% { opacity: 1; letter-spacing: 0.5em; }
+}
+@keyframes intro-line-in {
+  0% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+@keyframes intro-diamond-in {
+  0% { opacity: 0; transform: rotate(45deg) scale(0); }
+  100% { opacity: 1; transform: rotate(45deg) scale(1); }
+}
+@keyframes intro-fade-up {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-crown, .intro-crown-float, .intro-crown-shine, .intro-glow, .intro-name,
+  .intro-letter, .intro-tracking, .intro-line, .intro-diamond, .intro-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Brand background for dark sections and inner pages (replaces the jungle photo) */
+.forest-luxe {
+  background-color: #102F27;
+  background-image: radial-gradient(1100px circle at 50% 0%, rgba(24, 88, 68, 0.95) 0%, rgba(16, 47, 39, 0) 65%);
+  background-repeat: no-repeat;
+}
+
+/* Scrolling strip of service-area cities */
+.cities-marquee { animation: cities-marquee 60s linear infinite; }
+.cities-marquee:hover { animation-play-state: paused; }
+@keyframes cities-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .cities-marquee { animation: none; } }

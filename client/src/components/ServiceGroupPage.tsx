@@ -47,27 +47,20 @@ export function ServiceGroupPage({
 
   const goBack = () => {
     if (window.history.length > 1) window.history.back();
-    else navigate("/");
+    else navigate("/services");
   };
 
   return (
     <div
-      className="relative min-h-screen text-white"
-      style={{
-        paddingTop: isBannerVisible ? 40 : 0,
-        backgroundImage: `url(${background})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed",
-      }}
+      className="relative min-h-screen text-white forest-luxe"
+      style={{ paddingTop: isBannerVisible ? 40 : 0 }}
     >
-      <div className="absolute inset-0 bg-black/70 pointer-events-none" />
       <div className="relative z-10">
       <PageSEO title={seo.title} description={seo.description} path={seo.path} />
 
       {/* Top bar */}
       <header
-        className="sticky z-40 bg-black/60 backdrop-blur-xl border-b border-white/10"
+        className="sticky z-40 bg-[#102F27]/85 backdrop-blur-xl border-b border-white/10"
         style={{ top: isBannerVisible ? 40 : 0 }}
       >
         <div className="relative flex items-center justify-center h-14 px-4">

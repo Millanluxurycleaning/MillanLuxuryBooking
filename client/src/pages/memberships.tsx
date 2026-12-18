@@ -71,10 +71,8 @@ export default function MembershipsPage() {
       />
       <Navigation />
       <main
-        className="relative text-white"
-        style={{ backgroundImage: `url(${background})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}
+        className="relative text-white forest-luxe"
       >
-        <div className="absolute inset-0 bg-black/70 pointer-events-none" />
         <div className="relative z-10 container mx-auto max-w-6xl px-6 md:px-8 pt-32 pb-20 space-y-12">
           <header className="text-center space-y-4">
             <p className="text-xs uppercase tracking-[0.3em] text-white/60">Millan Memberships</p>

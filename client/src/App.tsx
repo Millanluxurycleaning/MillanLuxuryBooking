@@ -28,6 +28,8 @@ import CheckoutPage from "@/pages/checkout";
 import CheckoutSuccess from "@/pages/checkout-success";
 import BookingPage from "@/pages/book";
 import PartnersPage from "@/pages/partners";
+import LuxuryConcept from "@/pages/luxury";
+import { AboutPage, ReviewsPage, GalleryPage, FaqPage, ContactPage } from "@/pages/section-pages";
 import PartnerLogin from "@/pages/partner/login";
 import PartnerDashboard from "@/pages/partner/dashboard";
 
@@ -50,6 +52,12 @@ function Router() {
       <Route path="/checkout/success" component={CheckoutSuccess}/>
       <Route path="/book" component={BookingPage}/>
       <Route path="/partners" component={PartnersPage}/>
+      <Route path="/luxury" component={LuxuryConcept}/>
+      <Route path="/about" component={AboutPage}/>
+      <Route path="/reviews" component={ReviewsPage}/>
+      <Route path="/gallery" component={GalleryPage}/>
+      <Route path="/faq" component={FaqPage}/>
+      <Route path="/contact" component={ContactPage}/>
       <Route path="/partner/login" component={PartnerLogin}/>
       <Route path="/partner/dashboard" component={PartnerDashboard}/>
       <Route path="/admin" component={Admin}/>

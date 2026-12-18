@@ -399,16 +399,8 @@ export function Services({
   return (
     <section
       id="services"
-      className="relative py-14 md:py-32 overflow-hidden"
-      style={{
-        backgroundImage: `url(${background})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed",
-      }}
+      className="relative py-14 md:py-32 overflow-hidden forest-luxe"
     >
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/70" />
 
       <div className="relative z-10 container mx-auto px-4 md:px-8">
         {/* Section Header */}

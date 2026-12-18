@@ -14,20 +14,20 @@ export function BusinessHours() {
 
   return (
     <Card className="max-w-md mx-auto" data-testid="card-business-hours">
-      <CardHeader className="space-y-0 pb-4">
+      <CardHeader className="space-y-0 pb-2 md:pb-4">
         <div className="flex items-center gap-3 mb-2">
-          <div className="p-2 rounded-lg bg-primary text-primary-foreground">
-            <Clock className="w-5 h-5" />
+          <div className="p-1.5 md:p-2 rounded-lg bg-primary text-primary-foreground">
+            <Clock className="w-4 h-4 md:w-5 md:h-5" />
           </div>
-          <CardTitle className="text-xl font-serif">Business Hours</CardTitle>
+          <CardTitle className="text-lg md:text-xl font-serif">Business Hours</CardTitle>
         </div>
       </CardHeader>
       <CardContent>
-        <div className="space-y-3">
+        <div className="space-y-0 md:space-y-3">
           {hours.map((item, index) => (
             <div 
               key={index} 
-              className="flex justify-between items-center py-2 border-b border-border last:border-0"
+              className="flex justify-between items-center py-1.5 md:py-2 text-sm md:text-base border-b border-border last:border-0"
               data-testid={`hours-${item.day.toLowerCase()}`}
             >
               <span className="font-medium text-foreground">{item.day}</span>

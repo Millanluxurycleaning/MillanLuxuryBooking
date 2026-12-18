@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar, Clock, Sparkles, Home, ShieldCheck, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Star, Copy, Check } from "lucide-react";
 import { BookingUpsellCarousel } from "@/components/BookingUpsellCarousel";
-import { packageForService, packageByKey, displayServiceName } from "@/data/servicePackages";
+import { packageForService, packageByKey, displayServiceName , addOnIcon } from "@/data/servicePackages";
 import type { ServiceItem, ServicePricingTier } from "@shared/types";
 
 // Square footage pricing tiers
@@ -669,9 +669,9 @@ export default function BookingPage() {
         <div className="container mx-auto max-w-6xl">
           {/* Header */}
           <div className="mb-10 text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-100 to-pink-100 mb-4">
-              <Sparkles className="w-4 h-4 text-purple-600" />
-              <span className="text-sm font-medium text-purple-700">Premium Booking</span>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-primary/20 to-primary/10 mb-4">
+              <Sparkles className="w-4 h-4 text-[#8a6d1a]" />
+              <span className="text-sm font-medium text-[#185844]">Premium Booking</span>
             </div>
             <h1 className="text-3xl md:text-4xl font-serif font-semibold">Book Your Service</h1>
             <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
@@ -683,7 +683,7 @@ export default function BookingPage() {
                 href="/service-checklist"
                 target="_blank"
                 rel="noopener"
-                className="font-medium text-purple-600 underline underline-offset-4 hover:text-purple-700"
+                className="font-medium text-[#8a6d1a] underline underline-offset-4 hover:text-[#185844]"
               >
                 View the Service Checklist
               </a>
@@ -769,7 +769,7 @@ export default function BookingPage() {
 
             {/* ───── STEP 1: Select a Service ───── */}
             <div ref={stepRefs[STEP_SERVICE]} className="scroll-mt-24">
-              <Card className={`border-2 transition-all ${activeStep === STEP_SERVICE ? "border-purple-300 shadow-lg shadow-purple-100/50" : isStep1Complete ? "border-emerald-200" : "border-transparent"}`}>
+              <Card className={`border-2 transition-all ${activeStep === STEP_SERVICE ? "border-primary/50 shadow-lg shadow-primary/10" : isStep1Complete ? "border-emerald-200" : "border-transparent"}`}>
                 <button
                   type="button"
                   className="w-full text-left"
@@ -780,13 +780,13 @@ export default function BookingPage() {
                       {isStep1Complete && activeStep !== STEP_SERVICE ? (
                         <CheckCircle2 className="w-7 h-7 text-emerald-500" />
                       ) : (
-                        <span className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white text-sm font-bold">1</span>
+                        <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#185844] to-[#102F27] flex items-center justify-center text-white text-sm font-bold">1</span>
                       )}
                       Select a Service
                     </CardTitle>
                     <div className="flex items-center gap-2">
                       {isStep1Complete && activeStep !== STEP_SERVICE && (
-                        <span className="text-sm text-purple-600 font-medium">{selectedService?.title}</span>
+                        <span className="text-sm text-[#8a6d1a] font-medium">{selectedService?.title}</span>
                       )}
                       <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform ${activeStep === STEP_SERVICE ? "rotate-180" : ""}`} />
                     </div>
@@ -809,6 +809,8 @@ export default function BookingPage() {
                           t.includes("move-out") || t.includes("move out") || t.includes("basic") ||
                           t.includes("essential maintenance") || t.includes("vip") || t.includes("signature");
                       };
+                      // Items that aren't a cleaning a client books on its own (add-ons are offered in step 2)
+                      const hiddenFromList = (title: string) => /optional add|cleanquote|standard service/i.test(title);
                       const airbnbServices = squareServices.filter((s) => isAirbnbTurnover(s.title ?? s.name ?? ""));
                       // Basic Cleaning is for recurring clients only (booked from the Home Cleaning page), so it's
                       // hidden from this list unless it was already chosen there
@@ -827,7 +829,12 @@ export default function BookingPage() {
                         .map((s, i) => ({ s, i }))
                         .sort((a, b) => orderOf(a.s) - orderOf(b.s) || a.i - b.i)
                         .map((x) => x.s);
-                      const otherServices = squareServices.filter((s) => !isAirbnbTurnover(s.title ?? s.name ?? "") && !isResidential(s.title ?? s.name ?? ""));
+                      const otherServices = squareServices.filter(
+                        (s) =>
+                          !isAirbnbTurnover(s.title ?? s.name ?? "") &&
+                          !isResidential(s.title ?? s.name ?? "") &&
+                          !hiddenFromList(s.title ?? s.name ?? ""),
+                      );
                       const chooseService = (id: number) => {
                         setSelectedServiceId(id);
                         setTimeout(() => {
@@ -847,17 +854,25 @@ export default function BookingPage() {
                         return (
                           <div
                             key="deep-cleaning"
-                            className={`rounded-xl border-2 px-4 py-4 text-left transition-all ${
+                            className={`rounded-xl border-2 px-3 py-3 md:px-4 md:py-3.5 text-left transition-all ${
+                              isSelected || showDeepChoice ? "col-span-2 md:col-span-1 " : ""}${
                               isSelected || showDeepChoice
-                                ? "border-purple-500 bg-gradient-to-br from-purple-50 to-pink-50 shadow-lg shadow-purple-100"
-                                : "border-border hover:border-purple-300 hover:shadow-md"
+                                ? "border-primary bg-gradient-to-br from-primary/10 to-primary/5 shadow-lg shadow-primary/10"
+                                : "border-border hover:border-primary/60 hover:shadow-md"
                             }`}
                           >
-                            <button type="button" className="w-full text-left" onClick={() => setShowDeepChoice((v) => !v)}>
-                              <p className="font-semibold text-lg">🫧 Luxury Deep Reset Cleaning</p>
-                              {Number.isFinite(minPrice) && (
-                                <p className="text-purple-600 font-bold mt-1">Starting at ${minPrice.toFixed(2)}</p>
-                              )}
+                            <button type="button" className="w-full text-left flex flex-col md:flex-row items-start gap-2 md:gap-3" onClick={() => setShowDeepChoice((v) => !v)}>
+                              <span className="flex h-9 w-9 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xl md:text-2xl" aria-hidden="true">🫧</span>
+                              <span className="min-w-0 flex-1">
+                                <span className="mb-1 inline-block rounded-full bg-primary/20 px-2 py-0.5 text-[0.55rem] md:text-[0.65rem] font-semibold uppercase tracking-wide md:tracking-wider whitespace-nowrap">
+                                  Start here
+                                </span>
+                                <span className="block text-sm md:text-base font-semibold leading-snug">Luxury Deep Reset Cleaning</span>
+                                <span className="hidden md:block text-xs text-muted-foreground mt-0.5">For first visits, monthly and one-time cleanings</span>
+                                {Number.isFinite(minPrice) && (
+                                  <span className="block text-xs md:text-sm font-bold mt-1 text-[#8a6d1a]">From ${minPrice.toFixed(0)}</span>
+                                )}
+                              </span>
                             </button>
                             {(showDeepChoice || isSelected) && (
                               <div className="mt-3 space-y-2">
@@ -870,8 +885,8 @@ export default function BookingPage() {
                                       onClick={() => chooseService(s.id)}
                                       className={`rounded-lg border-2 px-3 py-2 text-sm font-semibold transition-all ${
                                         selectedServiceId === s.id
-                                          ? "border-purple-500 bg-white text-purple-700"
-                                          : "border-border bg-background hover:border-purple-300"
+                                          ? "border-primary bg-white text-[#185844]"
+                                          : "border-border bg-background hover:border-primary/60"
                                       }`}
                                     >
                                       {deepTypeLabel(titleOf(s))}
@@ -894,39 +909,62 @@ export default function BookingPage() {
                             s.id === deepServices[0].id ? ["deep-cleaning" as const] : deepServices.some((d) => d.id === s.id) ? [] : [s],
                           )
                         : residentialServices;
+                      const serviceIcon = (title: string) => {
+                        const pkg = packageByKey(packageForService(title));
+                        if (pkg) return pkg.emoji;
+                        if (isAirbnbTurnover(title)) return /final|move/i.test(title) ? "🗝️" : /weekly/i.test(title) ? "🔁" : "🔑";
+                        if (/laundry/i.test(title)) return "🧺";
+                        return "✨";
+                      };
+                      const cleanTitle = (title: string) => title.replace(/^[^A-Za-z0-9]+/, "").replace(/[^A-Za-z0-9)]+$/, "").trim();
                       const renderServiceButton = (service: typeof squareServices[0]) => {
-                        const isVip = packageForService(service.title ?? service.name) === "vip";
+                        const title = service.title ?? service.name ?? "";
+                        const pkgKey = packageForService(title);
+                        const pkg = packageByKey(pkgKey);
+                        const isVip = pkgKey === "vip";
+                        const selected = selectedServiceId === service.id;
                         return (
                         <button
                           key={service.id}
                           onClick={() => chooseService(service.id)}
-                          className={`rounded-xl border-2 px-4 py-4 text-left transition-all ${
+                          className={`relative flex flex-col md:flex-row items-start gap-2 md:gap-3 rounded-xl border-2 px-3 py-3 md:px-4 md:py-3.5 text-left transition-all ${
                             isVip
-                              ? `bg-gradient-to-br from-amber-50 via-yellow-50 to-amber-100 shadow-md shadow-amber-200/60 ${
-                                  selectedServiceId === service.id ? "border-amber-500 ring-2 ring-amber-300" : "border-amber-400 hover:border-amber-500"
-                                }`
-                              : selectedServiceId === service.id
-                                ? "border-purple-500 bg-gradient-to-br from-purple-50 to-pink-50 shadow-lg shadow-purple-100"
-                                : "border-border hover:border-purple-300 hover:shadow-md"
+                              ? `bg-[#185844] text-[#F2EBDD] ${selected ? "border-primary ring-2 ring-primary/60" : "border-[#185844] hover:border-primary"}`
+                              : selected
+                                ? "border-primary bg-primary/10 shadow-sm"
+                                : "border-border bg-card hover:border-primary/60"
                           }`}
                           data-testid={isVip ? "button-service-vip" : undefined}
                         >
-                          {isVip && (
-                            <span className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-0.5 text-[0.7rem] font-semibold text-white shadow">
-                              👑 Our Signature Service
-                            </span>
-                          )}
-                          {packageForService(service.title ?? service.name) === "essential" && (
-                            <span className="mb-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[0.7rem] font-semibold text-amber-800">
-                              Returning clients only
-                            </span>
-                          )}
-                          <div className="flex items-start justify-between">
-                            <p className="font-semibold text-lg">{service.title}</p>
-                          </div>
-                          {service.displayPrice && service.price && (
-                            <p className={`font-bold mt-1 ${isVip ? "text-amber-700" : "text-purple-600"}`}>Starting at ${Number(service.price).toFixed(2)}</p>
-                          )}
+                          <span
+                            className={`flex h-9 w-9 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-full text-xl md:text-2xl ${isVip ? "bg-[#F2EBDD]/15" : "bg-primary/15"}`}
+                            aria-hidden="true"
+                          >
+                            {serviceIcon(title)}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            {isVip && (
+                              <span className="mb-1 inline-block rounded-full bg-primary px-2 py-0.5 text-[0.55rem] md:text-[0.65rem] font-semibold uppercase tracking-wide md:tracking-wider whitespace-nowrap text-[#102F27]">
+                                Our Signature
+                              </span>
+                            )}
+                            {pkgKey === "essential" && (
+                              <span className="mb-1 inline-block rounded-full bg-primary/20 px-2 py-0.5 text-[0.55rem] md:text-[0.65rem] font-semibold uppercase tracking-wide md:tracking-wider whitespace-nowrap">
+                                Returning clients
+                              </span>
+                            )}
+                            <span className="block text-sm md:text-base font-semibold leading-snug">{cleanTitle(title)}</span>
+                            {pkg && (
+                              <span className={`hidden md:block text-xs mt-0.5 ${isVip ? "text-[#F2EBDD]/70" : "text-muted-foreground"}`}>
+                                {pkg.bestFor.replace(/^Best for /, "For ").replace(/\.$/, "")}
+                              </span>
+                            )}
+                            {service.displayPrice && service.price && (
+                              <span className={`block text-xs md:text-sm font-bold mt-1 ${isVip ? "text-primary" : "text-[#8a6d1a]"}`}>
+                                From ${Number(service.price).toFixed(0)}
+                              </span>
+                            )}
+                          </span>
                         </button>
                         );
                       };
@@ -934,8 +972,11 @@ export default function BookingPage() {
                         <>
                           {residentialServices.length > 0 && (
                             <div>
-                              <p className="text-xs font-semibold uppercase tracking-widest text-purple-600 mb-3">🏡 Residential Services</p>
-                              <div className="grid gap-3 md:grid-cols-2">
+                              <div className="mb-3">
+                                <p className="font-serif text-lg font-semibold">Home Cleaning</p>
+                                <p className="text-xs text-muted-foreground">Houses, apartments and condos. New clients start with a Luxury Deep Reset.</p>
+                              </div>
+                              <div className="grid grid-cols-2 gap-2 md:gap-3">
                                 {residentialItems.map((item) =>
                                   item === "deep-cleaning" ? renderDeepCleaningChoice() : renderServiceButton(item),
                                 )}
@@ -944,16 +985,21 @@ export default function BookingPage() {
                           )}
                           {airbnbServices.length > 0 && (
                             <div>
-                              <p className="text-xs font-semibold uppercase tracking-widest text-purple-600 mb-3">🏠 Airbnb Turnovers</p>
-                              <div className="grid gap-3 md:grid-cols-2">
+                              <div className="mb-3 pt-5 border-t border-border">
+                                <p className="font-serif text-lg font-semibold">Airbnb & Vacation Rentals</p>
+                                <p className="text-xs text-muted-foreground">Guest-ready turnovers for short-term rentals.</p>
+                              </div>
+                              <div className="grid grid-cols-2 gap-2 md:gap-3">
                                 {airbnbServices.map(renderServiceButton)}
                               </div>
                             </div>
                           )}
                           {otherServices.length > 0 && (
                             <div>
-                              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">Other Services</p>
-                              <div className="grid gap-3 md:grid-cols-2">
+                              <div className="mb-3 pt-5 border-t border-border">
+                                <p className="font-serif text-lg font-semibold">Laundry & More</p>
+                              </div>
+                              <div className="grid grid-cols-2 gap-2 md:gap-3">
                                 {otherServices.map(renderServiceButton)}
                               </div>
                             </div>
@@ -975,12 +1021,12 @@ export default function BookingPage() {
                 const preview = pkg.included.slice(0, 6);
                 return (
                   <div
-                    className={`rounded-xl border px-5 py-4 bg-gradient-to-br from-purple-50/70 to-pink-50/70 ${
+                    className={`rounded-xl border px-5 py-4 bg-gradient-to-br from-primary/10 to-primary/5 ${
                       pkg.featured ? "border-amber-300" : "border-border/70"
                     }`}
                     data-testid="service-description"
                   >
-                    <p className="text-xs font-semibold uppercase tracking-wide text-purple-600">Service Description</p>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#8a6d1a]">Service Description</p>
                     {pkg.featured && (
                       <span className="mt-2 inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
                         Our Flagship Service
@@ -1002,14 +1048,14 @@ export default function BookingPage() {
                             setActiveStep(STEP_SERVICE);
                             scrollToStep(STEP_SERVICE);
                           }}
-                          className="mt-2 block font-semibold text-purple-700 underline underline-offset-4"
+                          className="mt-2 block font-semibold text-[#185844] underline underline-offset-4"
                           data-testid="button-switch-to-deep"
                         >
                           Switch to Luxury Deep Reset →
                         </button>
                       </div>
                     )}
-                    {pkg.includedIntro && <p className="mt-3 text-sm font-semibold text-purple-700">{pkg.includedIntro}</p>}
+                    {pkg.includedIntro && <p className="mt-3 text-sm font-semibold text-[#185844]">{pkg.includedIntro}</p>}
                     <ul className={`${pkg.includedIntro ? "mt-1.5" : "mt-3"} grid gap-x-4 gap-y-1.5 text-sm text-muted-foreground sm:grid-cols-2`}>
                       {preview.map((item) => (
                         <li key={item} className="flex gap-2">
@@ -1025,7 +1071,7 @@ export default function BookingPage() {
                       href={`/service-checklist#${pkg.key}`}
                       target="_blank"
                       rel="noopener"
-                      className="mt-3 inline-block text-sm font-medium text-purple-600 underline underline-offset-4 hover:text-purple-700"
+                      className="mt-3 inline-block text-sm font-medium text-[#8a6d1a] underline underline-offset-4 hover:text-[#185844]"
                     >
                       See everything included and the add-ons →
                     </a>
@@ -1034,8 +1080,8 @@ export default function BookingPage() {
               }
               if (!selectedService.description) return null;
               return (
-              <div className="rounded-xl border border-border/70 bg-gradient-to-br from-purple-50/70 to-pink-50/70 px-5 py-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-purple-600">Service Description</p>
+              <div className="rounded-xl border border-border/70 bg-gradient-to-br from-primary/10 to-primary/5 px-5 py-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#8a6d1a]">Service Description</p>
                 {curatedDescription && (
                   <p className="mt-2 text-sm text-foreground font-medium">{curatedDescription}</p>
                 )}
@@ -1053,7 +1099,7 @@ export default function BookingPage() {
                   href="/service-checklist"
                   target="_blank"
                   rel="noopener"
-                  className="mt-3 inline-block text-sm font-medium text-purple-600 underline underline-offset-4 hover:text-purple-700"
+                  className="mt-3 inline-block text-sm font-medium text-[#8a6d1a] underline underline-offset-4 hover:text-[#185844]"
                 >
                   See what's included and what's not →
                 </a>
@@ -1065,7 +1111,7 @@ export default function BookingPage() {
             {isStep1Complete && (
               <div ref={stepRefs[STEP_DETAILS]} className="scroll-mt-24">
                 <Card className={`border-2 transition-all ${
-                  activeStep === STEP_DETAILS ? "border-purple-300 shadow-lg shadow-purple-100/50"
+                  activeStep === STEP_DETAILS ? "border-primary/50 shadow-lg shadow-primary/10"
                   : isStep2Complete ? "border-emerald-200"
                   : "border-transparent opacity-60"
                 }`}>
@@ -1079,17 +1125,17 @@ export default function BookingPage() {
                         {isStep2Complete && activeStep !== STEP_DETAILS ? (
                           <CheckCircle2 className="w-7 h-7 text-emerald-500" />
                         ) : (
-                          <span className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white text-sm font-bold">2</span>
+                          <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#185844] to-[#102F27] flex items-center justify-center text-white text-sm font-bold">2</span>
                         )}
                         {isLaundryService ? (
                           <><span className="text-xl">🧺</span> Laundry Items & Services</>
                         ) : (
-                          <><Home className="w-5 h-5 text-purple-500" /> Property Details</>
+                          <><Home className="w-5 h-5 text-[#8a6d1a]" /> Property Details</>
                         )}
                       </CardTitle>
                       <div className="flex items-center gap-2">
                         {isStep2Complete && activeStep !== STEP_DETAILS && (
-                          <span className="text-sm text-purple-600 font-medium">
+                          <span className="text-sm text-[#8a6d1a] font-medium">
                             {isLaundryService
                               ? `$${laundryTotal.toFixed(2)}`
                               : `${squareFootage}${selectedPricingTier ? ` / ${selectedPricingTier}` : ""}`}
@@ -1116,12 +1162,12 @@ export default function BookingPage() {
                                       onClick={() => setSelectedPricingTier(tier.name)}
                                       className={`rounded-xl border-2 px-3 py-3 text-left transition-all ${
                                         selectedPricingTier === tier.name
-                                          ? "border-purple-500 bg-gradient-to-br from-purple-50 to-pink-50 shadow-lg shadow-purple-100"
-                                          : "border-border hover:border-purple-300 hover:shadow-md"
+                                          ? "border-primary bg-gradient-to-br from-primary/10 to-primary/5 shadow-lg shadow-primary/10"
+                                          : "border-border hover:border-primary/60 hover:shadow-md"
                                       }`}
                                     >
                                       <p className="text-sm font-semibold leading-snug">{sizeLabel(tier.name)}</p>
-                                      <p className="text-sm text-purple-600 font-bold mt-1">${tier.price.toFixed(2)}</p>
+                                      <p className="text-sm text-[#8a6d1a] font-bold mt-1">${tier.price.toFixed(2)}</p>
                                       {tier.description && (
                                         <p className="text-xs text-muted-foreground mt-1">{tier.description}</p>
                                       )}
@@ -1140,8 +1186,8 @@ export default function BookingPage() {
                                         aria-expanded={showAllAddOns}
                                         className={`w-full flex items-center justify-between rounded-xl border-2 px-4 py-3 text-left transition-all ${
                                           showAllAddOns || pickedCount > 0
-                                            ? "border-purple-500 bg-gradient-to-br from-purple-50 to-pink-50"
-                                            : "border-purple-200 hover:border-purple-400"
+                                            ? "border-primary bg-primary/10"
+                                            : "border-primary/40 hover:border-primary"
                                         }`}
                                         data-testid="button-toggle-addons"
                                       >
@@ -1153,7 +1199,7 @@ export default function BookingPage() {
                                             Inside fridge, oven, cabinets, windows & more
                                           </span>
                                         </span>
-                                        <ChevronDown className={`w-5 h-5 text-purple-600 transition-transform ${showAllAddOns ? "rotate-180" : ""}`} />
+                                        <ChevronDown className={`w-5 h-5 text-primary transition-transform ${showAllAddOns ? "rotate-180" : ""}`} />
                                       </button>
                                     );
                                   })()}
@@ -1163,42 +1209,54 @@ export default function BookingPage() {
                                     </p>
                                   )}
                                   {showAllAddOns && (
-                                  <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3 mt-3">
+                                  <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5 mt-3">
                                     {extraTiers.map((tier) => {
                                       const qty = extraQuantities[tier.name] || 0;
                                       const label = tier.name.replace(/^\s*\+\s*/, "");
+                                      const icon = addOnIcon(label);
                                       return (
                                         <div
                                           key={tier.name}
-                                          className={`rounded-xl border-2 px-3 py-2.5 transition-all ${
-                                            qty > 0 ? "border-purple-500 bg-gradient-to-br from-purple-50 to-pink-50" : "border-border"
+                                          className={`relative rounded-xl border-2 px-1.5 pt-2.5 pb-2 text-center transition-all ${
+                                            qty > 0 ? "border-primary bg-primary/10 shadow-sm" : "border-border bg-card hover:border-primary/60"
                                           }`}
                                         >
+                                          {qty > 0 && (
+                                            <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-primary-foreground">
+                                              ✓
+                                            </span>
+                                          )}
                                           <button
                                             type="button"
                                             onClick={() => updateExtraQuantity(tier.name, qty > 0 ? 0 : 1)}
-                                            className="w-full text-left"
+                                            className="w-full"
                                             data-testid={`button-extra-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                                           >
-                                            <p className="text-sm font-semibold leading-snug">{label}</p>
-                                            <p className="text-sm text-purple-600 font-bold mt-0.5">+${tier.price.toFixed(2)}</p>
+                                            <span
+                                              className={`mx-auto mb-1.5 flex h-9 w-9 items-center justify-center rounded-full text-lg ${icon.bg}`}
+                                              aria-hidden="true"
+                                            >
+                                              {icon.emoji}
+                                            </span>
+                                            <p className="text-[11px] sm:text-xs font-semibold leading-tight">{label}</p>
+                                            <p className="text-[11px] sm:text-xs font-bold mt-0.5 text-[#8a6d1a]">+${tier.price.toFixed(2)}</p>
                                           </button>
                                           {qty > 0 && (
-                                            <div className="mt-2 flex items-center gap-3">
+                                            <div className="mt-1.5 flex items-center justify-center gap-2">
                                               <button
                                                 type="button"
                                                 aria-label={`One less ${label}`}
                                                 onClick={() => updateExtraQuantity(tier.name, qty - 1)}
-                                                className="h-7 w-7 rounded-full border border-purple-300 text-purple-700 font-bold leading-none"
+                                                className="h-6 w-6 rounded-full border border-primary text-foreground text-xs font-bold leading-none"
                                               >
                                                 −
                                               </button>
-                                              <span className="text-sm font-semibold w-4 text-center">{qty}</span>
+                                              <span className="text-xs font-semibold w-3 text-center">{qty}</span>
                                               <button
                                                 type="button"
                                                 aria-label={`One more ${label}`}
                                                 onClick={() => updateExtraQuantity(tier.name, qty + 1)}
-                                                className="h-7 w-7 rounded-full border border-purple-300 text-purple-700 font-bold leading-none"
+                                                className="h-6 w-6 rounded-full border border-primary text-foreground text-xs font-bold leading-none"
                                               >
                                                 +
                                               </button>
@@ -1269,7 +1327,7 @@ export default function BookingPage() {
                           {isStep2Complete && (
                             <Button
                               onClick={() => advanceToStep(STEP_DATE)}
-                              className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600"
+                              className="w-full bg-gradient-to-r from-[#185844] to-[#102F27] hover:from-[#1d6a52] hover:to-[#14392f]"
                             >
                               Continue to Date Selection
                             </Button>
@@ -1283,13 +1341,13 @@ export default function BookingPage() {
                           {/* Pick-up & Delivery */}
                           <div>
                             <label className={`flex items-center gap-3 p-3 rounded-lg border-2 cursor-pointer transition-all ${
-                              needsPickupDelivery ? "border-purple-500 bg-purple-50" : "border-border hover:border-purple-300"
+                              needsPickupDelivery ? "border-primary bg-primary/10" : "border-border hover:border-primary/60"
                             }`}>
                               <input
                                 type="checkbox"
                                 checked={needsPickupDelivery}
                                 onChange={(e) => setNeedsPickupDelivery(e.target.checked)}
-                                className="w-4 h-4 rounded border-gray-300 text-purple-600 focus:ring-purple-500"
+                                className="w-4 h-4 rounded border-gray-300 text-[#8a6d1a] focus:ring-primary"
                               />
                               <div className="flex-1">
                                 <span className="font-medium">Pick-up & Delivery</span>
@@ -1314,7 +1372,7 @@ export default function BookingPage() {
                                   />
                                   <span className="text-sm text-muted-foreground">miles</span>
                                   {parseFloat(deliveryMiles) > 0 && (
-                                    <span className="text-purple-600 font-medium">
+                                    <span className="text-[#8a6d1a] font-medium">
                                       = ${(parseFloat(deliveryMiles) * LAUNDRY_RATES.deliveryPerMile).toFixed(2)}
                                     </span>
                                   )}
@@ -1335,7 +1393,7 @@ export default function BookingPage() {
                                   <Input id="regular-lbs" type="number" min="0" step="0.5" placeholder="0" value={regularLaundryLbs} onChange={(e) => setRegularLaundryLbs(e.target.value)} className="max-w-24" />
                                   <span className="text-sm text-muted-foreground">lbs</span>
                                   {parseFloat(regularLaundryLbs) > 0 && (
-                                    <span className="text-purple-600 font-medium">= ${(parseFloat(regularLaundryLbs) * LAUNDRY_RATES.regularPerLb).toFixed(2)}</span>
+                                    <span className="text-[#8a6d1a] font-medium">= ${(parseFloat(regularLaundryLbs) * LAUNDRY_RATES.regularPerLb).toFixed(2)}</span>
                                   )}
                                 </div>
                               </div>
@@ -1347,7 +1405,7 @@ export default function BookingPage() {
                                   <Input id="delicate-lbs" type="number" min="0" step="0.5" placeholder="0" value={delicateLaundryLbs} onChange={(e) => setDelicateLaundryLbs(e.target.value)} className="max-w-24" />
                                   <span className="text-sm text-muted-foreground">lbs</span>
                                   {parseFloat(delicateLaundryLbs) > 0 && (
-                                    <span className="text-purple-600 font-medium">= ${(parseFloat(delicateLaundryLbs) * LAUNDRY_RATES.delicatePerLb).toFixed(2)}</span>
+                                    <span className="text-[#8a6d1a] font-medium">= ${(parseFloat(delicateLaundryLbs) * LAUNDRY_RATES.delicatePerLb).toFixed(2)}</span>
                                   )}
                                 </div>
                               </div>
@@ -1364,18 +1422,18 @@ export default function BookingPage() {
                                   <div
                                     key={item.id}
                                     className={`flex items-center gap-3 p-3 rounded-lg border-2 transition-all ${
-                                      qty > 0 ? "border-purple-500 bg-purple-50" : "border-border"
+                                      qty > 0 ? "border-primary bg-primary/10" : "border-border"
                                     }`}
                                   >
                                     <span className="flex-1 font-medium">{item.name}</span>
-                                    <span className="text-purple-600 font-bold">${item.price} ea</span>
+                                    <span className="text-[#8a6d1a] font-bold">${item.price} ea</span>
                                     <div className="flex items-center gap-2">
                                       <Button type="button" variant="outline" size="sm" className="h-8 w-8 p-0" onClick={() => updateLaundryQuantity(item.id, qty - 1)} disabled={qty <= 0}>-</Button>
                                       <span className="w-8 text-center font-medium">{qty}</span>
                                       <Button type="button" variant="outline" size="sm" className="h-8 w-8 p-0" onClick={() => updateLaundryQuantity(item.id, qty + 1)}>+</Button>
                                     </div>
                                     {qty > 0 && (
-                                      <span className="text-purple-600 font-bold min-w-16 text-right">${(item.price * qty).toFixed(2)}</span>
+                                      <span className="text-[#8a6d1a] font-bold min-w-16 text-right">${(item.price * qty).toFixed(2)}</span>
                                     )}
                                   </div>
                                 );
@@ -1385,14 +1443,14 @@ export default function BookingPage() {
 
                           {/* Laundry Total + Continue */}
                           {laundryTotal > 0 && (
-                            <div className="border-t pt-4 bg-gradient-to-r from-purple-50 to-pink-50 -mx-6 -mb-6 px-6 pb-6 rounded-b-lg space-y-3">
+                            <div className="border-t pt-4 bg-gradient-to-r from-primary/10 to-primary/5 -mx-6 -mb-6 px-6 pb-6 rounded-b-lg space-y-3">
                               <div className="flex justify-between items-center">
                                 <span className="font-semibold">Laundry Total</span>
-                                <span className="text-xl font-bold text-purple-600">${laundryTotal.toFixed(2)}</span>
+                                <span className="text-xl font-bold text-[#8a6d1a]">${laundryTotal.toFixed(2)}</span>
                               </div>
                               <Button
                                 onClick={() => advanceToStep(STEP_DATE)}
-                                className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600"
+                                className="w-full bg-gradient-to-r from-[#185844] to-[#102F27] hover:from-[#1d6a52] hover:to-[#14392f]"
                               >
                                 Continue to Date Selection
                               </Button>
@@ -1409,7 +1467,7 @@ export default function BookingPage() {
             {/* ───── STEP 3: Choose a Date ───── */}
             <div ref={stepRefs[STEP_DATE]} className="scroll-mt-24">
               <Card className={`border-2 transition-all ${
-                activeStep === STEP_DATE ? "border-purple-300 shadow-lg shadow-purple-100/50"
+                activeStep === STEP_DATE ? "border-primary/50 shadow-lg shadow-primary/10"
                 : isStep3Complete ? "border-emerald-200"
                 : !isStep2Complete ? "border-transparent opacity-40 pointer-events-none"
                 : "border-transparent"
@@ -1425,14 +1483,14 @@ export default function BookingPage() {
                       {isStep3Complete && activeStep !== STEP_DATE ? (
                         <CheckCircle2 className="w-7 h-7 text-emerald-500" />
                       ) : (
-                        <span className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold ${isStep2Complete ? "bg-gradient-to-br from-purple-500 to-pink-500" : "bg-gray-300"}`}>3</span>
+                        <span className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold ${isStep2Complete ? "bg-gradient-to-br from-[#185844] to-[#102F27]" : "bg-gray-300"}`}>3</span>
                       )}
                       <Calendar className="w-5 h-5" />
                       Choose a Date
                     </CardTitle>
                     <div className="flex items-center gap-2">
                       {timesForSelectedDate.length > 0 && activeStep !== STEP_DATE && (
-                        <span className="text-sm text-purple-600 font-medium">{format(selectedDate, "EEE, MMM d")}</span>
+                        <span className="text-sm text-[#8a6d1a] font-medium">{format(selectedDate, "EEE, MMM d")}</span>
                       )}
                       <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform ${activeStep === STEP_DATE ? "rotate-180" : ""}`} />
                     </div>
@@ -1442,7 +1500,7 @@ export default function BookingPage() {
                   <CardContent className="pt-0">
                     {calendarQuery.isLoading ? (
                       <div className="flex items-center justify-center py-8">
-                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-500"></div>
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
                       </div>
                     ) : (
                       <div className="space-y-4">
@@ -1451,17 +1509,17 @@ export default function BookingPage() {
                           <button
                             onClick={prevMonth}
                             disabled={!isBefore(startOfMonth(today), viewMonth)}
-                            className="p-2 rounded-lg hover:bg-purple-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                            className="p-2 rounded-lg hover:bg-primary/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                           >
-                            <ChevronLeft className="w-5 h-5 text-purple-600" />
+                            <ChevronLeft className="w-5 h-5 text-[#8a6d1a]" />
                           </button>
                           <h3 className="font-semibold text-base">{format(viewMonth, "MMMM yyyy")}</h3>
                           <button
                             onClick={nextMonth}
                             disabled={!isBefore(viewMonth, maxMonth)}
-                            className="p-2 rounded-lg hover:bg-purple-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                            className="p-2 rounded-lg hover:bg-primary/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                           >
-                            <ChevronRight className="w-5 h-5 text-purple-600" />
+                            <ChevronRight className="w-5 h-5 text-[#8a6d1a]" />
                           </button>
                         </div>
 
@@ -1496,12 +1554,12 @@ export default function BookingPage() {
                                 className={`
                                   relative p-2 rounded-xl text-center transition-all
                                   ${isSelected
-                                    ? "bg-gradient-to-br from-purple-500 to-pink-500 text-white shadow-lg shadow-purple-200"
+                                    ? "bg-gradient-to-br from-[#185844] to-[#102F27] text-white shadow-lg shadow-primary/20"
                                     : hasSlots && !isPast
-                                      ? "hover:bg-purple-50 hover:shadow-md border border-transparent hover:border-purple-200 cursor-pointer"
+                                      ? "hover:bg-primary/10 hover:shadow-md border border-transparent hover:border-primary/40 cursor-pointer"
                                       : "text-muted-foreground/30 cursor-not-allowed"
                                   }
-                                  ${isToday && !isSelected ? "ring-2 ring-purple-300" : ""}
+                                  ${isToday && !isSelected ? "ring-2 ring-primary/50" : ""}
                                 `}
                               >
                                 <div className="text-sm font-semibold">{format(day, "d")}</div>
@@ -1527,7 +1585,7 @@ export default function BookingPage() {
             {/* ───── STEP 4: Select a Time ───── */}
             <div ref={stepRefs[STEP_TIME]} className="scroll-mt-24">
               <Card className={`border-2 transition-all ${
-                activeStep === STEP_TIME ? "border-purple-300 shadow-lg shadow-purple-100/50"
+                activeStep === STEP_TIME ? "border-primary/50 shadow-lg shadow-primary/10"
                 : isStep4Complete ? "border-emerald-200"
                 : !isStep3Complete ? "border-transparent opacity-40 pointer-events-none"
                 : "border-transparent"
@@ -1543,7 +1601,7 @@ export default function BookingPage() {
                       {isStep4Complete && activeStep !== STEP_TIME ? (
                         <CheckCircle2 className="w-7 h-7 text-emerald-500" />
                       ) : (
-                        <span className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold ${isStep3Complete ? "bg-gradient-to-br from-purple-500 to-pink-500" : "bg-gray-300"}`}>4</span>
+                        <span className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold ${isStep3Complete ? "bg-gradient-to-br from-[#185844] to-[#102F27]" : "bg-gray-300"}`}>4</span>
                       )}
                       <Clock className="w-5 h-5" />
                       Select a Time
@@ -1555,7 +1613,7 @@ export default function BookingPage() {
                     </CardTitle>
                     <div className="flex items-center gap-2">
                       {isStep4Complete && activeStep !== STEP_TIME && selectedSlot?.startAt && (
-                        <span className="text-sm text-purple-600 font-medium">{new Date(selectedSlot.startAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Phoenix", hour12: true })}</span>
+                        <span className="text-sm text-[#8a6d1a] font-medium">{new Date(selectedSlot.startAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Phoenix", hour12: true })}</span>
                       )}
                       <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform ${activeStep === STEP_TIME ? "rotate-180" : ""}`} />
                     </div>
@@ -1580,13 +1638,13 @@ export default function BookingPage() {
                             onClick={() => setFrequency(f.value)}
                             className={`py-2 px-3 rounded-xl border text-sm font-medium transition-all flex flex-col items-center gap-0.5 ${
                               frequency === f.value
-                                ? "border-purple-400 bg-purple-50 text-purple-700"
-                                : "border-border bg-background text-muted-foreground hover:border-purple-300"
+                                ? "border-primary/80 bg-primary/10 text-[#185844]"
+                                : "border-border bg-background text-muted-foreground hover:border-primary/60"
                             }`}
                           >
                             <span>{f.label}</span>
                             {f.discount > 0 && (
-                              <span className={`text-[10px] font-semibold ${frequency === f.value ? "text-purple-500" : "text-emerald-600"}`}>
+                              <span className={`text-[10px] font-semibold ${frequency === f.value ? "text-[#8a6d1a]" : "text-emerald-600"}`}>
                                 {f.discount}% off*
                               </span>
                             )}
@@ -1624,8 +1682,8 @@ export default function BookingPage() {
                               className={`
                                 px-3 py-3 rounded-xl text-center transition-all font-medium
                                 ${isSelected
-                                  ? "bg-gradient-to-br from-purple-500 to-pink-500 text-white shadow-lg shadow-purple-200"
-                                  : "border-2 border-border hover:border-purple-300 hover:bg-purple-50 hover:shadow-md"
+                                  ? "bg-gradient-to-br from-[#185844] to-[#102F27] text-white shadow-lg shadow-primary/20"
+                                  : "border-2 border-border hover:border-primary/60 hover:bg-primary/10 hover:shadow-md"
                                 }
                               `}
                             >
@@ -1647,7 +1705,7 @@ export default function BookingPage() {
 
             {/* ───── Booking Summary (sticky on desktop, inline on mobile) ───── */}
             {isStep4Complete && (
-              <Card className="bg-gradient-to-br from-purple-50 to-pink-50 border-purple-200">
+              <Card className="bg-gradient-to-br from-primary/10 to-primary/5 border-primary/30">
                 <CardHeader>
                   <CardTitle className="text-lg">Booking Summary</CardTitle>
                 </CardHeader>
@@ -1669,7 +1727,7 @@ export default function BookingPage() {
                       <span className="text-muted-foreground">Square Footage</span>
                       <span className="font-medium">
                         {squareFootage}
-                        {sqftAddOn > 0 && <span className="text-purple-600 ml-1">(+${sqftAddOn})</span>}
+                        {sqftAddOn > 0 && <span className="text-[#8a6d1a] ml-1">(+${sqftAddOn})</span>}
                       </span>
                     </div>
                   )}
@@ -1740,7 +1798,7 @@ export default function BookingPage() {
                   )}
                   {selectedPrice && !requiresEstimate && (
                     <>
-                      <div className="border-t border-purple-200 my-2" />
+                      <div className="border-t border-primary/30 my-2" />
                       {sqftAddOn > 0 && basePrice && (
                         <>
                           <div className="flex justify-between text-sm">
@@ -1755,7 +1813,7 @@ export default function BookingPage() {
                       )}
                       <div className="flex justify-between">
                         <span className="font-medium">1st Visit</span>
-                        <span className="font-bold text-purple-600">${selectedPrice.toFixed(2)}</span>
+                        <span className="font-bold text-[#8a6d1a]">${selectedPrice.toFixed(2)}</span>
                       </div>
                       {recurringPrice != null && (
                         <div className="flex justify-between text-sm">
@@ -1790,7 +1848,7 @@ export default function BookingPage() {
             {/* ───── STEP 5: Your Details + Card ───── */}
             <div ref={stepRefs[STEP_CONTACT]} className="scroll-mt-24">
               <Card className={`border-2 transition-all ${
-                activeStep === STEP_CONTACT ? "border-purple-300 shadow-lg shadow-purple-100/50"
+                activeStep === STEP_CONTACT ? "border-primary/50 shadow-lg shadow-primary/10"
                 : !isStep5Reachable ? "border-transparent opacity-40 pointer-events-none"
                 : "border-transparent"
               }`}>
@@ -1802,7 +1860,7 @@ export default function BookingPage() {
                 >
                   <CardHeader className="flex flex-row items-center justify-between">
                     <CardTitle className="flex items-center gap-2">
-                      <span className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold ${isStep5Reachable ? "bg-gradient-to-br from-purple-500 to-pink-500" : "bg-gray-300"}`}>5</span>
+                      <span className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold ${isStep5Reachable ? "bg-gradient-to-br from-[#185844] to-[#102F27]" : "bg-gray-300"}`}>5</span>
                       Your Details & Payment
                     </CardTitle>
                     <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform ${activeStep === STEP_CONTACT ? "rotate-180" : ""}`} />
@@ -1813,8 +1871,8 @@ export default function BookingPage() {
 
                     {/* Booking Summary confirmation */}
                     {selectedService && selectedSlot && (
-                      <div className="rounded-2xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50 p-5 space-y-3">
-                        <p className="text-sm font-bold text-purple-700 uppercase tracking-wide">Booking Summary</p>
+                      <div className="rounded-2xl border-2 border-primary/30 bg-gradient-to-br from-primary/10 to-primary/5 p-5 space-y-3">
+                        <p className="text-sm font-bold text-[#185844] uppercase tracking-wide">Booking Summary</p>
                         <div className="space-y-2 text-sm">
                           <div className="flex justify-between">
                             <span className="text-muted-foreground">Service</span>
@@ -1837,9 +1895,9 @@ export default function BookingPage() {
                           </div>
                           {selectedPrice && !requiresEstimate && (
                             <>
-                              <div className="border-t border-purple-200 pt-2 flex justify-between">
+                              <div className="border-t border-primary/30 pt-2 flex justify-between">
                                 <span className="text-muted-foreground">1st Visit Price</span>
-                                <span className="font-bold text-purple-700">${selectedPrice.toFixed(2)}</span>
+                                <span className="font-bold text-[#185844]">${selectedPrice.toFixed(2)}</span>
                               </div>
                               {recurringPrice != null && (
                                 <div className="flex justify-between">
@@ -1851,7 +1909,7 @@ export default function BookingPage() {
                           )}
                         </div>
                         {recurringPrice != null && (
-                          <p className="text-[11px] text-muted-foreground border-t border-purple-200 pt-2">
+                          <p className="text-[11px] text-muted-foreground border-t border-primary/30 pt-2">
                             {RECURRING_NOTE}
                           </p>
                         )}
@@ -1888,8 +1946,8 @@ export default function BookingPage() {
                     </div>
 
                     {/* Service Address */}
-                    <div className="rounded-lg border border-purple-200/60 bg-purple-50/30 p-4 space-y-3">
-                      <p className="text-sm font-semibold text-purple-700">Service Location *</p>
+                    <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 space-y-3">
+                      <p className="text-sm font-semibold text-[#185844]">Service Location *</p>
                       <div className="space-y-2">
                         <Label htmlFor="service-address">Street Address</Label>
                         <Input
@@ -2024,7 +2082,7 @@ export default function BookingPage() {
                           !serviceState ||
                           !/^\d{5}(-\d{4})?$/.test(serviceZip)
                         }
-                        className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600"
+                        className="w-full bg-gradient-to-r from-[#185844] to-[#102F27] hover:from-[#1d6a52] hover:to-[#14392f]"
                         size="lg"
                       >
                         {isSubmitting ? "Booking..." : "Confirm Booking"}

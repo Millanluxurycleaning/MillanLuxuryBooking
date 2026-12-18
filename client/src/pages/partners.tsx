@@ -132,11 +132,7 @@ export default function PartnersPage() {
 
       {/* Hero Section */}
       <section className="relative py-32 md:py-40 px-6 overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${heroBg})`, backgroundAttachment: 'fixed' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
+        <div className="absolute inset-0 forest-luxe" />
         <div className="relative container mx-auto max-w-5xl text-center">
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="h-px w-12 bg-primary/60" />

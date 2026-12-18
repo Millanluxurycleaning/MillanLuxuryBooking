@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, ShoppingCart, Phone } from "lucide-react";
+import { Menu, Phone } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useAssets } from "@/hooks/useAssets";
-import { useCart } from "@/contexts/CartContext";
 import { useAnnouncement } from "@/contexts/AnnouncementContext";
 
 const fallbackLogo =
@@ -17,15 +16,24 @@ export function Navigation() {
   // Only pages with a dark photo/background at the top get the see-through bar with white text.
   // Light pages (Services, Book, Blog, Cart...) always get the solid bar so the menu stays readable.
   const hasDarkTop =
-    location === "/" ||
     location === "/partners" ||
     location === "/memberships" ||
     location === "/service-checklist" ||
     location.startsWith("/cleaning/");
   const isScrolled = scrolledDown || !hasDarkTop;
   const logo = assets?.logo?.url ?? fallbackLogo;
-  const { cart } = useCart();
-  const cartCount = cart?.totals?.itemCount ?? 0;
+  // Show the small "Book" button on phones only after the page's own Book Now button is out of view
+  const [showNavBook, setShowNavBook] = useState(true);
+  useEffect(() => {
+    const target = document.querySelector('[data-testid="button-book-hero"]');
+    if (!target) {
+      setShowNavBook(location !== "/book");
+      return;
+    }
+    const io = new IntersectionObserver(([entry]) => setShowNavBook(!entry.isIntersecting), { rootMargin: "-80px 0px 0px 0px" });
+    io.observe(target);
+    return () => io.disconnect();
+  }, [location]);
   const { isVisible: isBannerVisible } = useAnnouncement();
 
   useEffect(() => {
@@ -39,15 +47,11 @@ export function Navigation() {
   }, []);
 
   const navLinks = [
-    { href: "/#about", label: "About" },
     { href: "/services", label: "Services" },
-    { href: "/memberships", label: "Memberships" },
-    { href: "/#gallery", label: "Gallery" },
-    { href: "/#testimonials", label: "Reviews" },
-    { href: "/blog", label: "Blog" },
-    { href: "/partners", label: "Partners" },
-    { href: "/#faq", label: "FAQ" },
-    { href: "/#contact", label: "Contact" },
+    { href: "/service-checklist", label: "Pricing & Packages" },
+    { href: "/reviews", label: "Reviews" },
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
   ];
 
   return (
@@ -66,7 +70,7 @@ export function Navigation() {
           {/* Logo */}
           <a
             href="/"
-            className="transition-opacity hover:opacity-80"
+            className="shrink-0 transition-opacity hover:opacity-80"
             data-testid="link-logo"
           >
             <img
@@ -77,7 +81,7 @@ export function Navigation() {
           </a>
           
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -96,28 +100,25 @@ export function Navigation() {
             {/* Tap-to-call button for phones and tablets (desktop shows the number below) */}
             <a
               href="tel:6234321660"
-              className="lg:hidden inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground shadow-md"
+              className={`lg:hidden inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold transition-all ${showNavBook ? "border border-primary text-foreground" : "bg-primary text-primary-foreground shadow-md"}`}
               aria-label="Call Millan Luxury Cleaning at (623) 432-1660"
               data-testid="link-nav-call-mobile"
             >
               <Phone className="w-4 h-4" />
-              <span className="sm:hidden">Call</span>
+              <span className={showNavBook ? "hidden" : "sm:hidden"}>Call</span>
               <span className="hidden sm:inline">(623) 432-1660</span>
             </a>
+            {/* Phones: once the big "Book Now" at the top scrolls away, a small one appears here */}
             <a
-              href="/cart"
-              className={`relative inline-flex items-center justify-center rounded-full p-2 transition-colors hover:bg-white/10 ${
-                isScrolled ? "text-foreground" : "text-white"
+              href="/book"
+              className={`lg:hidden inline-flex items-center rounded-full border border-primary px-3 py-2 text-sm font-semibold transition-all duration-300 ${
+                showNavBook ? "opacity-100 scale-100 bg-primary text-primary-foreground" : "pointer-events-none opacity-0 scale-90 w-0 px-0 border-0 overflow-hidden"
               }`}
-              aria-label="View selections"
-              data-testid="link-nav-cart"
+              aria-hidden={!showNavBook}
+              tabIndex={showNavBook ? 0 : -1}
+              data-testid="link-nav-book-mobile"
             >
-              <ShoppingCart className="w-5 h-5" />
-              {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-primary px-1 text-[0.65rem] font-semibold text-primary-foreground">
-                  {cartCount}
-                </span>
-              )}
+              Book
             </a>
 
             {/* CTA Buttons */}

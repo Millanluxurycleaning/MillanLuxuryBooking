@@ -107,7 +107,7 @@ export function Gallery() {
               alt={`${item.title} - Before`}
               className="w-full h-full object-contain"
             />
-            <span className="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded font-bold">BEFORE</span>
+            <span className="absolute bottom-1 left-1 md:bottom-2 md:left-2 bg-black/60 text-white text-[7px] md:text-[10px] px-1 md:px-2 py-0.5 rounded font-bold">BEFORE</span>
           </div>
           <div className="relative overflow-hidden border-l border-white/10">
             <img
@@ -115,7 +115,7 @@ export function Gallery() {
               alt={`${item.title} - After`}
               className="w-full h-full object-contain"
             />
-            <span className="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded font-bold">AFTER</span>
+            <span className="absolute bottom-1 left-1 md:bottom-2 md:left-2 bg-black/60 text-white text-[7px] md:text-[10px] px-1 md:px-2 py-0.5 rounded font-bold">AFTER</span>
           </div>
         </div>
       );
@@ -157,23 +157,24 @@ export function Gallery() {
   };
 
   return (
-    <section id="gallery" className="py-20 md:py-32 bg-background">
+    <section id="gallery" className="py-14 md:py-32 bg-background">
       <div className="container mx-auto px-6 md:px-8">
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <h2 className="font-serif text-3xl md:text-5xl font-semibold mb-4">
+        <div className="text-center mb-6 md:mb-12">
+          <h2 className="font-serif text-3xl md:text-5xl font-semibold mb-2 md:mb-4">
             Before & After
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-sm md:text-xl text-muted-foreground max-w-2xl mx-auto">
             See the transformative power of professional luxury cleaning
           </p>
         </div>
 
         {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        <div className="flex flex-nowrap md:flex-wrap justify-start md:justify-center gap-2 md:gap-3 mb-6 md:mb-12 overflow-x-auto -mx-6 px-6 md:mx-0 md:px-0 pb-1">
           <Button
             variant={filter === "all" ? "default" : "outline"}
             onClick={() => setFilter("all")}
+            className="h-8 px-3 text-xs shrink-0 md:h-10 md:px-4 md:text-sm"
             data-testid="button-filter-all"
           >
             All
@@ -183,6 +184,7 @@ export function Gallery() {
               key={category.key}
               variant={filter === category.key ? "default" : "outline"}
               onClick={() => setFilter(category.key)}
+              className="h-8 px-3 text-xs shrink-0 md:h-10 md:px-4 md:text-sm"
               data-testid={`button-filter-${category.key}`}
             >
               {category.label}
@@ -201,7 +203,7 @@ export function Gallery() {
 
         {/* Gallery Grid */}
         {!isLoading && !error && isValid && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 md:gap-6">
             {filteredImages.map((item) => (
               <div
                 key={item.id}
@@ -227,7 +229,7 @@ export function Gallery() {
                 </div>
                 {/* Before/After Label - only show on before/after pairs */}
                 {item.beforeImageUrl && item.afterImageUrl && (
-                  <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-sm text-white px-3 py-1 rounded-md text-xs font-semibold pointer-events-none">
+                  <div className="hidden md:block absolute top-3 left-3 bg-black/60 backdrop-blur-sm text-white px-3 py-1 rounded-md text-xs font-semibold pointer-events-none">
                     Before &amp; After
                   </div>
                 )}
