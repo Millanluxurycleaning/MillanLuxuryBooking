@@ -31,10 +31,6 @@
       "destination": "/api"
     },
     {
-      "source": "/luxury",
-      "destination": "/app.html"
-    },
-    {
       "source": "/contact",
       "destination": "/contact/index.html"
     },
