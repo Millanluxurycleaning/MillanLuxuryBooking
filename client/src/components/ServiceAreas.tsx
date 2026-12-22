@@ -56,7 +56,7 @@ export function ServiceAreas() {
                 <span key={city}>
                   {i > 0 && ", "}
                   {page ? (
-                    <Link href={cityPagePath(page.slug)} className="text-primary underline underline-offset-4 hover:opacity-80">
+                    <Link href={cityPagePath(page.slug)} className="text-[#7a5f12] underline underline-offset-4 hover:opacity-80">
                       {city}
                     </Link>
                   ) : (

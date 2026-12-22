@@ -9,6 +9,7 @@ import type { ServiceItem } from "@shared/types";
 import { normalizeArrayData } from "@/lib/arrayUtils";
 import { useAssets } from "@/hooks/useAssets";
 import { servicePackages, packageForService, displayServiceName, type PackageKey } from "@/data/servicePackages";
+import { optimizedImage, optimizedSrcSet, fallbackToOriginal } from "@/lib/image";
 
 const fallbackBg = "https://gwzcdrue1bdrchlh.public.blob.vercel-storage.com/static/dark-botanical-bg.png";
 
@@ -505,7 +506,12 @@ export function Services({
                         {service.imageUrl && (
                           <div className="relative w-full h-48 overflow-hidden">
                             <img
-                              src={service.imageUrl}
+                              src={optimizedImage(service.imageUrl, 640)}
+                              srcSet={optimizedSrcSet(service.imageUrl, [384, 640, 828])}
+                              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                              loading="lazy"
+                              decoding="async"
+                              onError={fallbackToOriginal(service.imageUrl)}
                               alt={serviceTitle}
                               className={`w-full h-full object-cover transition-transform duration-500 ${isLuxe ? "group-hover:scale-105" : ""}`}
                             />

@@ -189,7 +189,7 @@ export function Contact() {
               <CardContent className="pt-5 md:pt-6 space-y-4 md:space-y-6 text-sm md:text-base">
                 <div className="flex items-start gap-3 md:gap-4">
                   <div className="p-1.5 md:p-2 rounded-lg bg-primary/10 text-primary">
-                    <Phone className="w-5 h-5" />
+                    <Phone className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Phone</h3>
@@ -205,7 +205,7 @@ export function Contact() {
 
                 <div className="flex items-start gap-3 md:gap-4">
                   <div className="p-1.5 md:p-2 rounded-lg bg-primary/10 text-primary">
-                    <Mail className="w-5 h-5" />
+                    <Mail className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Email</h3>
@@ -221,7 +221,7 @@ export function Contact() {
 
                 <div className="flex items-start gap-3 md:gap-4">
                   <div className="p-1.5 md:p-2 rounded-lg bg-primary/10 text-primary">
-                    <MapPin className="w-5 h-5" />
+                    <MapPin className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Service Area</h3>
@@ -235,7 +235,7 @@ export function Contact() {
 
                 <div className="flex items-start gap-3 md:gap-4">
                   <div className="p-1.5 md:p-2 rounded-lg bg-primary/10 text-primary">
-                    <SiInstagram className="w-5 h-5" />
+                    <SiInstagram className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Instagram</h3>

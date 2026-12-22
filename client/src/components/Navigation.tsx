@@ -5,6 +5,7 @@ import { Menu, Phone } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useAssets } from "@/hooks/useAssets";
 import { useAnnouncement } from "@/contexts/AnnouncementContext";
+import { optimizedImage, optimizedSrcSet, fallbackToOriginal } from "@/lib/image";
 
 const fallbackLogo =
   "https://gwzcdrue1bdrchlh.public.blob.vercel-storage.com/static/IMG_5919%20-%20Millan%20Luxury%20Cleaning%20(1).png";
@@ -74,7 +75,8 @@ export function Navigation() {
             data-testid="link-logo"
           >
             <img
-              src={logo}
+              src={optimizedImage(logo, 256, 85)}
+              onError={fallbackToOriginal(logo)}
               alt="Millan Luxury Cleaning Logo"
               className="h-14 w-auto object-contain md:h-16"
             />

@@ -7,6 +7,7 @@ import { Sparkles } from 'lucide-react';
 import type { FragranceProduct } from '@shared/types';
 import { useCart } from '@/contexts/CartContext';
 import { useEffect, useMemo, useState } from 'react';
+import { optimizedImage, optimizedSrcSet, fallbackToOriginal } from "@/lib/image";
 
 interface FragranceCardProps {
   products: FragranceProduct[];
@@ -86,7 +87,10 @@ export function FragranceCard({ products }: FragranceCardProps) {
         <div className="relative h-64 overflow-hidden bg-gradient-to-br from-rose-100 via-pink-100 to-amber-100">
           {selectedProduct.imageUrl ? (
             <img
-              src={selectedProduct.imageUrl}
+              src={optimizedImage(selectedProduct.imageUrl, 640)}
+              loading="lazy"
+              decoding="async"
+              onError={fallbackToOriginal(selectedProduct.imageUrl)}
               alt={selectedProduct.name}
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
