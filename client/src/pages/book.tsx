@@ -670,7 +670,7 @@ export default function BookingPage() {
           {/* Header */}
           <div className="mb-10 text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-primary/20 to-primary/10 mb-4">
-              <Sparkles className="w-4 h-4 text-[#8a6d1a]" />
+              <Sparkles className="w-4 h-4 text-[#7a5f12]" />
               <span className="text-sm font-medium text-[#185844]">Premium Booking</span>
             </div>
             <h1 className="text-3xl md:text-4xl font-serif font-semibold">Book Your Service</h1>
@@ -683,7 +683,7 @@ export default function BookingPage() {
                 href="/service-checklist"
                 target="_blank"
                 rel="noopener"
-                className="font-medium text-[#8a6d1a] underline underline-offset-4 hover:text-[#185844]"
+                className="font-medium text-[#7a5f12] underline underline-offset-4 hover:text-[#185844]"
               >
                 View the Service Checklist
               </a>
@@ -786,7 +786,7 @@ export default function BookingPage() {
                     </CardTitle>
                     <div className="flex items-center gap-2">
                       {isStep1Complete && activeStep !== STEP_SERVICE && (
-                        <span className="text-sm text-[#8a6d1a] font-medium">{selectedService?.title}</span>
+                        <span className="text-sm text-[#7a5f12] font-medium">{selectedService?.title}</span>
                       )}
                       <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform ${activeStep === STEP_SERVICE ? "rotate-180" : ""}`} />
                     </div>
@@ -870,7 +870,7 @@ export default function BookingPage() {
                                 <span className="block text-sm md:text-base font-semibold leading-snug">Luxury Deep Reset Cleaning</span>
                                 <span className="hidden md:block text-xs text-muted-foreground mt-0.5">For first visits, monthly and one-time cleanings</span>
                                 {Number.isFinite(minPrice) && (
-                                  <span className="block text-xs md:text-sm font-bold mt-1 text-[#8a6d1a]">From ${minPrice.toFixed(0)}</span>
+                                  <span className="block text-xs md:text-sm font-bold mt-1 text-[#7a5f12]">From ${minPrice.toFixed(0)}</span>
                                 )}
                               </span>
                             </button>
@@ -960,7 +960,7 @@ export default function BookingPage() {
                               </span>
                             )}
                             {service.displayPrice && service.price && (
-                              <span className={`block text-xs md:text-sm font-bold mt-1 ${isVip ? "text-primary" : "text-[#8a6d1a]"}`}>
+                              <span className={`block text-xs md:text-sm font-bold mt-1 ${isVip ? "text-primary" : "text-[#7a5f12]"}`}>
                                 From ${Number(service.price).toFixed(0)}
                               </span>
                             )}
@@ -1026,7 +1026,7 @@ export default function BookingPage() {
                     }`}
                     data-testid="service-description"
                   >
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#8a6d1a]">Service Description</p>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#7a5f12]">Service Description</p>
                     {pkg.featured && (
                       <span className="mt-2 inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
                         Our Flagship Service
@@ -1071,7 +1071,7 @@ export default function BookingPage() {
                       href={`/service-checklist#${pkg.key}`}
                       target="_blank"
                       rel="noopener"
-                      className="mt-3 inline-block text-sm font-medium text-[#8a6d1a] underline underline-offset-4 hover:text-[#185844]"
+                      className="mt-3 inline-block text-sm font-medium text-[#7a5f12] underline underline-offset-4 hover:text-[#185844]"
                     >
                       See everything included and the add-ons →
                     </a>
@@ -1081,7 +1081,7 @@ export default function BookingPage() {
               if (!selectedService.description) return null;
               return (
               <div className="rounded-xl border border-border/70 bg-gradient-to-br from-primary/10 to-primary/5 px-5 py-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#8a6d1a]">Service Description</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#7a5f12]">Service Description</p>
                 {curatedDescription && (
                   <p className="mt-2 text-sm text-foreground font-medium">{curatedDescription}</p>
                 )}
@@ -1099,7 +1099,7 @@ export default function BookingPage() {
                   href="/service-checklist"
                   target="_blank"
                   rel="noopener"
-                  className="mt-3 inline-block text-sm font-medium text-[#8a6d1a] underline underline-offset-4 hover:text-[#185844]"
+                  className="mt-3 inline-block text-sm font-medium text-[#7a5f12] underline underline-offset-4 hover:text-[#185844]"
                 >
                   See what's included and what's not →
                 </a>
@@ -1130,12 +1130,12 @@ export default function BookingPage() {
                         {isLaundryService ? (
                           <><span className="text-xl">🧺</span> Laundry Items & Services</>
                         ) : (
-                          <><Home className="w-5 h-5 text-[#8a6d1a]" /> Property Details</>
+                          <><Home className="w-5 h-5 text-[#7a5f12]" /> Property Details</>
                         )}
                       </CardTitle>
                       <div className="flex items-center gap-2">
                         {isStep2Complete && activeStep !== STEP_DETAILS && (
-                          <span className="text-sm text-[#8a6d1a] font-medium">
+                          <span className="text-sm text-[#7a5f12] font-medium">
                             {isLaundryService
                               ? `$${laundryTotal.toFixed(2)}`
                               : `${squareFootage}${selectedPricingTier ? ` / ${selectedPricingTier}` : ""}`}
@@ -1167,7 +1167,7 @@ export default function BookingPage() {
                                       }`}
                                     >
                                       <p className="text-sm font-semibold leading-snug">{sizeLabel(tier.name)}</p>
-                                      <p className="text-sm text-[#8a6d1a] font-bold mt-1">${tier.price.toFixed(2)}</p>
+                                      <p className="text-sm text-[#7a5f12] font-bold mt-1">${tier.price.toFixed(2)}</p>
                                       {tier.description && (
                                         <p className="text-xs text-muted-foreground mt-1">{tier.description}</p>
                                       )}
@@ -1239,7 +1239,7 @@ export default function BookingPage() {
                                               {icon.emoji}
                                             </span>
                                             <p className="text-[11px] sm:text-xs font-semibold leading-tight">{label}</p>
-                                            <p className="text-[11px] sm:text-xs font-bold mt-0.5 text-[#8a6d1a]">+${tier.price.toFixed(2)}</p>
+                                            <p className="text-[11px] sm:text-xs font-bold mt-0.5 text-[#7a5f12]">+${tier.price.toFixed(2)}</p>
                                           </button>
                                           {qty > 0 && (
                                             <div className="mt-1.5 flex items-center justify-center gap-2">
@@ -1347,7 +1347,7 @@ export default function BookingPage() {
                                 type="checkbox"
                                 checked={needsPickupDelivery}
                                 onChange={(e) => setNeedsPickupDelivery(e.target.checked)}
-                                className="w-4 h-4 rounded border-gray-300 text-[#8a6d1a] focus:ring-primary"
+                                className="w-4 h-4 rounded border-gray-300 text-[#7a5f12] focus:ring-primary"
                               />
                               <div className="flex-1">
                                 <span className="font-medium">Pick-up & Delivery</span>
@@ -1372,7 +1372,7 @@ export default function BookingPage() {
                                   />
                                   <span className="text-sm text-muted-foreground">miles</span>
                                   {parseFloat(deliveryMiles) > 0 && (
-                                    <span className="text-[#8a6d1a] font-medium">
+                                    <span className="text-[#7a5f12] font-medium">
                                       = ${(parseFloat(deliveryMiles) * LAUNDRY_RATES.deliveryPerMile).toFixed(2)}
                                     </span>
                                   )}
@@ -1393,7 +1393,7 @@ export default function BookingPage() {
                                   <Input id="regular-lbs" type="number" min="0" step="0.5" placeholder="0" value={regularLaundryLbs} onChange={(e) => setRegularLaundryLbs(e.target.value)} className="max-w-24" />
                                   <span className="text-sm text-muted-foreground">lbs</span>
                                   {parseFloat(regularLaundryLbs) > 0 && (
-                                    <span className="text-[#8a6d1a] font-medium">= ${(parseFloat(regularLaundryLbs) * LAUNDRY_RATES.regularPerLb).toFixed(2)}</span>
+                                    <span className="text-[#7a5f12] font-medium">= ${(parseFloat(regularLaundryLbs) * LAUNDRY_RATES.regularPerLb).toFixed(2)}</span>
                                   )}
                                 </div>
                               </div>
@@ -1405,7 +1405,7 @@ export default function BookingPage() {
                                   <Input id="delicate-lbs" type="number" min="0" step="0.5" placeholder="0" value={delicateLaundryLbs} onChange={(e) => setDelicateLaundryLbs(e.target.value)} className="max-w-24" />
                                   <span className="text-sm text-muted-foreground">lbs</span>
                                   {parseFloat(delicateLaundryLbs) > 0 && (
-                                    <span className="text-[#8a6d1a] font-medium">= ${(parseFloat(delicateLaundryLbs) * LAUNDRY_RATES.delicatePerLb).toFixed(2)}</span>
+                                    <span className="text-[#7a5f12] font-medium">= ${(parseFloat(delicateLaundryLbs) * LAUNDRY_RATES.delicatePerLb).toFixed(2)}</span>
                                   )}
                                 </div>
                               </div>
@@ -1426,14 +1426,14 @@ export default function BookingPage() {
                                     }`}
                                   >
                                     <span className="flex-1 font-medium">{item.name}</span>
-                                    <span className="text-[#8a6d1a] font-bold">${item.price} ea</span>
+                                    <span className="text-[#7a5f12] font-bold">${item.price} ea</span>
                                     <div className="flex items-center gap-2">
                                       <Button type="button" variant="outline" size="sm" className="h-8 w-8 p-0" onClick={() => updateLaundryQuantity(item.id, qty - 1)} disabled={qty <= 0}>-</Button>
                                       <span className="w-8 text-center font-medium">{qty}</span>
                                       <Button type="button" variant="outline" size="sm" className="h-8 w-8 p-0" onClick={() => updateLaundryQuantity(item.id, qty + 1)}>+</Button>
                                     </div>
                                     {qty > 0 && (
-                                      <span className="text-[#8a6d1a] font-bold min-w-16 text-right">${(item.price * qty).toFixed(2)}</span>
+                                      <span className="text-[#7a5f12] font-bold min-w-16 text-right">${(item.price * qty).toFixed(2)}</span>
                                     )}
                                   </div>
                                 );
@@ -1446,7 +1446,7 @@ export default function BookingPage() {
                             <div className="border-t pt-4 bg-gradient-to-r from-primary/10 to-primary/5 -mx-6 -mb-6 px-6 pb-6 rounded-b-lg space-y-3">
                               <div className="flex justify-between items-center">
                                 <span className="font-semibold">Laundry Total</span>
-                                <span className="text-xl font-bold text-[#8a6d1a]">${laundryTotal.toFixed(2)}</span>
+                                <span className="text-xl font-bold text-[#7a5f12]">${laundryTotal.toFixed(2)}</span>
                               </div>
                               <Button
                                 onClick={() => advanceToStep(STEP_DATE)}
@@ -1490,7 +1490,7 @@ export default function BookingPage() {
                     </CardTitle>
                     <div className="flex items-center gap-2">
                       {timesForSelectedDate.length > 0 && activeStep !== STEP_DATE && (
-                        <span className="text-sm text-[#8a6d1a] font-medium">{format(selectedDate, "EEE, MMM d")}</span>
+                        <span className="text-sm text-[#7a5f12] font-medium">{format(selectedDate, "EEE, MMM d")}</span>
                       )}
                       <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform ${activeStep === STEP_DATE ? "rotate-180" : ""}`} />
                     </div>
@@ -1511,7 +1511,7 @@ export default function BookingPage() {
                             disabled={!isBefore(startOfMonth(today), viewMonth)}
                             className="p-2 rounded-lg hover:bg-primary/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                           >
-                            <ChevronLeft className="w-5 h-5 text-[#8a6d1a]" />
+                            <ChevronLeft className="w-5 h-5 text-[#7a5f12]" />
                           </button>
                           <h3 className="font-semibold text-base">{format(viewMonth, "MMMM yyyy")}</h3>
                           <button
@@ -1519,7 +1519,7 @@ export default function BookingPage() {
                             disabled={!isBefore(viewMonth, maxMonth)}
                             className="p-2 rounded-lg hover:bg-primary/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                           >
-                            <ChevronRight className="w-5 h-5 text-[#8a6d1a]" />
+                            <ChevronRight className="w-5 h-5 text-[#7a5f12]" />
                           </button>
                         </div>
 
@@ -1613,7 +1613,7 @@ export default function BookingPage() {
                     </CardTitle>
                     <div className="flex items-center gap-2">
                       {isStep4Complete && activeStep !== STEP_TIME && selectedSlot?.startAt && (
-                        <span className="text-sm text-[#8a6d1a] font-medium">{new Date(selectedSlot.startAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Phoenix", hour12: true })}</span>
+                        <span className="text-sm text-[#7a5f12] font-medium">{new Date(selectedSlot.startAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Phoenix", hour12: true })}</span>
                       )}
                       <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform ${activeStep === STEP_TIME ? "rotate-180" : ""}`} />
                     </div>
@@ -1644,7 +1644,7 @@ export default function BookingPage() {
                           >
                             <span>{f.label}</span>
                             {f.discount > 0 && (
-                              <span className={`text-[10px] font-semibold ${frequency === f.value ? "text-[#8a6d1a]" : "text-emerald-600"}`}>
+                              <span className={`text-[10px] font-semibold ${frequency === f.value ? "text-[#7a5f12]" : "text-emerald-600"}`}>
                                 {f.discount}% off*
                               </span>
                             )}
@@ -1727,7 +1727,7 @@ export default function BookingPage() {
                       <span className="text-muted-foreground">Square Footage</span>
                       <span className="font-medium">
                         {squareFootage}
-                        {sqftAddOn > 0 && <span className="text-[#8a6d1a] ml-1">(+${sqftAddOn})</span>}
+                        {sqftAddOn > 0 && <span className="text-[#7a5f12] ml-1">(+${sqftAddOn})</span>}
                       </span>
                     </div>
                   )}
@@ -1813,7 +1813,7 @@ export default function BookingPage() {
                       )}
                       <div className="flex justify-between">
                         <span className="font-medium">1st Visit</span>
-                        <span className="font-bold text-[#8a6d1a]">${selectedPrice.toFixed(2)}</span>
+                        <span className="font-bold text-[#7a5f12]">${selectedPrice.toFixed(2)}</span>
                       </div>
                       {recurringPrice != null && (
                         <div className="flex justify-between text-sm">
