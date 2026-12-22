@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import ReactCompareImage from "react-compare-image";
 import type { GalleryItem } from "@shared/types";
 import { normalizeArrayData } from "@/lib/arrayUtils";
+import { optimizedImage, optimizedSrcSet, fallbackToOriginal } from "@/lib/image";
 
 const placeholderImage = "https://placehold.co/1200x800?text=Image+coming+soon";
 
@@ -103,7 +104,12 @@ export function Gallery() {
         <div className="w-full aspect-video grid grid-cols-2 bg-black overflow-hidden">
           <div className="relative overflow-hidden">
             <img
-              src={item.beforeImageUrl || placeholderImage}
+              src={optimizedImage(item.beforeImageUrl || placeholderImage, 640)}
+              srcSet={optimizedSrcSet(item.beforeImageUrl || placeholderImage, [256, 384, 640, 828])}
+              sizes="(min-width: 1024px) 16vw, (min-width: 768px) 25vw, 25vw"
+              loading="lazy"
+              decoding="async"
+              onError={fallbackToOriginal(item.beforeImageUrl || placeholderImage)}
               alt={`${item.title} - Before`}
               className="w-full h-full object-contain"
             />
@@ -111,7 +117,12 @@ export function Gallery() {
           </div>
           <div className="relative overflow-hidden border-l border-white/10">
             <img
-              src={item.afterImageUrl || placeholderImage}
+              src={optimizedImage(item.afterImageUrl || placeholderImage, 640)}
+              srcSet={optimizedSrcSet(item.afterImageUrl || placeholderImage, [256, 384, 640, 828])}
+              sizes="(min-width: 1024px) 16vw, (min-width: 768px) 25vw, 25vw"
+              loading="lazy"
+              decoding="async"
+              onError={fallbackToOriginal(item.afterImageUrl || placeholderImage)}
               alt={`${item.title} - After`}
               className="w-full h-full object-contain"
             />
@@ -122,7 +133,12 @@ export function Gallery() {
     }
     return (
       <img
-        src={item.imageUrl || placeholderImage}
+        src={optimizedImage(item.imageUrl || placeholderImage, 828)}
+        srcSet={optimizedSrcSet(item.imageUrl || placeholderImage, [384, 640, 828, 1080])}
+        sizes="(min-width: 1024px) 33vw, 50vw"
+        loading="lazy"
+        decoding="async"
+        onError={fallbackToOriginal(item.imageUrl || placeholderImage)}
         alt={item.title || "Gallery image"}
         className="w-full aspect-video object-cover transition-transform duration-300 group-hover:scale-105"
         data-testid={`img-gallery-${item.id}`}
@@ -135,8 +151,8 @@ export function Gallery() {
       return (
         <div className="w-full">
           <ReactCompareImage
-            leftImage={item.beforeImageUrl || placeholderImage}
-            rightImage={item.afterImageUrl || placeholderImage}
+            leftImage={optimizedImage(item.beforeImageUrl || placeholderImage, 1200, 80)}
+            rightImage={optimizedImage(item.afterImageUrl || placeholderImage, 1200, 80)}
             sliderLineColor="hsl(var(--primary))"
             sliderLineWidth={4}
             handleSize={50}
@@ -148,7 +164,8 @@ export function Gallery() {
     }
     return (
       <img
-        src={item.imageUrl || placeholderImage}
+        src={optimizedImage(item.imageUrl || placeholderImage, 1920, 80)}
+        onError={fallbackToOriginal(item.imageUrl || placeholderImage)}
         alt={item.title || "Gallery image"}
         className="w-full h-auto max-h-[85vh] object-contain"
         data-testid="img-lightbox-current"

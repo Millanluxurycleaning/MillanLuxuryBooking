@@ -17,7 +17,7 @@ export function BusinessHours() {
       <CardHeader className="space-y-0 pb-2 md:pb-4">
         <div className="flex items-center gap-3 mb-2">
           <div className="p-1.5 md:p-2 rounded-lg bg-primary text-primary-foreground">
-            <Clock className="w-4 h-4 md:w-5 md:h-5" />
+            <Clock className="w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />
           </div>
           <CardTitle className="text-lg md:text-xl font-serif">Business Hours</CardTitle>
         </div>

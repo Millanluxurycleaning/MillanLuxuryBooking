@@ -24,7 +24,7 @@ export function HomePackages() {
     <section id="services" className="bg-background py-20 md:py-24">
       <div className="container mx-auto px-4 md:px-8">
         <div className="text-center max-w-2xl mx-auto mb-8 md:mb-14">
-          <p className="text-xs uppercase tracking-[0.2em] text-primary font-semibold mb-3">Our packages</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-[#7a5f12] font-semibold mb-3">Our packages</p>
           <h2 className="font-serif text-3xl md:text-5xl font-semibold mb-3">Choose your clean</h2>
           <p className="text-muted-foreground text-base md:text-lg">
             Four simple options. Every new client starts with a Luxury Deep Reset.

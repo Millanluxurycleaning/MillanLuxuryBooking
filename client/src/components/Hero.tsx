@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ShieldCheck, Leaf, BadgeCheck, Star, Phone } from "lucide-react";
 import { useAssets } from "@/hooks/useAssets";
 import { QuoteModal } from "@/components/QuoteModal";
+import { optimizedImage, optimizedSrcSet, fallbackToOriginal } from "@/lib/image";
 
 const fallbackCrown =
   "https://gwzcdrue1bdrchlh.public.blob.vercel-storage.com/static/millan-logo%20-%20Edited.png";
@@ -29,7 +30,8 @@ function GoldDivider() {
 
 export function Hero() {
   const { data: assets = {} } = useAssets();
-  const crown = assets?.heroCrown?.url ?? fallbackCrown;
+  const crownOriginal = assets?.heroCrown?.url ?? fallbackCrown;
+  const crown = optimizedImage(crownOriginal, 384, 85);
   const heroPhoto = assets?.homeHeroPhoto?.url ?? fallbackHeroPhoto;
   const [quoteOpen, setQuoteOpen] = useState(false);
 
@@ -51,6 +53,7 @@ export function Hero() {
           >
             <img
               src={crown}
+              onError={fallbackToOriginal(crownOriginal)}
               alt="Millan Luxury Cleaning gold crown logo"
               className="w-28 md:w-36 mx-auto drop-shadow-[0_8px_24px_rgba(214,171,41,0.35)] object-contain"
               fetchPriority="high"
@@ -129,7 +132,11 @@ export function Hero() {
           <div className="rounded-t-full rounded-b-2xl border border-primary/50 p-2">
             <div className="rounded-t-full rounded-b-xl overflow-hidden aspect-[3/4]">
               <img
-                src={heroPhoto}
+                src={optimizedImage(heroPhoto, 640, 80)}
+                srcSet={optimizedSrcSet(heroPhoto, [384, 640, 828], 80)}
+                sizes="(min-width: 1024px) 448px, (min-width: 640px) 384px, 240px"
+                decoding="async"
+                onError={fallbackToOriginal(heroPhoto)}
                 alt="A bright, spotless bedroom cleaned by Millan Luxury Cleaning"
                 className="h-full w-full object-cover"
                 width={600}
@@ -143,7 +150,7 @@ export function Hero() {
                 <Star key={i} className="w-4 h-4 fill-current" />
               ))}
             </div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8a6d1a]">5-star rated</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#7a5f12]">5-star rated</p>
           </div>
         </div>
       </div>

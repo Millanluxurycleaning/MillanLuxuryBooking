@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { useAssets } from "@/hooks/useAssets";
+import { optimizedImage, optimizedSrcSet, fallbackToOriginal } from "@/lib/image";
 
 const fallbackBackground = "https://gwzcdrue1bdrchlh.public.blob.vercel-storage.com/static/light-botanical-bg.png";
 const fallbackPortrait = "https://gwzcdrue1bdrchlh.public.blob.vercel-storage.com/static/owner-photo.jpg";
@@ -32,7 +33,12 @@ export function About() {
               <div className="flex justify-center md:justify-start">
                 <div className="w-full max-w-sm rounded-lg overflow-hidden shadow-md aspect-[3/4] md:aspect-auto">
                   <img
-                    src={portrait}
+                    src={optimizedImage(portrait, 640, 80)}
+                    srcSet={optimizedSrcSet(portrait, [256, 384, 640, 828], 80)}
+                    sizes="(min-width: 768px) 40vw, 110px"
+                    loading="lazy"
+                    decoding="async"
+                    onError={fallbackToOriginal(portrait)}
                     alt="Ivan Millan, Founder of Millan Luxury Cleaning"
                     className="w-full h-full md:h-auto object-cover"
                     data-testid="img-owner-photo"
@@ -57,7 +63,7 @@ export function About() {
                   because luxury lives in the details.
                 </p>
 
-                <p className="text-primary font-semibold text-sm md:text-lg">
+                <p className="text-[#7a5f12] font-semibold text-sm md:text-lg">
                   — Ivan Millan, Founder
                 </p>
               </div>
