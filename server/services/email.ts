@@ -336,9 +336,16 @@ export async function sendBookingConfirmationEmail(params: {
     </div>
 
     <div style="text-align:center;margin-bottom:8px;">
-      <a href="${getSiteUrl()}" style="display:inline-block;padding:14px 36px;background:linear-gradient(90deg,#d4af37,#f0d060);color:#111;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;letter-spacing:1px;">
-        VISIT MILLAN LUXURY
+      <a href="${getSiteUrl()}/account" style="display:inline-block;padding:14px 36px;background:linear-gradient(90deg,#d4af37,#f0d060);color:#111;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;letter-spacing:1px;">
+        MANAGE YOUR BOOKING
       </a>
+      <p style="margin:14px 0 0;font-size:13px;color:#888;line-height:1.6;">
+        Reschedule, add a gate code or notes, or update your details anytime.<br/>
+        Just sign in with <strong style="color:#bbb;">${esc(params.customerEmail)}</strong> — no password needed.
+      </p>
+      <p style="margin:12px 0 0;font-size:12px;">
+        <a href="${getSiteUrl()}" style="color:#d4af37;text-decoration:none;">millanluxurycleaning.com</a>
+      </p>
     </div>
   `;
 
