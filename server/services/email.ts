@@ -819,3 +819,108 @@ export async function sendQuoteRequestEmail(params: {
     return false;
   }
 }
+
+// ─── Client portal: sign-in code ─────────────────────────────────────────────
+
+export async function sendLoginCodeEmail(params: { email: string; code: string }): Promise<boolean> {
+  const resend = getResend();
+  if (!resend) {
+    console.warn("[Email] RESEND_API_KEY not configured, skipping login code email");
+    return false;
+  }
+
+  const body = `
+    <h2 style="margin:0 0 8px;font-size:24px;color:#ffffff;">Your sign-in code</h2>
+    <p style="margin:0 0 28px;font-size:15px;color:#aaa;line-height:1.6;">
+      Use this code to see and manage your cleanings at Millan Luxury Cleaning.
+    </p>
+    <div style="background:#222;border-radius:10px;padding:20px 24px;margin-bottom:28px;border:1px solid #333;text-align:center;">
+      <p style="margin:0;font-size:36px;font-weight:700;letter-spacing:10px;color:#d4af37;font-family:Menlo,Consolas,monospace;">${esc(params.code)}</p>
+    </div>
+    <p style="margin:0;font-size:13px;color:#888;line-height:1.6;">
+      This code expires in 10 minutes. If you didn't ask for it, you can ignore this email.
+    </p>
+  `;
+
+  try {
+    await sendWithRetry(resend, {
+      from: getFromAddress("Millan Luxury Cleaning"),
+      to: [params.email],
+      subject: `${params.code} is your Millan Luxury Cleaning sign-in code`,
+      html: luxuryLayout(body),
+    });
+    return true;
+  } catch (error) {
+    console.error("[Email] Failed to send login code:", error);
+    return false;
+  }
+}
+
+// ─── Client portal: notify the owner about a change ──────────────────────────
+
+export async function sendClientBookingChangeEmail(params: {
+  action: "rescheduled" | "cancelled" | "updated";
+  customerName: string;
+  customerEmail: string;
+  customerPhone?: string | null;
+  serviceName: string;
+  oldStartAt?: string | null;
+  newStartAt?: string | null;
+  changes?: { label: string; before: string; after: string }[];
+}): Promise<boolean> {
+  const resend = getResend();
+  if (!resend) {
+    console.warn("[Email] RESEND_API_KEY not configured, skipping client change notification");
+    return false;
+  }
+
+  const fmt = (iso?: string | null) =>
+    iso
+      ? new Date(iso).toLocaleString("en-US", {
+          weekday: "long", month: "long", day: "numeric", year: "numeric",
+          hour: "numeric", minute: "2-digit", timeZone: "America/Phoenix",
+        })
+      : "";
+
+  const titles = {
+    rescheduled: "A client rescheduled online",
+    cancelled: "A client cancelled online",
+    updated: "A client updated their booking details",
+  } as const;
+
+  const rows = [
+    detailRow("Client", `<strong style="color:#fff;">${esc(params.customerName)}</strong>`),
+    detailRow("Email", esc(params.customerEmail)),
+    params.customerPhone ? detailRow("Phone", esc(params.customerPhone)) : "",
+    detailRow("Service", esc(params.serviceName)),
+    params.action === "rescheduled"
+      ? detailRow("Old time", `<span style="text-decoration:line-through;color:#888;">${fmt(params.oldStartAt)}</span>`) +
+        detailRow("New time", `<strong style="color:#d4af37;">${fmt(params.newStartAt)}</strong>`)
+      : detailRow("Appointment", `<strong style="color:#d4af37;">${fmt(params.oldStartAt)}</strong>`),
+    ...(params.changes ?? []).map((c) =>
+      detailRow(esc(c.label), `<span style="color:#888;">${esc(c.before) || "—"}</span><br/><strong style="color:#fff;">${esc(c.after) || "—"}</strong>`),
+    ),
+  ].join("");
+
+  const body = `
+    <h2 style="margin:0 0 8px;font-size:24px;color:#ffffff;">${titles[params.action]}</h2>
+    <p style="margin:0 0 28px;font-size:15px;color:#aaa;line-height:1.6;">
+      This was done from the "My Bookings" page on your website. ${params.action === "updated" ? "" : "Square has already been updated."}
+    </p>
+    <table width="100%" cellpadding="0" cellspacing="0">${rows}</table>
+  `;
+
+  try {
+    await sendWithRetry(resend, {
+      from: getFromAddress("Millan Luxury Bookings"),
+      to: [getNotificationEmail()],
+      replyTo: params.customerEmail,
+      subject: `${params.action === "rescheduled" ? "Rescheduled" : params.action === "cancelled" ? "Cancelled" : "Updated"}: ${params.customerName} — ${params.serviceName}`,
+      html: luxuryLayout(body),
+    });
+    return true;
+  } catch (error) {
+    console.error("[Email] Failed to send client change notification:", error);
+    return false;
+  }
+}
