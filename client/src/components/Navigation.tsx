@@ -188,41 +188,71 @@ export function Navigation() {
                   <Menu className="w-6 h-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[300px]">
-                <div className="flex flex-col gap-6 mt-8">
-                  {navLinks.map((link) => (
+              <SheetContent
+                side="right"
+                className="forest-luxe z-[70] w-[86%] max-w-[340px] border-l border-primary/30 p-0 text-[#F2EBDD] [&>button]:text-[#F2EBDD] [&>button]:opacity-80 [&>button]:top-6 [&>button]:right-5"
+              >
+                <div className="flex h-full flex-col overflow-y-auto px-7 pt-10 pb-8">
+                  {/* Name + gold divider */}
+                  <div className="text-center">
+                    <p className="font-serif text-3xl font-semibold tracking-[0.14em] leading-none">MILLAN</p>
+                    <p className="mt-2 text-[10px] font-medium tracking-[0.45em] pl-[0.45em] text-primary">LUXURY CLEANING</p>
+                    <div className="mt-5 flex items-center justify-center gap-2.5" aria-hidden="true">
+                      <span className="h-px w-12 bg-gradient-to-r from-transparent to-primary" />
+                      <span className="h-1.5 w-1.5 rotate-45 bg-primary" />
+                      <span className="h-px w-12 bg-gradient-to-l from-transparent to-primary" />
+                    </div>
+                  </div>
+
+                  {/* Links */}
+                  <nav className="mt-7 flex flex-col" aria-label="Menu">
+                    {[...navLinks, { href: "/account", label: "My Bookings" }].map((link) => {
+                      const active = location === link.href || location.startsWith(`${link.href}/`);
+                      return (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          aria-current={active ? "page" : undefined}
+                          className={`group flex items-center justify-between border-b border-primary/20 py-4 text-[13px] font-medium uppercase tracking-[0.2em] transition-colors ${
+                            active ? "text-primary" : "text-[#F2EBDD] hover:text-primary"
+                          }`}
+                          data-testid={link.href === "/account" ? "link-mobile-account" : `link-mobile-${link.label.toLowerCase()}`}
+                        >
+                          <span className="flex items-center gap-2.5">
+                            {link.href === "/account" && <CalendarCheck className="w-4 h-4 text-primary" aria-hidden="true" />}
+                            {link.label}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className={`text-primary transition-transform group-hover:translate-x-0.5 ${active ? "opacity-100" : "opacity-50"}`}
+                          >
+                            ›
+                          </span>
+                        </a>
+                      );
+                    })}
+                  </nav>
+
+                  {/* Actions */}
+                  <div className="mt-auto pt-8 space-y-3">
                     <a
-                      key={link.href}
-                      href={link.href}
-                      className="text-lg font-medium text-foreground hover-elevate px-4 py-2 rounded-md transition-colors"
-                      data-testid={`link-mobile-${link.label.toLowerCase()}`}
+                      href="/book"
+                      className="flex w-full items-center justify-center rounded-full bg-primary py-3.5 text-[13px] font-semibold uppercase tracking-[0.2em] text-primary-foreground shadow-[0_8px_22px_-8px_rgba(214,171,41,0.8)]"
+                      data-testid="button-book-mobile"
                     >
-                      {link.label}
+                      Book Now
                     </a>
-                  ))}
-                  <a
-                    href="/account"
-                    className="flex items-center gap-2 text-lg font-medium text-foreground hover-elevate px-4 py-2 rounded-md transition-colors"
-                    data-testid="link-mobile-account"
-                  >
-                    <CalendarCheck className="w-5 h-5 text-primary" aria-hidden="true" />
-                    My Bookings
-                  </a>
-                  <Button
-                    asChild
-                    variant="default"
-                    className="w-full mt-4"
-                    data-testid="button-book-mobile"
-                  >
-                    <a href="/book">Book Now</a>
-                  </Button>
-                  <a
-                    href="tel:6234321660"
-                    className="flex items-center justify-center gap-2 w-full rounded-md border border-border py-2.5 text-sm font-medium text-foreground hover:bg-muted transition-colors"
-                  >
-                    <Phone className="w-4 h-4" />
-                    (623) 432-1660
-                  </a>
+                    <a
+                      href="tel:6234321660"
+                      className="flex w-full items-center justify-center gap-2 rounded-full border border-primary/60 py-3 text-sm font-medium text-[#F2EBDD] transition-colors hover:bg-white/5"
+                    >
+                      <Phone className="w-4 h-4 text-primary" aria-hidden="true" />
+                      (623) 432-1660
+                    </a>
+                    <p className="pt-3 text-center text-[11px] tracking-[0.15em] uppercase text-[#F2EBDD]/55">
+                      Serving Phoenix &amp; the Valley
+                    </p>
+                  </div>
                 </div>
               </SheetContent>
             </Sheet>
