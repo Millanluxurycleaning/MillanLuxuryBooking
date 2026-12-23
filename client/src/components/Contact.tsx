@@ -20,6 +20,7 @@ import { insertContactMessageSchema, type InsertContactMessage } from "@shared/t
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { trackEvent } from "@/lib/analytics";
 
 export function Contact() {
   const { toast } = useToast();
@@ -39,6 +40,7 @@ export function Contact() {
       return await apiRequest("POST", "/api/contact", data);
     },
     onSuccess: () => {
+      trackEvent("contact_form_submit");
       toast({
         title: "Message Sent!",
         description: "We'll get back to you as soon as possible.",

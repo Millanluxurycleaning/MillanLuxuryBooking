@@ -50,6 +50,7 @@ import { createSquareClient } from "./services/square.js";
 import { resolveSquareAccessToken, resolveSquareLocationId } from "./services/squareAccess.js";
 import { Country, Currency, FulfillmentState, FulfillmentType, type Availability } from "square";
 import { registerAffiliateRoutes, readAffiliateCookie } from "./routes/affiliate.js";
+import { registerAccountRoutes } from "./routes/account.js";
 import { sendContactNotificationEmail, sendBookingNotificationEmail, sendBookingConfirmationEmail, sendOrderNotificationEmail, sendOrderConfirmationEmail, sendQuoteRequestEmail } from "./services/email.js";
 
 const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
@@ -422,6 +423,9 @@ export async function registerRoutes(app: Express, env: EnvConfig): Promise<Serv
     requireAdmin,
     requireAuth: requireAuthMiddleware,
   });
+
+  // "My Bookings" client portal (email code sign-in, reschedule, cancel, edit)
+  registerAccountRoutes(app, prisma);
 
   const resolveCartSessionId = (req: Request) => {
     const headerValue = req.headers[CART_SESSION_HEADER] ?? req.headers[CART_SESSION_HEADER.toLowerCase()];

@@ -31,6 +31,7 @@ import PartnersPage from "@/pages/partners";
 import { AboutPage, ReviewsPage, GalleryPage, FaqPage, ContactPage } from "@/pages/section-pages";
 import PartnerLogin from "@/pages/partner/login";
 import PartnerDashboard from "@/pages/partner/dashboard";
+import AccountPage from "@/pages/account";
 
 // Main router component
 function Router() {
@@ -56,6 +57,7 @@ function Router() {
       <Route path="/gallery" component={GalleryPage}/>
       <Route path="/faq" component={FaqPage}/>
       <Route path="/contact" component={ContactPage}/>
+      <Route path="/account" component={AccountPage}/>
       <Route path="/partner/login" component={PartnerLogin}/>
       <Route path="/partner/dashboard" component={PartnerDashboard}/>
       <Route path="/admin" component={Admin}/>

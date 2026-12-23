@@ -107,6 +107,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/account",
+      "destination": "/app.html"
+    },
+    {
       "source": "/partner/login",
       "destination": "/app.html"
     },
