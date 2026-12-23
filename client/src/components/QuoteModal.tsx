@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { trackEvent } from "@/lib/analytics";
 
 interface QuoteModalProps {
   open: boolean;
@@ -43,6 +44,7 @@ export function QuoteModal({ open, onClose }: QuoteModalProps) {
         body: JSON.stringify(form),
       });
       if (!res.ok) throw new Error("Failed");
+      trackEvent("quote_request", { service: form.serviceType });
       setSubmitted(true);
     } catch {
       toast({ title: "Something went wrong", description: "Please call us at (623) 432-1660", variant: "destructive" });

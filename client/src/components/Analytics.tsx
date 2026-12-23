@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
+import { installClickTracking } from "@/lib/analytics";
 
 const GA_MEASUREMENT_ID = "G-GHQRKWWWR6";
 
@@ -43,6 +44,7 @@ export function Analytics() {
 
   useEffect(() => {
     initializeAnalytics();
+    return installClickTracking();
   }, []);
 
   useEffect(() => {
