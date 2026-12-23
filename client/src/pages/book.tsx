@@ -16,6 +16,7 @@ import { Calendar, Clock, Sparkles, Home, ShieldCheck, CheckCircle2, ChevronDown
 import { BookingUpsellCarousel } from "@/components/BookingUpsellCarousel";
 import { packageForService, packageByKey, displayServiceName , addOnIcon } from "@/data/servicePackages";
 import type { ServiceItem, ServicePricingTier } from "@shared/types";
+import { trackEvent } from "@/lib/analytics";
 
 // Square footage pricing tiers
 const SQFT_TIERS = [
@@ -642,6 +643,14 @@ export default function BookingPage() {
       setBookingStatus({
         success: true,
         message: `Booking confirmed! Reference #${data.bookingId}. You'll receive a confirmation email shortly.`,
+      });
+
+      trackEvent("booking_completed", {
+        service: selectedService?.title ?? "",
+        frequency: effectiveFrequency ?? "",
+        value: selectedPrice ?? undefined,
+        currency: "USD",
+        city: serviceCity,
       });
 
       setConfirmedBooking({

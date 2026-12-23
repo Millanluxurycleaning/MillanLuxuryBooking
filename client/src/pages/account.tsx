@@ -30,6 +30,7 @@ import {
   Mail,
   ArrowLeft,
 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -198,6 +199,7 @@ function SignIn({ onSignedIn }: { onSignedIn: (token: string) => void }) {
         method: "POST",
         body: { email, code, challenge },
       });
+      trackEvent("account_sign_in");
       onSignedIn(r.token);
     } catch (err) {
       setError((err as Error).message);
@@ -575,6 +577,7 @@ function RescheduleDialog({
         token,
         body: { startAt: picked.startAt, teamMemberId: picked.teamMemberId },
       });
+      trackEvent("booking_rescheduled", { service: booking.serviceName });
       onDone(r.startAt);
     } catch (err) {
       setError((err as Error).message);
@@ -775,6 +778,7 @@ function CancelDialog({ token, booking, onClose, onDone }: { token: string; book
     setError(null);
     try {
       await api(`/api/account/bookings/${encodeURIComponent(booking.id)}/cancel`, { method: "POST", token });
+      trackEvent("booking_cancelled", { service: booking.serviceName });
       onDone();
     } catch (err) {
       setError((err as Error).message);
