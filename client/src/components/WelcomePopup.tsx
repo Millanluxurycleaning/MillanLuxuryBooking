@@ -56,6 +56,8 @@ export function WelcomePopup() {
   // The 30 seconds count from their first page this visit, so moving between pages doesn't restart it.
   useEffect(() => {
     try {
+      // Existing clients managing their bookings (or anyone signed in to My Bookings) don't need the offer
+      if (window.location.pathname.startsWith("/account") || localStorage.getItem("mlc_account_token")) return;
       if (localStorage.getItem(CLAIMED_KEY)) return;
       if (localStorage.getItem("mlc_popup_seen")) return;
       const DELAY_MS = 30_000;

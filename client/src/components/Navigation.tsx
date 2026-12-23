@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, Phone } from "lucide-react";
+import { Menu, Phone, CalendarCheck } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useAssets } from "@/hooks/useAssets";
 import { useAnnouncement } from "@/contexts/AnnouncementContext";
@@ -126,6 +126,16 @@ export function Navigation() {
             {/* CTA Buttons */}
             <div className="hidden lg:flex items-center gap-3">
               <a
+                href="/account"
+                className={`inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-primary ${
+                  isScrolled ? "text-foreground" : "text-white"
+                }`}
+                data-testid="link-nav-account"
+              >
+                <CalendarCheck className="w-4 h-4" aria-hidden="true" />
+                My Bookings
+              </a>
+              <a
                 href="tel:6234321660"
                 className={`inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-primary ${
                   isScrolled ? "text-foreground" : "text-white"
@@ -169,6 +179,14 @@ export function Navigation() {
                       {link.label}
                     </a>
                   ))}
+                  <a
+                    href="/account"
+                    className="flex items-center gap-2 text-lg font-medium text-foreground hover-elevate px-4 py-2 rounded-md transition-colors"
+                    data-testid="link-mobile-account"
+                  >
+                    <CalendarCheck className="w-5 h-5 text-primary" aria-hidden="true" />
+                    My Bookings
+                  </a>
                   <Button
                     asChild
                     variant="default"

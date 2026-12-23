@@ -96,6 +96,11 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a href="/account" className="text-muted-foreground hover:text-primary transition-colors text-sm">
+                  My Bookings
+                </a>
+              </li>
+              <li>
                 <a
                   href="/contact"
                   className="text-muted-foreground hover:text-primary transition-colors text-sm"
