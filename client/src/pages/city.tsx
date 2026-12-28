@@ -35,29 +35,29 @@ export default function CityPage({ params }: { params: { city: string } }) {
       icon: Sparkles,
       title: `Deep Cleaning in ${c.city}`,
       text: c.serviceText?.deep ?? "A detailed, top-to-bottom deep clean for houses, apartments and condos. Every new client starts here.",
-      href: "/book?choose=deep-cleaning",
-      cta: "Book Deep Cleaning",
+      href: "/deep-cleaning",
+      cta: "Deep Cleaning Details",
     },
     {
       icon: Home,
       title: `Recurring House Cleaning in ${c.city}`,
       text: c.serviceText?.recurring ?? "Weekly, bi-weekly, or monthly maid service, with a recurring discount after your first deep cleaning.",
-      href: "/home-cleaning",
-      cta: "See Home Cleaning Plans",
+      href: "/recurring-cleaning",
+      cta: "Weekly, Bi-Weekly & Monthly Plans",
     },
     {
       icon: Truck,
       title: `Move-In / Move-Out Cleaning in ${c.city}`,
       text: c.serviceText?.move ?? "Inside cabinets, drawers, and appliances, for tenants, landlords, buyers, and sellers.",
-      href: "/first-time-cleaning",
-      cta: "Book Move-In / Move-Out",
+      href: "/move-in-move-out-cleaning",
+      cta: "Move-In / Move-Out Details",
     },
     {
       icon: KeyRound,
       title: `Airbnb & Vacation Rental Cleaning in ${c.city}`,
       text: c.serviceText?.airbnb ?? "Consistent, guest-ready turnovers that protect your reviews, with laundry available.",
-      href: "/services",
-      cta: "See Airbnb Services",
+      href: "/airbnb-cleaning",
+      cta: "Airbnb Cleaning Details",
     },
   ];
 
@@ -242,6 +242,11 @@ export default function CityPage({ params }: { params: { city: string } }) {
                 ) : null;
               })}
             </div>
+            <p className="pt-2 text-sm">
+              <a href="/service-areas" className="text-primary underline underline-offset-4 hover:opacity-80">All service areas</a>
+              <span className="text-white/40 mx-2">·</span>
+              <a href="/get-a-quote" className="text-primary underline underline-offset-4 hover:opacity-80">Get a free quote</a>
+            </p>
           </section>
         </div>
       </main>
