@@ -32,6 +32,9 @@ import { AboutPage, ReviewsPage, GalleryPage, FaqPage, ContactPage } from "@/pag
 import PartnerLogin from "@/pages/partner/login";
 import PartnerDashboard from "@/pages/partner/dashboard";
 import AccountPage from "@/pages/account";
+import { DeepCleaningPage, MoveCleaningPage, RecurringCleaningPage, AirbnbCleaningPage } from "@/pages/service-landing";
+import ServiceAreasPage from "@/pages/service-areas";
+import GetAQuotePage from "@/pages/get-a-quote";
 
 // Main router component
 function Router() {
@@ -57,6 +60,12 @@ function Router() {
       <Route path="/gallery" component={GalleryPage}/>
       <Route path="/faq" component={FaqPage}/>
       <Route path="/contact" component={ContactPage}/>
+      <Route path="/deep-cleaning" component={DeepCleaningPage}/>
+      <Route path="/move-in-move-out-cleaning" component={MoveCleaningPage}/>
+      <Route path="/recurring-cleaning" component={RecurringCleaningPage}/>
+      <Route path="/airbnb-cleaning" component={AirbnbCleaningPage}/>
+      <Route path="/service-areas" component={ServiceAreasPage}/>
+      <Route path="/get-a-quote" component={GetAQuotePage}/>
       <Route path="/account" component={AccountPage}/>
       <Route path="/partner/login" component={PartnerLogin}/>
       <Route path="/partner/dashboard" component={PartnerDashboard}/>
