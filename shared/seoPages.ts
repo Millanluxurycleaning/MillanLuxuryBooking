@@ -64,9 +64,9 @@ export const seoPages = {
   },
   serviceChecklist: {
     path: "/service-checklist",
-    title: "Cleaning Packages & Service Checklist — Compare What's Included",
+    title: "Cleaning Prices & Packages in Phoenix — Deep Cleaning From $210",
     description:
-      "Compare Millan Luxury Cleaning's Essential Maintenance, Luxury Deep Reset, VIP Signature, and Move-In/Move-Out Reset packages: what's included and available add-ons.",
+      "House cleaning prices in Phoenix and the Valley: Essential Maintenance from $165, Luxury Deep Reset from $210, VIP from $450, Move-In/Out from $350, Airbnb from $125, plus recurring discounts. Compare what's included.",
     changefreq: "monthly",
     priority: 0.7,
   },

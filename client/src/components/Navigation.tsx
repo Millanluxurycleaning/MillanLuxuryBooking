@@ -91,7 +91,7 @@ export function Navigation() {
               const active =
                 location === link.href ||
                 location.startsWith(`${link.href}/`) ||
-                (isServices && servicePages.some((sp) => sp.path === location));
+                (isServices && (location === "/service-areas" || servicePages.some((sp) => sp.path === location)));
               const anchor = (
                 <a
                   key={link.href}
@@ -146,8 +146,16 @@ export function Navigation() {
                         </a>
                       ))}
                       <a
+                        href="/service-areas"
+                        className={`mt-1 block rounded-xl border-t border-border px-4 py-3 transition-colors hover:bg-primary/10 ${location === "/service-areas" ? "bg-primary/10" : ""}`}
+                        data-testid="link-nav-service-areas-dropdown"
+                      >
+                        <span className="block text-[12px] font-semibold uppercase tracking-[0.14em] text-foreground">Service Areas</span>
+                        <span className="block text-xs text-muted-foreground mt-0.5 normal-case tracking-normal">19 cities across Phoenix &amp; the Valley</span>
+                      </a>
+                      <a
                         href="/services"
-                        className="mt-1 block rounded-xl border-t border-border px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7a5f12] hover:bg-primary/10"
+                        className="block rounded-xl px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7a5f12] hover:bg-primary/10"
                       >
                         All services →
                       </a>
@@ -158,11 +166,23 @@ export function Navigation() {
             })}
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Phones and tablets: My Bookings shortcut (calendar icon) */}
+            <a
+              href="/account"
+              className={`lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-primary transition-colors ${
+                location.startsWith("/account") ? "bg-primary text-primary-foreground" : isScrolled ? "text-foreground" : "text-white"
+              }`}
+              aria-label="My Bookings"
+              title="My Bookings"
+              data-testid="link-nav-account-mobile"
+            >
+              <CalendarCheck className="w-4 h-4" aria-hidden="true" />
+            </a>
             {/* Tap-to-call button for phones and tablets (desktop shows the number below) */}
             <a
               href="tel:6234321660"
-              className={`lg:hidden inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold transition-all ${showNavBook ? "border border-primary text-foreground" : "bg-primary text-primary-foreground shadow-md"}`}
+              className={`lg:hidden inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold transition-all ${showNavBook ? `border border-primary ${isScrolled ? "text-foreground" : "text-white"}` : "bg-primary text-primary-foreground shadow-md"}`}
               aria-label="Call Millan Luxury Cleaning at (623) 432-1660"
               data-testid="link-nav-call-mobile"
             >
@@ -194,8 +214,7 @@ export function Navigation() {
                 title="My Bookings"
               >
                 <CalendarCheck className="w-4 h-4" aria-hidden="true" />
-                <span className="sr-only 2xl:hidden">My Bookings</span>
-                <span className="hidden 2xl:inline">My Bookings</span>
+                <span>My Bookings</span>
               </a>
               <span aria-hidden="true" className={`h-6 w-px ${isScrolled ? "bg-primary/40" : "bg-white/30"}`} />
               <a
@@ -259,7 +278,7 @@ export function Navigation() {
 
                   {/* Links */}
                   <nav className="mt-7 flex flex-col" aria-label="Menu">
-                    {[...navLinks, { href: "/get-a-quote", label: "Get a Quote" }, { href: "/account", label: "My Bookings" }].map((link) => {
+                    {[{ href: "/account", label: "My Bookings" }, ...navLinks, { href: "/get-a-quote", label: "Get a Quote" }].map((link) => {
                       const active = location === link.href || location.startsWith(`${link.href}/`);
                       return (
                         <div key={link.href}>

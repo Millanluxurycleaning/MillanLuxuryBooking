@@ -8,6 +8,14 @@ import { Check, Plus, Minus, Crown, Sparkles } from "lucide-react";
 import { seoPages } from "@shared/seoPages";
 import type { ServiceItem } from "@shared/types";
 import { servicePackages, signatureFinish, packageForService, type PackageKey } from "@/data/servicePackages";
+import {
+  servicePrices,
+  formatPrice,
+  RECURRING_DISCOUNTS,
+  PRICE_NOTE,
+  MONTHLY_PLANS,
+  type PriceKey,
+} from "@shared/prices";
 
 const fallbackBg = "https://gwzcdrue1bdrchlh.public.blob.vercel-storage.com/static/dark-botanical-bg.png";
 
@@ -98,6 +106,46 @@ export default function ServiceChecklistPage() {
   const glass =
     "rounded-2xl bg-black/25 backdrop-blur-2xl border border-white/20 ring-1 ring-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.35)]";
 
+  // Same "from" prices as the booking page (live from Square, with a built-in fallback)
+  const prices = servicePrices(Array.isArray(services) ? services : []);
+  const p = (k: PriceKey) => formatPrice(prices[k].price);
+  const bookHref = (k: PriceKey) => (prices[k].serviceId ? `/book?serviceId=${prices[k].serviceId}` : "/book");
+  const packagePrice: Record<PackageKey, string> = {
+    essential: `From ${p("essential")}`,
+    deep: `From ${p("deepApartment")} apartments · ${p("deepHouse")} houses`,
+    vip: `From ${p("vip")}`,
+    move: `From ${p("move")}`,
+  };
+  const priceGroups: { title: string; items: { name: string; price: string; note?: string; href: string; external?: boolean }[] }[] = [
+    {
+      title: "Home Cleaning",
+      items: [
+        { name: "Essential Maintenance", price: `From ${p("essential")}`, note: "Returning weekly & bi-weekly clients", href: "#essential" },
+        { name: "Luxury Deep Reset", price: `From ${p("deepApartment")}`, note: `Apartments · from ${p("deepHouse")} for houses · new clients start here`, href: "/book?choose=deep-cleaning" },
+        { name: "Millan VIP Signature", price: `From ${p("vip")}`, href: bookHref("vip") },
+        { name: "Move-In / Move-Out Reset", price: `From ${p("move")}`, note: "Empty homes", href: bookHref("move") },
+      ],
+    },
+    {
+      title: "Airbnb & Vacation Rentals",
+      items: [
+        { name: "Weekly & Bi-Weekly", price: `From ${p("airbnbTurnover")}`, href: bookHref("airbnbTurnover") },
+        { name: "Reset, Monthly & One-Time", price: `From ${p("airbnbReset")}`, href: bookHref("airbnbReset") },
+        { name: "Final / Move-Out", price: `From ${p("airbnbFinal")}`, href: bookHref("airbnbFinal") },
+      ],
+    },
+    {
+      title: "Monthly Plans",
+      items: MONTHLY_PLANS.map((m) => ({
+        name: m.name,
+        price: `From ${formatPrice(m.price)}/month`,
+        note: m.detail,
+        href: m.href,
+        external: true,
+      })),
+    },
+  ];
+
   const ctaHref = (key: PackageKey) => {
     if (key === "essential") return "/home-cleaning";
     if (key === "deep") return "/book?choose=deep-cleaning";
@@ -143,6 +191,69 @@ export default function ServiceChecklistPage() {
             </a>
           </header>
 
+          {/* Prices */}
+          <section id="prices" className="scroll-mt-28 space-y-5" aria-labelledby="prices-heading">
+            <div className="text-center">
+              <p className="text-xs uppercase tracking-[0.3em] text-primary font-semibold mb-2">Pricing</p>
+              <h2 id="prices-heading" className="font-serif text-2xl md:text-4xl font-semibold">Prices</h2>
+            </div>
+            <div className="grid gap-4 lg:grid-cols-3">
+              {priceGroups.map((g) => (
+                <div key={g.title} className={`${glass} p-5 md:p-6 flex flex-col`}>
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-primary mb-3">{g.title}</h3>
+                  <ul className="divide-y divide-white/10 flex-1">
+                    {g.items.map((it) => (
+                      <li key={it.name} className="py-3 flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="font-semibold">{it.name}</p>
+                          {it.note && <p className="text-xs text-white/60 mt-0.5">{it.note}</p>}
+                        </div>
+                        <div className="text-right shrink-0">
+                          <p className="font-serif text-lg font-semibold text-primary whitespace-nowrap">{it.price}</p>
+                          <a
+                            href={it.href}
+                            {...(it.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                            className="text-xs font-semibold text-white/80 underline underline-offset-4 hover:text-primary"
+                          >
+                            {it.external ? "Sign up" : "Book Now"}
+                          </a>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
+              <div className={`${glass} p-5 md:p-6`}>
+                <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-primary mb-3">Recurring discounts</h3>
+                <p className="text-sm text-white/75 mb-3">From your 2nd visit, after your first Luxury Deep Reset:</p>
+                <div className="grid grid-cols-3 gap-2 text-center">
+                  {[
+                    ["Weekly", RECURRING_DISCOUNTS.weekly],
+                    ["Bi-Weekly", RECURRING_DISCOUNTS.biweekly],
+                    ["Monthly", RECURRING_DISCOUNTS.monthly],
+                  ].map(([label, pct]) => (
+                    <div key={label} className="rounded-xl border border-primary/40 bg-primary/10 py-3">
+                      <p className="font-serif text-2xl font-semibold text-primary">{pct}%</p>
+                      <p className="text-xs uppercase tracking-wide text-white/80">{label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className={`${glass} p-5 md:p-6 flex flex-col justify-between gap-3`}>
+                <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-primary mb-2">Laundry</h3>
+                  <p className="font-serif text-2xl font-semibold text-primary">From {p("laundry")}</p>
+                </div>
+                <a href={bookHref("laundry")} className="text-sm font-semibold underline underline-offset-4 hover:text-primary">
+                  Book Now
+                </a>
+              </div>
+            </div>
+            <p className="text-center text-sm text-white/70">{PRICE_NOTE}</p>
+          </section>
+
           {servicePackages.map((pkg) => (
             <section
               key={pkg.key}
@@ -161,6 +272,7 @@ export default function ServiceChecklistPage() {
                     {pkg.name}
                   </h2>
                   <p className="text-white/80 text-base md:text-lg">{pkg.description}</p>
+                  <p className="font-serif text-xl md:text-2xl font-semibold text-primary pt-1">{packagePrice[pkg.key]}</p>
                 </div>
                 {pkg.featured && (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground shadow-lg">
@@ -196,7 +308,7 @@ export default function ServiceChecklistPage() {
 
               <div className="flex flex-col sm:flex-row gap-3 pt-1">
                 <Button asChild size="lg" className="tracking-wide">
-                  <a href={ctaHref(pkg.key)}>{pkg.cta}</a>
+                  <a href={ctaHref(pkg.key)}>Book Now</a>
                 </Button>
                 {pkg.key === "deep" && (
                   <Button asChild size="lg" variant="outline" className="border-primary/60 text-primary bg-transparent hover:bg-primary/10 hover:text-primary">
