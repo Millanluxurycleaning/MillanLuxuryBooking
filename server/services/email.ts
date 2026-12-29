@@ -720,7 +720,9 @@ export async function sendQuoteRequestEmail(params: {
   serviceType: string;
   bedrooms?: string;
   bathrooms?: string;
+  homeSize?: string;
   notes?: string;
+  source?: string;
 }): Promise<boolean> {
   const resend = getResend();
   const notifyTo = getNotificationEmail();
@@ -737,6 +739,8 @@ export async function sendQuoteRequestEmail(params: {
     "recurring-weekly": "Recurring — Weekly",
     "recurring-biweekly": "Recurring — Bi-Weekly",
     "recurring-monthly": "Recurring — Monthly",
+    airbnb: "Airbnb / Vacation Rental",
+    vip: "VIP Signature Cleaning",
     other: "Other / Not Sure",
   };
   const serviceLabel = serviceLabels[params.serviceType] ?? esc(params.serviceType);
@@ -744,7 +748,7 @@ export async function sendQuoteRequestEmail(params: {
 
   const adminBody = `
     <h2 style="margin:0 0 4px;font-size:22px;color:#ffffff;">New Quote Request</h2>
-    <p style="margin:0 0 32px;font-size:14px;color:#888;">A potential client requested a free quote from the website.</p>
+    <p style="margin:0 0 32px;font-size:14px;color:#888;">A potential client requested a free quote from the website${params.source ? ` (${esc(params.source)})` : ""}.</p>
 
     <div style="margin-bottom:32px;">
       ${sectionHeader("Contact Details")}
@@ -760,6 +764,7 @@ export async function sendQuoteRequestEmail(params: {
       ${sectionHeader("Service Details")}
       <table width="100%" cellpadding="0" cellspacing="0">
         ${detailRow("Service Type", serviceLabel)}
+        ${params.homeSize ? detailRow("Home Size", esc(params.homeSize)) : ""}
         ${params.bedrooms ? detailRow("Bedrooms", esc(params.bedrooms)) : ""}
         ${params.bathrooms ? detailRow("Bathrooms", esc(params.bathrooms)) : ""}
       </table>
@@ -785,6 +790,7 @@ export async function sendQuoteRequestEmail(params: {
       <table width="100%" cellpadding="0" cellspacing="0">
         ${detailRow("Service", serviceLabel)}
         ${location ? detailRow("Location", esc(location)) : ""}
+        ${params.homeSize ? detailRow("Home Size", esc(params.homeSize)) : ""}
         ${params.bedrooms ? detailRow("Bedrooms", esc(params.bedrooms)) : ""}
         ${params.bathrooms ? detailRow("Bathrooms", esc(params.bathrooms)) : ""}
       </table>
