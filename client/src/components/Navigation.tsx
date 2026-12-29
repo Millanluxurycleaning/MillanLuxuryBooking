@@ -182,7 +182,7 @@ export function Navigation() {
             {/* Tap-to-call button for phones and tablets (desktop shows the number below) */}
             <a
               href="tel:6234321660"
-              className={`lg:hidden inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold transition-all ${showNavBook ? "border border-primary text-foreground" : "bg-primary text-primary-foreground shadow-md"}`}
+              className={`lg:hidden inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold transition-all ${showNavBook ? `border border-primary ${isScrolled ? "text-foreground" : "text-white"}` : "bg-primary text-primary-foreground shadow-md"}`}
               aria-label="Call Millan Luxury Cleaning at (623) 432-1660"
               data-testid="link-nav-call-mobile"
             >

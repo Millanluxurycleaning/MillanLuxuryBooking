@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "wouter";
 import { Phone, MessageCircle, Mail, X } from "lucide-react";
 
 export function FloatingContact() {
@@ -11,6 +12,10 @@ export function FloatingContact() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  const [location] = useLocation();
+  // The Pricing page has Book Now links all the way down and a call button in the top bar,
+  // so the floating button would only get in the way there
+  if (location === "/service-checklist") return null;
   if (!visible && !open) return null;
 
   return (
