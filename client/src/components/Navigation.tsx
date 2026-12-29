@@ -53,8 +53,8 @@ export function Navigation() {
     { href: "/service-checklist", label: "Pricing & Packages", short: "Pricing" },
     { href: "/service-areas", label: "Service Areas", short: "Areas" },
     { href: "/reviews", label: "Reviews" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
+    { href: "/about", label: "About", wideOnly: true },
+    { href: "/contact", label: "Contact", wideOnly: true },
   ];
 
   return (
@@ -120,7 +120,14 @@ export function Navigation() {
                   />
                 </a>
               );
-              if (!isServices) return <span key={link.href}>{anchor}</span>;
+              // About and Contact stay in the footer and phone menu; on laptop-size screens they're
+              // left out of the top bar so the phone number has room
+              if (!isServices)
+                return (
+                  <span key={link.href} className={"wideOnly" in link && link.wideOnly ? "hidden min-[1600px]:inline" : undefined}>
+                    {anchor}
+                  </span>
+                );
               // Services dropdown: opens on hover or keyboard focus
               return (
                 <div key={link.href} className="relative group/menu">
@@ -202,7 +209,7 @@ export function Navigation() {
                 <span className={`inline-flex h-9 w-9 items-center justify-center rounded-full border ${isScrolled ? "border-primary/60" : "border-white/40"}`}>
                   <Phone className="w-4 h-4" aria-hidden="true" />
                 </span>
-                <span className="hidden min-[1700px]:inline">(623) 432-1660</span>
+                <span>(623) 432-1660</span>
               </a>
               <a
                 href="/get-a-quote"
