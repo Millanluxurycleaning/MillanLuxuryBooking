@@ -47,6 +47,30 @@
       "destination": "/reviews/index.html"
     },
     {
+      "source": "/deep-cleaning",
+      "destination": "/deep-cleaning/index.html"
+    },
+    {
+      "source": "/move-in-move-out-cleaning",
+      "destination": "/move-in-move-out-cleaning/index.html"
+    },
+    {
+      "source": "/recurring-cleaning",
+      "destination": "/recurring-cleaning/index.html"
+    },
+    {
+      "source": "/airbnb-cleaning",
+      "destination": "/airbnb-cleaning/index.html"
+    },
+    {
+      "source": "/get-a-quote",
+      "destination": "/get-a-quote/index.html"
+    },
+    {
+      "source": "/service-areas",
+      "destination": "/service-areas/index.html"
+    },
+    {
       "source": "/about",
       "destination": "/about/index.html"
     },
