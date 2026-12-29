@@ -15,6 +15,7 @@ import fs from "fs";
 import path from "path";
 import { BASE_URL, SITE_NAME, indexablePages, type SeoPage } from "../shared/seoPages";
 import { cityPages, cityPagePath } from "../shared/cityPages";
+import { servicePages } from "../shared/servicePages";
 
 const outDir = path.resolve(process.cwd(), "dist/public");
 const shellPath = path.join(outDir, "index.html");
@@ -37,13 +38,14 @@ const PHONE = `<a href="tel:+16234321660">(623) 432-1660</a>`;
 
 const servicesList = `<h2>Our House Cleaning Services</h2>
 <ul>
-<li><a href="/service-checklist">Luxury Deep Reset (deep cleaning)</a>: a detailed top-to-bottom clean for houses, apartments and condos. Every new client starts here.</li>
-<li><a href="/home-cleaning">Essential Maintenance (recurring maid service)</a>: weekly and bi-weekly house cleaning for homes already in good shape.</li>
+<li><a href="/deep-cleaning">Deep cleaning (Luxury Deep Reset)</a>: a detailed top-to-bottom clean for houses, apartments and condos. Every new client starts here.</li>
+<li><a href="/recurring-cleaning">Weekly, bi-weekly and monthly cleaning</a>: recurring maid service with a recurring discount after your first deep cleaning.</li>
+<li><a href="/move-in-move-out-cleaning">Move-in / move-out cleaning</a>: inside cabinets, closets and appliances for tenants, landlords, buyers and sellers.</li>
+<li><a href="/airbnb-cleaning">Airbnb and vacation rental cleaning</a>: guest-ready turnovers with laundry available.</li>
 <li><a href="/service-checklist">Millan VIP Signature Cleaning</a>: our white-glove service, with inside the fridge, up to 6 cabinets, interior windows and a free add-on every month.</li>
-<li><a href="/first-time-cleaning">Luxury Move-In / Move-Out Reset</a>: inside cabinets, closets and appliances for tenants, landlords, buyers and sellers.</li>
-<li><a href="/services">Airbnb and vacation rental cleaning</a>: guest-ready turnovers with laundry available.</li>
 <li>Add-ons: inside oven, inside refrigerator, inside cabinets, interior windows, blinds and baseboards, pet hair removal.</li>
-</ul>`;
+</ul>
+<p><a href="/get-a-quote">Get a free quote</a> · <a href="/service-areas">See all service areas</a></p>`;
 
 const cityLinks = `<h2>Areas We Serve</h2>
 <p>House cleaning and maid service across the Phoenix Valley:</p>
@@ -67,16 +69,48 @@ function bodyFor(page: SeoPage): string {
 ${city.afterIntro ? `<h2>${esc(city.afterIntro.heading)}</h2><p>${esc(city.afterIntro.body)}</p>` : ""}
 <h2>Cleaning Services in ${esc(city.city)}</h2>
 <ul>
-<li>Deep cleaning in ${esc(city.city)}</li>
-<li>Recurring house cleaning and maid service in ${esc(city.city)} (weekly, bi-weekly, monthly)</li>
+<li><a href="/deep-cleaning">Deep cleaning in ${esc(city.city)}</a></li>
+<li><a href="/recurring-cleaning">Recurring house cleaning and maid service in ${esc(city.city)} (weekly, bi-weekly, monthly)</a></li>
 <li>Apartment and condo cleaning in ${esc(city.city)}</li>
-<li>Move-in / move-out cleaning in ${esc(city.city)}</li>
-<li>Airbnb and vacation rental cleaning in ${esc(city.city)}</li>
+<li><a href="/move-in-move-out-cleaning">Move-in / move-out cleaning in ${esc(city.city)}</a></li>
+<li><a href="/airbnb-cleaning">Airbnb and vacation rental cleaning in ${esc(city.city)}</a></li>
 </ul>
 ${city.feature ? `<h2>${esc(city.feature.heading)}</h2><p>${esc(city.feature.body)}</p>` : ""}
 <h2>${esc(city.city)} Neighborhoods We Serve</h2>
 <p>${city.neighborhoods.map(esc).join(", ")}</p>
 ${cityLinks}`);
+  }
+  const service = servicePages.find((sp) => sp.path === page.path);
+  if (service) {
+    return wrap(`<h1>${esc(service.h1)}</h1>
+<p>${esc(service.tagline)}</p>
+<p>${esc(service.pricing)}</p>
+<ul>${service.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+${service.intro.map((t) => `<p>${esc(t)}</p>`).join("\n")}
+${service.options ? `<ul>${service.options.map((o) => `<li><strong>${esc(o.name)}</strong>: ${esc(o.text)}</li>`).join("")}</ul>` : ""}
+${service.sections.map((sec) => `<h2>${esc(sec.heading)}</h2>${sec.body.map((b) => `<p>${esc(b)}</p>`).join("")}`).join("\n")}
+<p><a href="${service.bookHref}">${esc(service.bookLabel)}</a> · <a href="/get-a-quote">Get a free quote</a></p>
+<h2>${esc(service.navLabel)} FAQ</h2>
+${service.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("\n")}
+<h2>${esc(service.cityLinkLabel)} across the Valley</h2>
+<ul>${cityPages.map((c) => `<li><a href="${cityPagePath(c.slug)}">${esc(service.cityLinkLabel)} in ${esc(c.city)}, AZ</a></li>`).join("")}</ul>
+<h2>Other cleaning services</h2>
+<ul>${servicePages.filter((o) => o.key !== service.key).map((o) => `<li><a href="${o.path}">${esc(o.h1)}</a></li>`).join("")}</ul>`);
+  }
+  if (page.path === "/service-areas") {
+    return wrap(`<h1>House Cleaning Service Areas</h1>
+<p>Luxury house cleaning in 19 cities across Phoenix and the Valley. Choose your city to see local services and neighborhoods.</p>
+<p>${TRUST}</p>
+<h2>Cities we serve</h2>
+<ul>${cityPages.map((c) => `<li><a href="${cityPagePath(c.slug)}">House cleaning in ${esc(c.city)}, AZ</a>: ${c.neighborhoods.slice(0, 4).map(esc).join(", ")}</li>`).join("")}</ul>
+<h2>Services in every city</h2>
+<ul>${servicePages.map((o) => `<li><a href="${o.path}">${esc(o.h1)}</a>: ${esc(o.tagline)}</li>`).join("")}</ul>`);
+  }
+  if (page.path === "/get-a-quote") {
+    return wrap(`<h1>Get a Free Cleaning Quote</h1>
+<p>Tell us a little about your home and we'll send you a personalized quote. Or call or text ${PHONE}.</p>
+<p>${TRUST}</p>
+${servicesList}`);
   }
   if (page.path === "/") {
     return wrap(`<h1>Luxury House Cleaning &amp; Maid Service in Phoenix, Scottsdale, Paradise Valley &amp; the Valley</h1>
