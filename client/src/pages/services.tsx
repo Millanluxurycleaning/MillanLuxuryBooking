@@ -81,6 +81,9 @@ export default function ServicesPage() {
               <Button asChild className="px-8 font-semibold">
                 <a href="/book">Book an Airbnb Turnover</a>
               </Button>
+              <a href="/airbnb-cleaning" className="block mt-3 text-sm font-semibold text-[#7a5f12] hover:underline underline-offset-4">
+                More about Airbnb cleaning →
+              </a>
             </div>
           </div>
         </section>

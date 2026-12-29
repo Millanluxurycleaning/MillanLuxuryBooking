@@ -4,6 +4,7 @@
 // social previews see the correct title/description/canonical without JS.
 
 import { cityPages, cityPagePath, cityPageTitle, cityPageDescription } from "./cityPages.js";
+import { servicePages } from "./servicePages.js";
 
 export const SITE_NAME = "Millan Luxury Cleaning";
 export const BASE_URL = "https://millanluxurycleaning.com";
@@ -125,7 +126,32 @@ export const seoPages = {
     changefreq: "monthly",
     priority: 0.7,
   },
+  serviceAreas: {
+    path: "/service-areas",
+    title: "Service Areas — House Cleaning Across the Phoenix Valley",
+    description:
+      "Millan Luxury Cleaning serves 19 Valley cities: Phoenix, Scottsdale, Chandler, Mesa, Gilbert, Tempe, Glendale, Peoria, Goodyear, Queen Creek, Surprise, Paradise Valley and more. Call (623) 432-1660.",
+    changefreq: "monthly",
+    priority: 0.8,
+  },
+  getAQuote: {
+    path: "/get-a-quote",
+    title: "Get a Free House Cleaning Quote — Phoenix & the Valley",
+    description:
+      "Request a free house cleaning quote from Millan Luxury Cleaning. Deep cleaning, move-in / move-out, recurring and Airbnb cleaning across the Phoenix Valley. Or call (623) 432-1660.",
+    changefreq: "monthly",
+    priority: 0.8,
+  },
 } satisfies Record<string, SeoPage>;
+
+// One page per service (/deep-cleaning, /move-in-move-out-cleaning, /recurring-cleaning, /airbnb-cleaning)
+export const serviceLandingPages: SeoPage[] = servicePages.map((s) => ({
+  path: s.path,
+  title: s.seoTitle,
+  description: s.seoDescription,
+  changefreq: "monthly",
+  priority: 0.9,
+}));
 
 // One page per city (/cleaning/<city>) for local search
 export const cityLandingPages: SeoPage[] = cityPages.map((c) => ({
@@ -136,4 +162,4 @@ export const cityLandingPages: SeoPage[] = cityPages.map((c) => ({
   priority: 0.8,
 }));
 
-export const indexablePages: SeoPage[] = [...Object.values(seoPages), ...cityLandingPages];
+export const indexablePages: SeoPage[] = [...Object.values(seoPages), ...serviceLandingPages, ...cityLandingPages];

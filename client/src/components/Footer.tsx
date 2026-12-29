@@ -1,4 +1,8 @@
 import { SiFacebook, SiGoogle, SiInstagram, SiYelp } from "react-icons/si";
+import { servicePages } from "@shared/servicePages";
+import { cityPages, cityPagePath } from "@shared/cityPages";
+
+const linkClass = "text-muted-foreground hover:text-primary transition-colors text-sm";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -8,7 +12,7 @@ export function Footer() {
   return (
     <footer className="bg-card border-t border-border py-12">
       <div className="container mx-auto px-6 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-8">
           {/* About Column */}
           <div>
             <h3 className="font-serif text-xl font-semibold mb-4">Millan Luxury Cleaning</h3>
@@ -16,6 +20,30 @@ export function Footer() {
               High-end home cleaning services in Phoenix, AZ. We deliver precision, care, 
               and a dedication to creating peaceful, luxurious spaces.
             </p>
+          </div>
+
+          {/* Services Column */}
+          <div>
+            <h3 className="font-serif text-xl font-semibold mb-4">Services</h3>
+            <ul className="space-y-2">
+              {servicePages.map((sp) => (
+                <li key={sp.path}>
+                  <a href={sp.path} className={linkClass} data-testid={`link-footer-service-${sp.key}`}>
+                    {sp.h1}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href="/get-a-quote" className={linkClass} data-testid="link-footer-quote">
+                  Get a Free Quote
+                </a>
+              </li>
+              <li>
+                <a href="/service-areas" className={linkClass} data-testid="link-footer-areas">
+                  Service Areas
+                </a>
+              </li>
+            </ul>
           </div>
 
           {/* Quick Links Column */}
@@ -181,6 +209,22 @@ export function Footer() {
         </div>
 
         {/* Copyright */}
+        {/* Service areas */}
+        <div className="border-t border-border pt-6 pb-6">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#7a5f12] font-semibold mb-3">
+            <a href="/service-areas" className="hover:underline underline-offset-4">Service areas</a>
+          </p>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
+            {cityPages.map((c) => (
+              <li key={c.slug}>
+                <a href={cityPagePath(c.slug)} className="text-muted-foreground hover:text-primary transition-colors text-xs">
+                  {c.city}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <div className="border-t border-border pt-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-muted-foreground text-sm">

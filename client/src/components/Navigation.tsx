@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, Phone, CalendarCheck } from "lucide-react";
+import { Menu, Phone, CalendarCheck, ChevronDown } from "lucide-react";
+import { servicePages } from "@shared/servicePages";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useAssets } from "@/hooks/useAssets";
 import { useAnnouncement } from "@/contexts/AnnouncementContext";
@@ -50,9 +51,10 @@ export function Navigation() {
   const navLinks = [
     { href: "/services", label: "Services" },
     { href: "/service-checklist", label: "Pricing & Packages", short: "Pricing" },
+    { href: "/service-areas", label: "Service Areas", short: "Areas" },
     { href: "/reviews", label: "Reviews" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
+    { href: "/about", label: "About", wideOnly: true },
+    { href: "/contact", label: "Contact", wideOnly: true },
   ];
 
   return (
@@ -67,7 +69,7 @@ export function Navigation() {
       }`}
     >
       <div className="container mx-auto px-6 md:px-8">
-        <div className="flex items-center justify-between gap-6 xl:gap-12 h-16 md:h-20">
+        <div className="flex items-center justify-between gap-4 xl:gap-8 h-16 md:h-20">
           {/* Logo */}
           <a
             href="/"
@@ -83,27 +85,32 @@ export function Navigation() {
           </a>
           
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex flex-1 items-center justify-center gap-7 xl:gap-10">
+          <div className="hidden lg:flex flex-1 items-center justify-center gap-4 xl:gap-6 2xl:gap-7">
             {navLinks.map((link) => {
-              const active = location === link.href || location.startsWith(`${link.href}/`);
-              return (
+              const isServices = link.href === "/services";
+              const active =
+                location === link.href ||
+                location.startsWith(`${link.href}/`) ||
+                (isServices && servicePages.some((sp) => sp.path === location));
+              const anchor = (
                 <a
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`group relative py-2 text-[12px] xl:text-[12.5px] font-medium uppercase tracking-[0.18em] whitespace-nowrap transition-colors ${
+                  className={`group relative py-2 text-[11.5px] xl:text-[12px] 2xl:text-[12.5px] font-medium uppercase tracking-[0.12em] xl:tracking-[0.16em] 2xl:tracking-[0.18em] whitespace-nowrap transition-colors ${
                     isScrolled ? "text-foreground hover:text-[#7a5f12]" : "text-white hover:text-primary"
                   } ${active ? (isScrolled ? "text-[#7a5f12]" : "text-primary") : ""}`}
                   data-testid={`link-nav-${link.label.toLowerCase()}`}
                 >
                   {"short" in link && link.short ? (
                     <>
-                      <span className="xl:hidden">{link.short}</span>
-                      <span className="hidden xl:inline">{link.label}</span>
+                      <span className="2xl:hidden">{link.short}</span>
+                      <span className="hidden 2xl:inline">{link.label}</span>
                     </>
                   ) : (
                     link.label
                   )}
+                  {isServices && <ChevronDown className="inline-block w-3 h-3 ml-1 -mt-0.5 opacity-70" aria-hidden="true" />}
                   {/* thin gold underline that grows on hover */}
                   <span
                     aria-hidden="true"
@@ -112,6 +119,41 @@ export function Navigation() {
                     }`}
                   />
                 </a>
+              );
+              // About and Contact stay in the footer and phone menu; on laptop-size screens they're
+              // left out of the top bar so the phone number has room
+              if (!isServices)
+                return (
+                  <span key={link.href} className={"wideOnly" in link && link.wideOnly ? "hidden min-[1600px]:inline" : undefined}>
+                    {anchor}
+                  </span>
+                );
+              // Services dropdown: opens on hover or keyboard focus
+              return (
+                <div key={link.href} className="relative group/menu">
+                  {anchor}
+                  <div className="invisible opacity-0 translate-y-1 group-hover/menu:visible group-hover/menu:opacity-100 group-hover/menu:translate-y-0 group-focus-within/menu:visible group-focus-within/menu:opacity-100 group-focus-within/menu:translate-y-0 transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full pt-4 z-50">
+                    <div className="w-72 rounded-2xl border border-primary/30 border-t-2 border-t-primary bg-card shadow-[0_18px_40px_-12px_rgba(16,47,39,0.35)] p-2">
+                      {servicePages.map((sp) => (
+                        <a
+                          key={sp.path}
+                          href={sp.path}
+                          className={`block rounded-xl px-4 py-3 transition-colors hover:bg-primary/10 ${location === sp.path ? "bg-primary/10" : ""}`}
+                          data-testid={`link-nav-service-${sp.key}`}
+                        >
+                          <span className="block text-[12px] font-semibold uppercase tracking-[0.14em] text-foreground">{sp.navLabel}</span>
+                          <span className="block text-xs text-muted-foreground mt-0.5 normal-case tracking-normal">{sp.tagline}</span>
+                        </a>
+                      ))}
+                      <a
+                        href="/services"
+                        className="mt-1 block rounded-xl border-t border-border px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7a5f12] hover:bg-primary/10"
+                      >
+                        All services →
+                      </a>
+                    </div>
+                  </div>
+                </div>
               );
             })}
           </div>
@@ -142,16 +184,18 @@ export function Navigation() {
             </a>
 
             {/* Desktop: My Bookings · phone | Book Now */}
-            <div className="hidden lg:flex items-center gap-5">
+            <div className="hidden lg:flex items-center gap-3 xl:gap-5">
               <a
                 href="/account"
                 className={`inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.16em] whitespace-nowrap transition-colors ${
                   isScrolled ? "text-foreground hover:text-[#7a5f12]" : "text-white hover:text-primary"
                 } ${location.startsWith("/account") ? (isScrolled ? "text-[#7a5f12]" : "text-primary") : ""}`}
                 data-testid="link-nav-account"
+                title="My Bookings"
               >
                 <CalendarCheck className="w-4 h-4" aria-hidden="true" />
-                My Bookings
+                <span className="sr-only 2xl:hidden">My Bookings</span>
+                <span className="hidden 2xl:inline">My Bookings</span>
               </a>
               <span aria-hidden="true" className={`h-6 w-px ${isScrolled ? "bg-primary/40" : "bg-white/30"}`} />
               <a
@@ -165,11 +209,20 @@ export function Navigation() {
                 <span className={`inline-flex h-9 w-9 items-center justify-center rounded-full border ${isScrolled ? "border-primary/60" : "border-white/40"}`}>
                   <Phone className="w-4 h-4" aria-hidden="true" />
                 </span>
-                <span className="hidden xl:inline">(623) 432-1660</span>
+                <span>(623) 432-1660</span>
+              </a>
+              <a
+                href="/get-a-quote"
+                className={`inline-flex items-center rounded-full border px-4 xl:px-5 py-2.5 text-[11.5px] xl:text-[12px] font-semibold uppercase tracking-[0.12em] xl:tracking-[0.16em] whitespace-nowrap transition-colors ${
+                  isScrolled ? "border-primary text-foreground hover:bg-primary/10" : "border-white/60 text-white hover:border-primary"
+                }`}
+                data-testid="link-nav-quote"
+              >
+                Get a Quote
               </a>
               <a
                 href="/book"
-                className="inline-flex items-center rounded-full bg-primary px-6 py-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-primary-foreground shadow-[0_6px_18px_-6px_rgba(214,171,41,0.7)] transition-all hover:brightness-105 hover:shadow-[0_8px_22px_-6px_rgba(214,171,41,0.85)] whitespace-nowrap"
+                className="inline-flex items-center rounded-full bg-primary px-5 xl:px-6 py-2.5 text-[11.5px] xl:text-[12px] font-semibold uppercase tracking-[0.12em] xl:tracking-[0.18em] text-primary-foreground shadow-[0_6px_18px_-6px_rgba(214,171,41,0.7)] transition-all hover:brightness-105 hover:shadow-[0_8px_22px_-6px_rgba(214,171,41,0.85)] whitespace-nowrap"
                 data-testid="button-book-nav"
               >
                 Book Now
@@ -206,11 +259,11 @@ export function Navigation() {
 
                   {/* Links */}
                   <nav className="mt-7 flex flex-col" aria-label="Menu">
-                    {[...navLinks, { href: "/account", label: "My Bookings" }].map((link) => {
+                    {[...navLinks, { href: "/get-a-quote", label: "Get a Quote" }, { href: "/account", label: "My Bookings" }].map((link) => {
                       const active = location === link.href || location.startsWith(`${link.href}/`);
                       return (
+                        <div key={link.href}>
                         <a
-                          key={link.href}
                           href={link.href}
                           aria-current={active ? "page" : undefined}
                           className={`group flex items-center justify-between border-b border-primary/20 py-4 text-[13px] font-medium uppercase tracking-[0.2em] transition-colors ${
@@ -229,6 +282,24 @@ export function Navigation() {
                             ›
                           </span>
                         </a>
+                        {link.href === "/services" && (
+                          <ul className="border-b border-primary/20 py-2 pl-4">
+                            {servicePages.map((sp) => (
+                              <li key={sp.path}>
+                                <a
+                                  href={sp.path}
+                                  className={`block py-2 text-[13px] tracking-[0.06em] transition-colors ${
+                                    location === sp.path ? "text-primary" : "text-[#F2EBDD]/80 hover:text-primary"
+                                  }`}
+                                  data-testid={`link-mobile-service-${sp.key}`}
+                                >
+                                  {sp.navLabel}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        </div>
                       );
                     })}
                   </nav>
