@@ -477,7 +477,9 @@ export type UpdateCartItem = z.infer<typeof updateCartItemSchema>;
 export const createBookingSchema = z.object({
   customerEmail: z.string().email(),
   customerName: z.string().min(1),
-  customerPhone: z.string().optional(),
+  customerPhone: z
+    .string()
+    .refine((v) => { const d = v.replace(/\D/g, ""); return d.length === 10 || (d.length === 11 && d.startsWith("1")); }, "A 10-digit phone number is required"),
   serviceAddress: z.string().min(3, "Street address is required"),
   serviceCity: z.string().min(2, "City is required"),
   serviceState: z.string().length(2, "State abbreviation required"),
