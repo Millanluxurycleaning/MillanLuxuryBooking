@@ -212,7 +212,7 @@ function rootFor(page: SeoPage): string {
   if (ssrRender) {
     try {
       const { html, state } = ssrRender(page.path, ssrData);
-      return `<div id="root" data-ssr="1">${html}</div>\n    <script>window.__RQ_STATE__=${safeJson(state)}</script>`;
+      return `<div id="root" data-ssr="1" data-path="${esc(page.path)}">${html}</div>\n    <script>window.__RQ_STATE__=${safeJson(state)}</script>`;
     } catch (error) {
       console.warn(`[prerender-head] ${page.path}: couldn't render the page (${(error as Error).message}); using simple text`);
     }
