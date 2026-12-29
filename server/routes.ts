@@ -638,14 +638,40 @@ export async function registerRoutes(app: Express, env: EnvConfig): Promise<Serv
   // Free quote request
   app.post("/api/quote-request", async (req, res) => {
     try {
-      const { name, email, phone, address, city, serviceType, bedrooms, bathrooms, notes } = req.body;
-      if (!name || !email || !serviceType) {
-        res.status(400).json({ success: false, message: "Name, email, and service type are required." });
+      const rateLimit = checkContactRateLimit(req);
+      if (rateLimit.limited) {
+        res.setHeader("Retry-After", String(rateLimit.retryAfterSeconds));
+        res.status(429).json({ success: false, message: "Too many requests." });
         return;
       }
+      const str = (v: unknown, max = 500) => (typeof v === "string" ? v.trim().slice(0, max) : undefined);
+      const name = str(req.body?.name, 120);
+      const email = str(req.body?.email, 200);
+      const serviceType = str(req.body?.serviceType, 60);
+      if (!name || !email || !serviceType || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        res.status(400).json({ success: false, message: "Name, a valid email, and service type are required." });
+        return;
+      }
+      const params = {
+        name,
+        email,
+        serviceType,
+        phone: str(req.body?.phone, 40),
+        address: str(req.body?.address, 200),
+        city: str(req.body?.city, 80),
+        bedrooms: str(req.body?.bedrooms, 20),
+        bathrooms: str(req.body?.bathrooms, 20),
+        homeSize: str(req.body?.homeSize, 60),
+        notes: str(req.body?.notes, 2000),
+        source: str(req.body?.source, 60),
+      };
       console.log(`[Quote] Request from ${email} — service: ${serviceType}`);
-      const sent = await sendQuoteRequestEmail({ name, email, phone, address, city, serviceType, bedrooms, bathrooms, notes });
+      const sent = await sendQuoteRequestEmail(params);
       console.log(`[Quote] Email result: ${sent}`);
+      if (!sent) {
+        res.status(502).json({ success: false, message: "We couldn't send your request right now." });
+        return;
+      }
       res.status(200).json({ success: true });
     } catch (error) {
       console.error("[Quote] Error:", error);
