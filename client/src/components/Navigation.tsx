@@ -166,7 +166,19 @@ export function Navigation() {
             })}
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Phones and tablets: My Bookings shortcut (calendar icon) */}
+            <a
+              href="/account"
+              className={`lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-primary transition-colors ${
+                location.startsWith("/account") ? "bg-primary text-primary-foreground" : isScrolled ? "text-foreground" : "text-white"
+              }`}
+              aria-label="My Bookings"
+              title="My Bookings"
+              data-testid="link-nav-account-mobile"
+            >
+              <CalendarCheck className="w-4 h-4" aria-hidden="true" />
+            </a>
             {/* Tap-to-call button for phones and tablets (desktop shows the number below) */}
             <a
               href="tel:6234321660"
