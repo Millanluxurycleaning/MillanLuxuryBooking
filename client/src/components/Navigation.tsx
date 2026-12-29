@@ -51,7 +51,7 @@ export function Navigation() {
   const navLinks = [
     { href: "/services", label: "Services" },
     { href: "/service-checklist", label: "Pricing & Packages", short: "Pricing" },
-    { href: "/service-areas", label: "Service Areas", wideOnly: true },
+    { href: "/service-areas", label: "Service Areas", short: "Areas" },
     { href: "/reviews", label: "Reviews" },
     { href: "/about", label: "About", wideOnly: true },
     { href: "/contact", label: "Contact", wideOnly: true },
