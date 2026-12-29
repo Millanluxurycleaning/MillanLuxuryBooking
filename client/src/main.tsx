@@ -17,9 +17,12 @@ const ssrState = (window as unknown as { __RQ_STATE__?: unknown }).__RQ_STATE__;
 
 // Pages pre-rendered at build time (scripts/prerender-head.ts) already contain the page's HTML:
 // reuse it instead of drawing the page again. Everything else renders normally.
-if (root.dataset.ssr === "1" && ssrState) {
+// Only when the address matches the pre-built page exactly (e.g. not "/memberships/" with a slash).
+if (root.dataset.ssr === "1" && ssrState && root.dataset.path === window.location.pathname) {
   hydrate(queryClient, ssrState);
-  hydrateRoot(root, app);
+  hydrateRoot(root, app, {
+    onRecoverableError: (error) => console.warn("[hydrate]", error instanceof Error ? error.message : error),
+  });
 } else {
   createRoot(root).render(app);
 }
