@@ -51,7 +51,7 @@ export function Navigation() {
   const navLinks = [
     { href: "/services", label: "Services" },
     { href: "/service-checklist", label: "Pricing & Packages", short: "Pricing" },
-    { href: "/service-areas", label: "Service Areas", short: "Areas" },
+    { href: "/service-areas", label: "Service Areas", wideOnly: true },
     { href: "/reviews", label: "Reviews" },
     { href: "/about", label: "About", wideOnly: true },
     { href: "/contact", label: "Contact", wideOnly: true },
@@ -91,7 +91,7 @@ export function Navigation() {
               const active =
                 location === link.href ||
                 location.startsWith(`${link.href}/`) ||
-                (isServices && servicePages.some((sp) => sp.path === location));
+                (isServices && (location === "/service-areas" || servicePages.some((sp) => sp.path === location)));
               const anchor = (
                 <a
                   key={link.href}
@@ -146,8 +146,16 @@ export function Navigation() {
                         </a>
                       ))}
                       <a
+                        href="/service-areas"
+                        className={`mt-1 block rounded-xl border-t border-border px-4 py-3 transition-colors hover:bg-primary/10 ${location === "/service-areas" ? "bg-primary/10" : ""}`}
+                        data-testid="link-nav-service-areas-dropdown"
+                      >
+                        <span className="block text-[12px] font-semibold uppercase tracking-[0.14em] text-foreground">Service Areas</span>
+                        <span className="block text-xs text-muted-foreground mt-0.5 normal-case tracking-normal">19 cities across Phoenix &amp; the Valley</span>
+                      </a>
+                      <a
                         href="/services"
-                        className="mt-1 block rounded-xl border-t border-border px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7a5f12] hover:bg-primary/10"
+                        className="block rounded-xl px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7a5f12] hover:bg-primary/10"
                       >
                         All services →
                       </a>
@@ -194,8 +202,7 @@ export function Navigation() {
                 title="My Bookings"
               >
                 <CalendarCheck className="w-4 h-4" aria-hidden="true" />
-                <span className="sr-only 2xl:hidden">My Bookings</span>
-                <span className="hidden 2xl:inline">My Bookings</span>
+                <span>My Bookings</span>
               </a>
               <span aria-hidden="true" className={`h-6 w-px ${isScrolled ? "bg-primary/40" : "bg-white/30"}`} />
               <a
@@ -259,7 +266,7 @@ export function Navigation() {
 
                   {/* Links */}
                   <nav className="mt-7 flex flex-col" aria-label="Menu">
-                    {[...navLinks, { href: "/get-a-quote", label: "Get a Quote" }, { href: "/account", label: "My Bookings" }].map((link) => {
+                    {[{ href: "/account", label: "My Bookings" }, ...navLinks, { href: "/get-a-quote", label: "Get a Quote" }].map((link) => {
                       const active = location === link.href || location.startsWith(`${link.href}/`);
                       return (
                         <div key={link.href}>
