@@ -9,9 +9,15 @@
  *   app.html                 -> generic SPA shell (no canonical) for dynamic routes
  *   404.html                 -> SPA shell with noindex; Vercel serves it with HTTP 404
  *
- * Run after `vite build`.
+ * Page text: each page is rendered with the real React components (dist/ssr/entry-server.js,
+ * built from client/src/entry-server.tsx), so the HTML Google reads first is the same page
+ * visitors see. The browser then reuses that HTML (hydration) instead of drawing it twice.
+ * If a page can't be rendered here, it falls back to the simple text below.
+ *
+ * Run after `vite build` and the SSR build (vite.ssr.config.ts).
  */
 import fs from "fs";
+import { pathToFileURL } from "url";
 import path from "path";
 import { BASE_URL, SITE_NAME, indexablePages, type SeoPage } from "../shared/seoPages";
 import { cityPages, cityPagePath } from "../shared/cityPages";
@@ -126,6 +132,94 @@ ${servicesList}
 ${cityLinks}`);
 }
 
+// ---- Real page HTML (same components visitors see) ----
+type SsrRender = (url: string, data?: Record<string, unknown>) => { html: string; state: unknown };
+let ssrRender: SsrRender | null = null;
+let ssrData: Record<string, unknown> = {};
+
+// Content the pages show (packages, reviews, gallery, FAQs...) comes from the site's API.
+// Load it once from the live site so the pre-rendered pages include it.
+const API_BASE = (process.env.PRERENDER_API_BASE || process.env.SITE_URL || BASE_URL).replace(/\/$/, "");
+const API_KEYS = [
+  "/api/assets",
+  "/api/services",
+  "/api/testimonials",
+  "/api/gallery",
+  "/api/faqs",
+  "/api/announcements/active",
+  "/api/posts",
+  "/api/products",
+];
+
+async function loadApiData() {
+  const out: Record<string, unknown> = {};
+  await Promise.all(
+    API_KEYS.map(async (key) => {
+      try {
+        const res = await fetch(`${API_BASE}${key}`, { signal: AbortSignal.timeout(10000) });
+        if (!res.ok || !(res.headers.get("content-type") || "").includes("json")) throw new Error(`HTTP ${res.status}`);
+        out[key] = await res.json();
+      } catch (error) {
+        console.warn(`[prerender-head] Couldn't load ${key} (${(error as Error).message}); that section is left out of the static HTML`);
+      }
+    }),
+  );
+  return out;
+}
+
+async function loadSsr() {
+  const entry = path.resolve(process.cwd(), "dist/ssr/entry-server.js");
+  if (!fs.existsSync(entry)) {
+    console.warn("[prerender-head] dist/ssr/entry-server.js not found; using simple page text");
+    return;
+  }
+  // The app reads browser storage in a few places; give the renderer an empty in-memory copy.
+  const memoryStorage = () => {
+    const m = new Map<string, string>();
+    return {
+      getItem: (k: string) => (m.has(k) ? m.get(k)! : null),
+      setItem: (k: string, v: string) => void m.set(k, String(v)),
+      removeItem: (k: string) => void m.delete(k),
+      clear: () => m.clear(),
+      key: (i: number) => [...m.keys()][i] ?? null,
+      get length() {
+        return m.size;
+      },
+    };
+  };
+  const g = globalThis as Record<string, unknown>;
+  g.localStorage ??= memoryStorage();
+  g.sessionStorage ??= memoryStorage();
+  // Silence React's server-render warnings (harmless here) so build logs stay readable.
+  const origError = console.error;
+  console.error = (...args: unknown[]) => {
+    if (typeof args[0] === "string" && /^Warning: /.test(args[0])) return;
+    origError(...args);
+  };
+  try {
+    const mod = await import(pathToFileURL(entry).href);
+    ssrRender = mod.render as SsrRender;
+    ssrData = await loadApiData();
+  } catch (error) {
+    console.warn("[prerender-head] Couldn't load the page renderer; using simple page text", error);
+  }
+}
+
+const safeJson = (v: unknown) =>
+  JSON.stringify(v).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+
+function rootFor(page: SeoPage): string {
+  if (ssrRender) {
+    try {
+      const { html, state } = ssrRender(page.path, ssrData);
+      return `<div id="root" data-ssr="1">${html}</div>\n    <script>window.__RQ_STATE__=${safeJson(state)}</script>`;
+    } catch (error) {
+      console.warn(`[prerender-head] ${page.path}: couldn't render the page (${(error as Error).message}); using simple text`);
+    }
+  }
+  return `<div id="root">${bodyFor(page)}</div>`;
+}
+
 function renderPage(page: SeoPage) {
   const fullTitle = `${page.title} | ${SITE_NAME}`;
   const url = `${BASE_URL}${page.path}`;
@@ -141,7 +235,7 @@ function renderPage(page: SeoPage) {
     "</title>",
     `</title>\n    <link rel="canonical" href="${url}" data-rh="true" />`,
   );
-  html = html.replace('<div id="root"></div>', `<div id="root">${bodyFor(page)}</div>`);
+  html = html.replace('<div id="root"></div>', rootFor(page));
   return html;
 }
 
@@ -156,6 +250,7 @@ fs.writeFileSync(
 );
 
 // 2. One file per indexable page
+await loadSsr();
 for (const page of indexablePages) {
   if (page.hidden) continue;
   const file =
