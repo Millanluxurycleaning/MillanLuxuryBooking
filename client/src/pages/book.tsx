@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { isValidEmail, isValidPhone, missingText } from "@/lib/formChecks";
 import { useQuery } from "@tanstack/react-query";
 import { format, isSameDay, addDays, startOfDay, endOfDay, startOfMonth, endOfMonth, addMonths, isBefore } from "date-fns";
 import { CreditCard, PaymentForm } from "react-square-web-payments-sdk";
@@ -555,12 +556,22 @@ export default function BookingPage() {
     }
   }, [selectedServiceId, activeStep, advanceToStep]);
 
+  // Every contact and address field is required before a client can confirm.
+  const detailsMissing: string[] = [];
+  if (!customerName.trim()) detailsMissing.push("full name");
+  if (!isValidEmail(customerEmail)) detailsMissing.push(customerEmail.trim() ? "a valid email" : "email");
+  if (!isValidPhone(customerPhone)) detailsMissing.push(customerPhone.trim() ? "a full 10-digit phone number" : "phone number");
+  if (!serviceAddress.trim()) detailsMissing.push("street address");
+  if (!serviceCity.trim()) detailsMissing.push("city");
+  if (!serviceState) detailsMissing.push("state");
+  if (!/^\d{5}(-\d{4})?$/.test(serviceZip.trim())) detailsMissing.push(serviceZip.trim() ? "a 5-digit ZIP code" : "ZIP code");
+
   const handleSubmit = async (sourceId?: string) => {
     if (!selectedServiceId || !selectedSlot?.startAt || !selectedSlot.appointmentSegments.length) {
       return;
     }
-    if (!serviceAddress.trim() || !serviceCity.trim() || !serviceState || !/^\d{5}(-\d{4})?$/.test(serviceZip)) {
-      setBookingStatus({ success: false, message: "Please enter a complete service address." });
+    if (detailsMissing.length > 0) {
+      setBookingStatus({ success: false, message: `Still needed: ${missingText(detailsMissing)}.` });
       return;
     }
 
@@ -1929,6 +1940,8 @@ export default function BookingPage() {
                       <Label htmlFor="customer-name">Full Name *</Label>
                       <Input
                         id="customer-name"
+                        autoComplete="name"
+                        required
                         placeholder="John Smith"
                         value={customerName}
                         onChange={(event) => setCustomerName(event.target.value)}
@@ -1939,16 +1952,23 @@ export default function BookingPage() {
                       <Input
                         id="customer-email"
                         type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        required
                         placeholder="john@example.com"
                         value={customerEmail}
                         onChange={(event) => setCustomerEmail(event.target.value)}
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="customer-phone">Phone</Label>
+                      <Label htmlFor="customer-phone">Phone *</Label>
                       <Input
                         id="customer-phone"
-                        placeholder="(555) 123-4567"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        required
+                        placeholder="(602) 555-0123"
                         value={customerPhone}
                         onChange={(event) => setCustomerPhone(event.target.value)}
                       />
@@ -1958,7 +1978,7 @@ export default function BookingPage() {
                     <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 space-y-3">
                       <p className="text-sm font-semibold text-[#185844]">Service Location *</p>
                       <div className="space-y-2">
-                        <Label htmlFor="service-address">Street Address</Label>
+                        <Label htmlFor="service-address">Street Address *</Label>
                         <Input
                           id="service-address"
                           placeholder="123 Main St"
@@ -1969,7 +1989,7 @@ export default function BookingPage() {
                       </div>
                       <div className="grid grid-cols-6 gap-2">
                         <div className="col-span-3 space-y-2">
-                          <Label htmlFor="service-city">City</Label>
+                          <Label htmlFor="service-city">City *</Label>
                           <Input
                             id="service-city"
                             placeholder="Phoenix"
@@ -1992,7 +2012,7 @@ export default function BookingPage() {
                           </select>
                         </div>
                         <div className="col-span-2 space-y-2">
-                          <Label htmlFor="service-zip">ZIP Code</Label>
+                          <Label htmlFor="service-zip">ZIP Code *</Label>
                           <Input
                             id="service-zip"
                             placeholder="85001"
@@ -2006,7 +2026,7 @@ export default function BookingPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="notes">Special Requests</Label>
+                      <Label htmlFor="notes">Special Requests (optional)</Label>
                       <Textarea
                         id="notes"
                         placeholder="Any special instructions or requests..."
@@ -2028,8 +2048,23 @@ export default function BookingPage() {
                       </div>
                     )}
 
-                    {/* Card on File + Confirm Button */}
-                    {applicationId && squareLocationId ? (
+                    {/* Card on File + Confirm Button — only once every field above is filled in */}
+                    {detailsMissing.length > 0 ? (
+                      <div className="space-y-2">
+                        <Button
+                          type="button"
+                          disabled
+                          className="w-full bg-gradient-to-r from-[#185844] to-[#102F27]"
+                          size="lg"
+                          data-testid="button-confirm-locked"
+                        >
+                          Confirm Booking
+                        </Button>
+                        <p className="text-sm text-center text-[#7a5f12]" role="status" data-testid="text-details-missing">
+                          Still needed: {missingText(detailsMissing)}.
+                        </p>
+                      </div>
+                    ) : applicationId && squareLocationId ? (
                       <div className="space-y-3">
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
                           <ShieldCheck className="w-4 h-4 text-emerald-500" />
@@ -2083,13 +2118,7 @@ export default function BookingPage() {
                         disabled={
                           isSubmitting ||
                           !selectedServiceId ||
-                          !selectedSlot ||
-                          !customerName.trim() ||
-                          !customerEmail.trim() ||
-                          !serviceAddress.trim() ||
-                          !serviceCity.trim() ||
-                          !serviceState ||
-                          !/^\d{5}(-\d{4})?$/.test(serviceZip)
+                          !selectedSlot
                         }
                         className="w-full bg-gradient-to-r from-[#185844] to-[#102F27] hover:from-[#1d6a52] hover:to-[#14392f]"
                         size="lg"
