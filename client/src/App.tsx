@@ -36,8 +36,8 @@ import { DeepCleaningPage, MoveCleaningPage, RecurringCleaningPage, AirbnbCleani
 import ServiceAreasPage from "@/pages/service-areas";
 import GetAQuotePage from "@/pages/get-a-quote";
 
-// Main router component
-function Router() {
+// Main router component (also used by entry-server.tsx to pre-render page text at build time)
+export function Router() {
   return (
     <Switch>
       <Route path="/" component={Home}/>
