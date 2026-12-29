@@ -648,8 +648,10 @@ export async function registerRoutes(app: Express, env: EnvConfig): Promise<Serv
       const name = str(req.body?.name, 120);
       const email = str(req.body?.email, 200);
       const serviceType = str(req.body?.serviceType, 60);
-      if (!name || !email || !serviceType || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        res.status(400).json({ success: false, message: "Name, a valid email, and service type are required." });
+      const phoneDigits = (str(req.body?.phone, 40) ?? "").replace(/\D/g, "");
+      const phoneOk = phoneDigits.length === 10 || (phoneDigits.length === 11 && phoneDigits.startsWith("1"));
+      if (!name || !email || !serviceType || !phoneOk || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        res.status(400).json({ success: false, message: "Name, a valid email, a phone number, and service type are required." });
         return;
       }
       const params = {
