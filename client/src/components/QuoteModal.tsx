@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { trackEvent } from "@/lib/analytics";
+import { isValidEmail, isValidPhone, missingText } from "@/lib/formChecks";
 
 interface QuoteModalProps {
   open: boolean;
@@ -33,15 +34,29 @@ export function QuoteModal({ open, onClose }: QuoteModalProps) {
   const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
 
+  // Every field except notes is required.
+  const missing: string[] = [];
+  if (!form.name.trim()) missing.push("name");
+  if (!form.phone.trim()) missing.push("phone number");
+  else if (!isValidPhone(form.phone)) missing.push("a full 10-digit phone number");
+  if (!form.email.trim()) missing.push("email");
+  else if (!isValidEmail(form.email)) missing.push("a valid email");
+  if (!form.address.trim()) missing.push("street address");
+  if (!form.city.trim()) missing.push("city");
+  if (!form.serviceType) missing.push("service type");
+  if (!form.bedrooms) missing.push("bedrooms");
+  if (!form.bathrooms) missing.push("bathrooms");
+  const started = Object.values(form).some((v) => v.trim() !== "");
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.name || !form.email || !form.serviceType) return;
+    if (missing.length > 0) return;
     setLoading(true);
     try {
       const res = await fetch("/api/quote-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, source: "Home page quote pop-up" }),
       });
       if (!res.ok) throw new Error("Failed");
       trackEvent("quote_request", { service: form.serviceType });
@@ -94,8 +109,8 @@ export function QuoteModal({ open, onClose }: QuoteModalProps) {
                   <Input id="q-name" value={form.name} onChange={set("name")} placeholder="Maria Garcia" required />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="q-phone">Phone</Label>
-                  <Input id="q-phone" value={form.phone} onChange={set("phone")} placeholder="(602) 555-0100" type="tel" />
+                  <Label htmlFor="q-phone">Phone *</Label>
+                  <Input id="q-phone" value={form.phone} onChange={set("phone")} placeholder="(602) 555-0100" type="tel" inputMode="tel" autoComplete="tel" required />
                 </div>
               </div>
 
@@ -106,12 +121,12 @@ export function QuoteModal({ open, onClose }: QuoteModalProps) {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <Label htmlFor="q-address">Street Address</Label>
-                  <Input id="q-address" value={form.address} onChange={set("address")} placeholder="123 Main St" />
+                  <Label htmlFor="q-address">Street Address *</Label>
+                  <Input id="q-address" value={form.address} onChange={set("address")} placeholder="123 Main St" autoComplete="street-address" required />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="q-city">City</Label>
-                  <Input id="q-city" value={form.city} onChange={set("city")} placeholder="Phoenix" />
+                  <Label htmlFor="q-city">City *</Label>
+                  <Input id="q-city" value={form.city} onChange={set("city")} placeholder="Phoenix" autoComplete="address-level2" required />
                 </div>
               </div>
 
@@ -139,7 +154,7 @@ export function QuoteModal({ open, onClose }: QuoteModalProps) {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <Label>Bedrooms</Label>
+                  <Label>Bedrooms *</Label>
                   <Select value={form.bedrooms} onValueChange={(v) => setForm((f) => ({ ...f, bedrooms: v }))}>
                     <SelectTrigger><SelectValue placeholder="# Beds" /></SelectTrigger>
                     <SelectContent>
@@ -150,7 +165,7 @@ export function QuoteModal({ open, onClose }: QuoteModalProps) {
                   </Select>
                 </div>
                 <div className="space-y-1.5">
-                  <Label>Bathrooms</Label>
+                  <Label>Bathrooms *</Label>
                   <Select value={form.bathrooms} onValueChange={(v) => setForm((f) => ({ ...f, bathrooms: v }))}>
                     <SelectTrigger><SelectValue placeholder="# Baths" /></SelectTrigger>
                     <SelectContent>
@@ -163,7 +178,7 @@ export function QuoteModal({ open, onClose }: QuoteModalProps) {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="q-notes">Anything else we should know?</Label>
+                <Label htmlFor="q-notes">Anything else we should know? (optional)</Label>
                 <Textarea
                   id="q-notes"
                   value={form.notes}
@@ -173,7 +188,12 @@ export function QuoteModal({ open, onClose }: QuoteModalProps) {
                 />
               </div>
 
-              <Button type="submit" className="w-full" disabled={loading}>
+              {started && missing.length > 0 && (
+                <p className="text-sm text-center text-[#7a5f12]" role="status" data-testid="text-quote-missing">
+                  Still needed: {missingText(missing)}.
+                </p>
+              )}
+              <Button type="submit" className="w-full" disabled={loading || missing.length > 0}>
                 {loading ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Sending...</> : "Send My Quote Request"}
               </Button>
 
