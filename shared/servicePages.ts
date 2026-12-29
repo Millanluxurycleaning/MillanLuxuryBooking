@@ -3,6 +3,9 @@
 // (shared/seoPages.ts) and the static text Google reads first (scripts/prerender-head.ts).
 //
 // Only facts, prices and services that already appear elsewhere on the website are used here.
+// Prices come from shared/prices.ts (the same "from" prices as the booking page).
+
+import { PRICE_FALLBACKS as P } from "./prices.js";
 
 export type ServicePageKey = "deep" | "move" | "recurring" | "airbnb";
 
@@ -44,7 +47,7 @@ export const servicePages: ServicePage[] = [
     key: "deep",
     path: "/deep-cleaning",
     navLabel: "Deep Cleaning",
-    seoTitle: "Deep Cleaning in Phoenix & the Valley — From $210",
+    seoTitle: `Deep Cleaning in Phoenix & the Valley — From $${P.deepApartment}`,
     seoDescription:
       "Luxury Deep Reset house cleaning in Phoenix and across the Valley: baseboards, blinds, vents, fans, scrubbed bathrooms and detailed kitchens. From $210 for apartments and $380 for houses. Call (623) 432-1660.",
     eyebrow: "Luxury Deep Reset",
@@ -56,7 +59,7 @@ export const servicePages: ServicePage[] = [
     ],
     highlights: [
       "Every new client starts here",
-      "From $210 for apartments, $380 for houses",
+      `From $${P.deepApartment} for apartments, $${P.deepHouse} for houses`,
       "Priced by home size, not by the hour",
       "Bonded & insured · eco-friendly, pet-safe products",
     ],
@@ -77,7 +80,7 @@ export const servicePages: ServicePage[] = [
         ],
       },
     ],
-    pricing: "From $210 (apartments) · From $380 (houses)",
+    pricing: `From $${P.deepApartment} (apartments) · From $${P.deepHouse} (houses)`,
     bookHref: "/book?choose=deep-cleaning",
     bookLabel: "Book a Deep Cleaning",
     faqs: [
@@ -104,9 +107,9 @@ export const servicePages: ServicePage[] = [
     key: "move",
     path: "/move-in-move-out-cleaning",
     navLabel: "Move-In / Move-Out",
-    seoTitle: "Move-In / Move-Out Cleaning in Phoenix & the Valley",
+    seoTitle: `Move-In / Move-Out Cleaning in Phoenix — From $${P.move}`,
     seoDescription:
-      "Move-in and move-out cleaning for empty homes in Phoenix, Scottsdale and the Valley: inside cabinets, drawers, closets, fridge and oven. For tenants, landlords, buyers and sellers. Call (623) 432-1660.",
+      `Move-in and move-out cleaning from $${P.move} in Phoenix, Scottsdale and the Valley, priced by home size: inside cabinets, drawers, closets, fridge and oven, for empty homes. Call (623) 432-1660.`,
     eyebrow: "Luxury Move-In / Move-Out Reset",
     h1: "Move-In / Move-Out Cleaning",
     tagline: "A complete reset of an empty home, ready for the next chapter.",
@@ -115,10 +118,10 @@ export const servicePages: ServicePage[] = [
       "It is built for tenants who want their deposit back, landlords and property managers turning over a rental, and buyers and sellers who want a home that feels truly fresh on move-in day.",
     ],
     highlights: [
+      `From $${P.move}, priced by home size`,
       "For empty homes only",
       "Inside cabinets, drawers & closets",
       "Inside the fridge and oven",
-      "Tenants, landlords, buyers & sellers",
     ],
     packageKey: "move",
     sections: [
@@ -131,11 +134,11 @@ export const servicePages: ServicePage[] = [
       {
         heading: "How pricing works",
         body: [
-          "Move-in / move-out cleaning is priced by the size of your home, not by the hour. Choose your home's size when you book online to see your price, or ask for a free quote. Interior windows, a steam-mop upgrade, wall washing, garage or patio cleaning and heavy debris removal can be added when you book.",
+          `Move-in / move-out cleaning starts at $${P.move} and is priced by the size of your home, not by the hour. Choose your home's size when you book online to see your price, or ask for a free quote. The final price depends on your home's size and condition. Interior windows, a steam-mop upgrade, wall washing, garage or patio cleaning and heavy debris removal can be added when you book.`,
         ],
       },
     ],
-    pricing: "Priced by home size · see your price when you book",
+    pricing: `From $${P.move} · priced by home size`,
     bookHref: "/book",
     bookLabel: "Book Move-In / Move-Out",
     faqs: [
@@ -152,8 +155,8 @@ export const servicePages: ServicePage[] = [
         a: "Yes. We clean for tenants, landlords, buyers and sellers, including apartments, condos, townhomes and houses.",
       },
       {
-        q: "How do I get a price?",
-        a: "Pricing is based on the size of your home. You'll see your price when you choose your home's size while booking online, or you can request a free quote and we'll get back to you.",
+        q: "How much does move-out cleaning cost?",
+        a: `Move-in / move-out cleaning starts at $${P.move}. Pricing is based on the size of your home, and the final price depends on its size and condition. You'll see your price when you choose your home's size while booking online, or you can request a free quote.`,
       },
     ],
     cityLinkLabel: "Move-out cleaning",
