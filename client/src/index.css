@@ -88,6 +88,31 @@
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 }
 
+/* Luxury dark look (brand presentation style): black + deep forest green, cream text, gold accent.
+   Used together with .dark on pages that opt in (currently the home page). */
+.dark.luxe {
+  --background: 160 14% 5%;
+  --foreground: 39 47% 91%;
+  --border: 160 24% 16%;
+  --card: 163 49% 11%;
+  --card-foreground: 39 47% 91%;
+  --card-border: 160 30% 18%;
+  --popover: 163 49% 11%;
+  --popover-foreground: 39 47% 91%;
+  --popover-border: 160 30% 18%;
+  --primary: 45 68% 50%;
+  --primary-foreground: 164 49% 9%;
+  --secondary: 162 30% 15%;
+  --secondary-foreground: 39 47% 91%;
+  --muted: 162 25% 13%;
+  --muted-foreground: 39 18% 70%;
+  --accent: 159 57% 22%;
+  --accent-foreground: 39 47% 91%;
+  --input: 160 22% 24%;
+  --ring: 45 68% 50%;
+  color-scheme: dark;
+}
+
 .dark {
   --button-outline: rgba(255,255,255, .10);
   --badge-outline: rgba(255,255,255, .05);
