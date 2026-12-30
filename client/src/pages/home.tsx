@@ -14,7 +14,7 @@ import { seoPages } from "@shared/seoPages";
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
+    <div className="dark luxe min-h-screen bg-background text-foreground">
       <PageSEO title={seoPages.home.title} description={seoPages.home.description} path={seoPages.home.path} />
       <Navigation />
       <main>
