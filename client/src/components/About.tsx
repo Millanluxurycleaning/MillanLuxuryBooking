@@ -63,7 +63,7 @@ export function About() {
                   because luxury lives in the details.
                 </p>
 
-                <p className="text-[#7a5f12] font-semibold text-sm md:text-lg">
+                <p className="text-[#7a5f12] dark:text-primary font-semibold text-sm md:text-lg">
                   — Ivan Millan, Founder
                 </p>
               </div>

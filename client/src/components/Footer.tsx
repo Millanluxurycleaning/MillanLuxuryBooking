@@ -211,7 +211,7 @@ export function Footer() {
         {/* Copyright */}
         {/* Service areas */}
         <div className="border-t border-border pt-6 pb-6">
-          <p className="text-xs uppercase tracking-[0.2em] text-[#7a5f12] font-semibold mb-3">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#7a5f12] dark:text-primary font-semibold mb-3">
             <a href="/service-areas" className="hover:underline underline-offset-4">Service areas</a>
           </p>
           <ul className="flex flex-wrap gap-x-4 gap-y-1.5">

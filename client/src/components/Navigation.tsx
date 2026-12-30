@@ -98,8 +98,8 @@ export function Navigation() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={`group relative py-2 text-[11.5px] xl:text-[12px] 2xl:text-[12.5px] font-medium uppercase tracking-[0.12em] xl:tracking-[0.16em] 2xl:tracking-[0.18em] whitespace-nowrap transition-colors ${
-                    isScrolled ? "text-foreground hover:text-[#7a5f12]" : "text-white hover:text-primary"
-                  } ${active ? (isScrolled ? "text-[#7a5f12]" : "text-primary") : ""}`}
+                    isScrolled ? "text-foreground hover:text-[#7a5f12] dark:hover:text-primary" : "text-white hover:text-primary"
+                  } ${active ? (isScrolled ? "text-[#7a5f12] dark:text-primary" : "text-primary") : ""}`}
                   data-testid={`link-nav-${link.label.toLowerCase()}`}
                 >
                   {"short" in link && link.short ? (
@@ -155,7 +155,7 @@ export function Navigation() {
                       </a>
                       <a
                         href="/services"
-                        className="block rounded-xl px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7a5f12] hover:bg-primary/10"
+                        className="block rounded-xl px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7a5f12] dark:text-primary hover:bg-primary/10"
                       >
                         All services →
                       </a>
@@ -208,8 +208,8 @@ export function Navigation() {
               <a
                 href="/account"
                 className={`inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.16em] whitespace-nowrap transition-colors ${
-                  isScrolled ? "text-foreground hover:text-[#7a5f12]" : "text-white hover:text-primary"
-                } ${location.startsWith("/account") ? (isScrolled ? "text-[#7a5f12]" : "text-primary") : ""}`}
+                  isScrolled ? "text-foreground hover:text-[#7a5f12] dark:hover:text-primary" : "text-white hover:text-primary"
+                } ${location.startsWith("/account") ? (isScrolled ? "text-[#7a5f12] dark:text-primary" : "text-primary") : ""}`}
                 data-testid="link-nav-account"
                 title="My Bookings"
               >
@@ -220,7 +220,7 @@ export function Navigation() {
               <a
                 href="tel:6234321660"
                 className={`inline-flex items-center gap-2 text-sm font-medium whitespace-nowrap transition-colors ${
-                  isScrolled ? "text-foreground hover:text-[#7a5f12]" : "text-white hover:text-primary"
+                  isScrolled ? "text-foreground hover:text-[#7a5f12] dark:hover:text-primary" : "text-white hover:text-primary"
                 }`}
                 aria-label="Call Millan Luxury Cleaning at (623) 432-1660"
                 title="(623) 432-1660"
